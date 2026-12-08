@@ -241,7 +241,7 @@ function QuizScreen({ crumbItems, eyebrow, title, data, storageKey, accent }) {
         ) : null}
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 18, gap: 8, flexWrap: "wrap" }}>
-          <span style={{ fontFamily: mono, fontSize: 11, color: "#5B6470" }}>{available ? "진행 상황은 이 기기에 저장돼요" : "이 미리보기에서는 저장 안 됨"}</span>
+          <span style={{ fontFamily: mono, fontSize: 11, color: "#5B6470" }}>{available ? (window.__CPA_SYNC ? "진행 상황은 계정에 저장돼요" : "진행 상황은 이 기기에 저장돼요") : "이 미리보기에서는 저장 안 됨"}</span>
           <button
             onClick={() => {
               setCur(null);
