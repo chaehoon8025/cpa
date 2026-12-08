@@ -315,6 +315,9 @@ function CpaExamAppRouter({ route, setRoute }) {
   if (route.screen === "economics") {
     return (
       <EconomicsChapterScreen
+        quiz={TAX_QUIZ}
+        QuizButton={QuizButton}
+        onQuiz={(ch) => setRoute({ screen: "quiz", chapter: ch })}
         search={subjectSearch("경제학")}
         onHome={goHome}
         onOpen={(ch) => {
@@ -369,6 +372,9 @@ function CpaExamAppRouter({ route, setRoute }) {
   if (route.screen === "finance") {
     return (
       <FinanceChapterScreen
+        quiz={TAX_QUIZ}
+        QuizButton={QuizButton}
+        onQuiz={(ch) => setRoute({ screen: "quiz", chapter: ch })}
         search={subjectSearch("재무관리")}
         onHome={goHome}
         onOpen={(ch) => {
@@ -401,6 +407,9 @@ function CpaExamAppRouter({ route, setRoute }) {
   if (route.screen === "financial") {
     return (
       <FinancialChapterScreen
+        quiz={TAX_QUIZ}
+        QuizButton={QuizButton}
+        onQuiz={(ch) => setRoute({ screen: "quiz", chapter: ch })}
         search={subjectSearch("재무회계")}
         onHome={goHome}
         onOpen={(ch) => {

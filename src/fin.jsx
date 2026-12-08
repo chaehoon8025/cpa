@@ -111,7 +111,7 @@ export const FIN_PARTS = [
 /* ===================================================
    화면: 재무관리 챕터 목록 (Part → 큰 챕터 → 작은 챕터)
 =================================================== */
-export function FinanceChapterScreen({ onHome, onOpen, search }) {
+export function FinanceChapterScreen({ onHome, onOpen, search, quiz = {}, onQuiz, QuizButton }) {
   const ACCENT = SUBJECT_COLOR["재무관리"];
   const titles = FIN_CATEGORIES["재무관리"];
   return (
@@ -179,11 +179,12 @@ export function FinanceChapterScreen({ onHome, onOpen, search }) {
                       const has = !!CHAPTER_WORKSHEETS[key];
                       const fb = hasFrameBox(FIN_SUBSECTIONS[key]);
                       return (
+                        <div key={num} style={{ display: "flex", alignItems: "stretch", background: "#171D24" }}>
                         <button
-                          key={num}
-                          onClick={() => onOpen({ category: "재무관리", num, title })}
+                                                    onClick={() => onOpen({ category: "재무관리", num, title })}
                           style={{
-                            width: "100%",
+                            flex: 1,
+                          minWidth: 0,
                             textAlign: "left",
                             cursor: "pointer",
                             display: "flex",
@@ -203,6 +204,8 @@ export function FinanceChapterScreen({ onHome, onOpen, search }) {
                           <span style={{ fontSize: 14, color: "#C7C2B4", flex: 1 }}>{title}</span>
                           {has && <span style={{ fontFamily: mono, fontSize: 11, color: ACCENT, flexShrink: 0 }}>{fb ? "틀 있음" : "내용 있음"}</span>}
                         </button>
+                        {quiz[key] && QuizButton && <QuizButton accent={ACCENT} count={quiz[key].Q.length} onClick={() => onQuiz({ category: "재무관리", num, title })} />}
+                        </div>
                       );
                     })}
                   </div>

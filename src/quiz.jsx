@@ -28,6 +28,8 @@ function QuizScreen({ crumbItems, eyebrow, title, data, storageKey, accent }) {
   const fresh = (sec = "all") => ({ seen: {}, streak: {}, mastered: {}, sec, queue: [] });
   const [st, setSt] = useState(null);
   const [cur, setCur] = useState(null); // { i, order, picked }
+  const timer = React.useRef(null);
+  React.useEffect(() => () => clearTimeout(timer.current), []);
   const loaded = useRef(false);
   const available = typeof window !== "undefined" && window.storage && typeof window.storage.get === "function";
 
@@ -99,8 +101,10 @@ function QuizScreen({ crumbItems, eyebrow, title, data, storageKey, accent }) {
     }
     setCur({ ...cur, picked: o });
     setSt(s);
+    clearTimeout(timer.current);
+    if (ok) timer.current = setTimeout(() => setCur(null), 1200);
   };
-  const next = () => setCur(null);
+  const next = () => { clearTimeout(timer.current); setCur(null); };
   const pickSec = (k) => {
     setCur(null);
     setSt(rebuild({ ...st, sec: k }));
@@ -182,7 +186,7 @@ function QuizScreen({ crumbItems, eyebrow, title, data, storageKey, accent }) {
             </button>
           </div>
         ) : q ? (
-          <div style={{ background: "#171D24", border: "1px solid #2A3038", borderLeft: `4px solid ${ACC}`, borderRadius: 6, padding: "16px 16px 14px" }}>
+          <div onClick={cur.picked !== null ? next : undefined} style={{ cursor: cur.picked !== null ? "pointer" : "default", background: "#171D24", border: "1px solid #2A3038", borderLeft: `4px solid ${ACC}`, borderRadius: 6, padding: "16px 16px 14px" }}>
             <div style={{ fontSize: 12, color: ACC, marginBottom: 6 }}>
               {S[q[0]]}
               {st.streak[cur.i] && cur.picked === null ? " · 1번 맞힘" : ""}
@@ -200,8 +204,7 @@ function QuizScreen({ crumbItems, eyebrow, title, data, storageKey, accent }) {
                 return (
                   <button
                     key={o}
-                    disabled={picked}
-                    onClick={() => answer(o)}
+                    onClick={(e) => { e.stopPropagation(); picked ? next() : answer(o); }}
                     style={{
                       textAlign: "left",
                       cursor: picked ? "default" : "pointer",
@@ -230,10 +233,8 @@ function QuizScreen({ crumbItems, eyebrow, title, data, storageKey, accent }) {
                   <br />
                   <Html h={q[4]} />
                 </div>
-                <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 12 }}>
-                  <button onClick={next} autoFocus style={{ cursor: "pointer", background: ACC, color: "#12181F", border: 0, borderRadius: 6, padding: "10px 20px", fontWeight: 700, fontSize: 14, minHeight: 44 }}>
-                    다음 문제
-                  </button>
+                <div style={{ textAlign: "right", marginTop: 10, fontSize: 12, color: "#8A8F98" }}>
+                  {ok ? "잠시 후 다음 문제로 넘어가요" : "화면을 누르면 다음 문제"}
                 </div>
               </>
             )}

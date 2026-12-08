@@ -112,7 +112,7 @@ const ECONOMICS_CATEGORIES = {
 /* ===================================================
    화면: 경제학 챕터 목록 (미시경제/거시경제 탭 + Part별 그룹)
 =================================================== */
-function EconomicsChapterScreen({ onHome, onOpen, search }) {
+function EconomicsChapterScreen({ onHome, onOpen, search, quiz = {}, onQuiz, QuizButton }) {
   const [tab, setTab] = useState("미시경제");
   const ACCENT = SUBJECT_COLOR["경제학"];
   const parts = ECONOMICS_CATEGORIES[tab];
@@ -190,11 +190,12 @@ function EconomicsChapterScreen({ onHome, onOpen, search }) {
                   const num = running;
                   const has = !!CHAPTER_WORKSHEETS[`${tab}-${num}`];
                   return (
+                    <div key={num} style={{ display: "flex", alignItems: "stretch", background: "#171D24" }}>
                     <button
-                      key={num}
-                      onClick={() => onOpen({ category: tab, num, title })}
+                                            onClick={() => onOpen({ category: tab, num, title })}
                       style={{
-                        width: "100%",
+                        flex: 1,
+                      minWidth: 0,
                         textAlign: "left",
                         cursor: "pointer",
                         display: "flex",
@@ -212,6 +213,8 @@ function EconomicsChapterScreen({ onHome, onOpen, search }) {
                       <span style={{ fontSize: 14, color: "#C7C2B4", flex: 1 }}>{title}</span>
                       {has && <span style={{ fontFamily: mono, fontSize: 11, color: ACCENT }}>{hasFrameBox(ECON_SUBSECTIONS[`${tab}-${num}`]) ? "틀 있음" : "내용 있음"}</span>}
                     </button>
+                    {quiz[`${tab}-${num}`] && QuizButton && <QuizButton accent={ACCENT} count={quiz[`${tab}-${num}`].Q.length} onClick={() => onQuiz({ category: tab, num, title })} />}
+                    </div>
                   );
                 })}
               </div>

@@ -69,7 +69,7 @@ const FINANCIAL_ACCOUNTING_CATEGORIES = {
 
 // 챕터에 직접 연결된 틀 (소분류가 없는 경우)
 
-function FinancialChapterScreen({ onHome, onOpen, search }) {
+function FinancialChapterScreen({ onHome, onOpen, search, quiz = {}, onQuiz, QuizButton }) {
   const [tab, setTab] = useState("중급재무회계");
   const ACCENT = SUBJECT_COLOR["재무회계"];
   const chapters = FINANCIAL_ACCOUNTING_CATEGORIES[tab];
@@ -119,11 +119,12 @@ function FinancialChapterScreen({ onHome, onOpen, search }) {
             const num = idx + 1;
             const has = !!CHAPTER_WORKSHEETS[`${tab}-${num}`];
             return (
+              <div key={num} style={{ display: "flex", alignItems: "stretch", background: "#171D24" }}>
               <button
-                key={num}
-                onClick={() => onOpen({ category: tab, num, title })}
+                                onClick={() => onOpen({ category: tab, num, title })}
                 style={{
-                  width: "100%",
+                  flex: 1,
+                minWidth: 0,
                   textAlign: "left",
                   cursor: "pointer",
                   display: "flex",
@@ -174,6 +175,8 @@ function FinancialChapterScreen({ onHome, onOpen, search }) {
                   </span>
                 )}
               </button>
+              {quiz[`${tab}-${num}`] && QuizButton && <QuizButton accent={ACCENT} count={quiz[`${tab}-${num}`].Q.length} onClick={() => onQuiz({ category: tab, num, title })} />}
+              </div>
             );
           })}
         </div>
