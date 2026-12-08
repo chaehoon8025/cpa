@@ -52,6 +52,8 @@ import {
   LawChapterScreen,
 } from "./law.jsx";
 import { COST_SUBSECTIONS, COST_SUBS_INTRO, COST_FRAMES } from "./cost.jsx";
+import { QuizScreen, QuizButton } from "./quiz.jsx";
+import { TAX_QUIZ } from "./quiz_tax.js";
 import { FIN_CATEGORIES, FIN_SUBSECTIONS, FIN_SUBS_INTRO, FIN_FRAMES, FinanceChapterScreen } from "./fin.jsx";
 
 /* ===================================================
@@ -342,6 +344,9 @@ function CpaExamAppRouter({ route, setRoute }) {
     return (
       <LawChapterScreen
         search={subjectSearch("상법")}
+        quiz={TAX_QUIZ}
+        QuizButton={QuizButton}
+        onQuiz={(ch) => setRoute({ screen: "quiz", chapter: ch })}
         onHome={goHome}
         onOpen={(ch) => {
           const key = `${ch.category}-${ch.num}`;
@@ -426,6 +431,9 @@ function CpaExamAppRouter({ route, setRoute }) {
       <TaxChapterScreen
         search={subjectSearch("세무회계")}
         onHome={goHome}
+        quiz={TAX_QUIZ}
+        QuizButton={QuizButton}
+        onQuiz={(ch) => setRoute({ screen: "quiz", chapter: ch })}
         onOpen={(ch) => {
           const key = `${ch.category}-${ch.num}`;
           const subs = CHAPTER_SUBSECTIONS[key];
@@ -440,6 +448,29 @@ function CpaExamAppRouter({ route, setRoute }) {
           }
           setRoute({ screen: "soon-chapter", chapter: ch, backScreen: "tax", backLabel: "세무회계" });
         }}
+      />
+    );
+  }
+
+  if (route.screen === "quiz") {
+    const ch = route.chapter;
+    const key = `${ch.category}-${ch.num}`;
+    const subj = CATEGORY_SUBJECT[ch.category] || { label: "세무회계", screen: "tax" };
+    const data = { ...TAX_QUIZ }[key];
+    if (!data) return <ComingSoonScreen crumbItems={[{ label: "홈", onClick: goHome }]} title="퀴즈 준비 중" />;
+    return (
+      <QuizScreen
+        key={key}
+        crumbItems={[
+          { label: "홈", onClick: goHome },
+          { label: subj.label, onClick: () => setRoute({ screen: subj.screen }) },
+          { label: `${ch.title} 퀴즈` },
+        ]}
+        eyebrow={`${ch.category} · CH.${String(ch.num).padStart(2, "0")} 퀴즈`}
+        title={ch.title}
+        data={data}
+        storageKey={`quiz-${key}-v1`}
+        accent={SUBJECT_COLOR[subj.label]}
       />
     );
   }

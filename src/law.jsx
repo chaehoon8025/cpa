@@ -58,7 +58,7 @@ const LAW_CATEGORIES = {
 /* ===================================================
    화면: 상법 챕터 목록 (총칙 / 회사편 / 상행위편 탭)
 =================================================== */
-function LawChapterScreen({ onHome, onOpen, search }) {
+function LawChapterScreen({ onHome, onOpen, search, quiz = {}, onQuiz, QuizButton }) {
   const [tab, setTab] = useState("총칙");
   const ACCENT = SUBJECT_COLOR["상법"];
   const chapters = LAW_CATEGORIES[tab];
@@ -129,12 +129,15 @@ function LawChapterScreen({ onHome, onOpen, search }) {
           {chapters.map((title, idx) => {
             const num = idx + 1;
             const has = !!CHAPTER_WORKSHEETS[`${tab}-${num}`];
+            const qk = `${tab}-${num}`;
             return (
+              <div key={num} style={{ display: "flex", borderTop: idx === 0 ? "none" : "1px solid #22282F", borderLeft: `4px solid ${has ? ACCENT : "transparent"}` }}>
               <button
-                key={num}
                 onClick={() => onOpen({ category: tab, num, title })}
                 style={{
-                  width: "100%",
+                  flex: 1,
+                  minWidth: 0,
+                  border: "none",
                   textAlign: "left",
                   cursor: "pointer",
                   display: "flex",
@@ -142,8 +145,6 @@ function LawChapterScreen({ onHome, onOpen, search }) {
                   gap: 16,
                   padding: "13px 18px",
                   background: "#171D24",
-                  borderTop: idx === 0 ? "none" : "1px solid #22282F",
-                  borderLeft: `4px solid ${has ? ACCENT : "transparent"}`,
                 }}
               >
                 <span style={{ fontFamily: mono, fontSize: 13, color: has ? ACCENT : "#5B6470", width: 24, flexShrink: 0 }}>
@@ -152,6 +153,8 @@ function LawChapterScreen({ onHome, onOpen, search }) {
                 <span style={{ fontSize: 14, color: "#C7C2B4", flex: 1 }}>{title}</span>
                 {has && <span style={{ fontFamily: mono, fontSize: 11, color: ACCENT }}>내용 있음</span>}
               </button>
+              {quiz[qk] && QuizButton && <QuizButton accent={ACCENT} count={quiz[qk].Q.length} onClick={() => onQuiz({ category: tab, num, title })} />}
+              </div>
             );
           })}
         </div>
