@@ -2,14 +2,14 @@
 """홈페이지 최신화: 모든 과목을 index.html 하나로 묶어 GitHub(chaehoon8025/cpa)에 올린다.
 
 사용:  python3 mksite.py <과목파일 폴더> [저장소 폴더]
-  - <과목파일 폴더>: app.jsx, common.jsx, tax/fa/econ/law/biz/cost/fin.jsx 최신본이 있는 곳
+  - <과목파일 폴더>: app.jsx, common.jsx, tax/fa/econ/law/biz/cost/fin.jsx, quiz.jsx, quiz_tax.js 최신본이 있는 곳
   - [저장소 폴더]: chaehoon8025/cpa 클론 위치 (기본 /home/claude/cpa)
 결과: 저장소의 index.html 갱신 → commit → push. 1~2분 뒤 https://chaehoon8025.github.io/cpa/ 반영.
 """
 import os, sys, subprocess, datetime
 
 ESBUILD = "/opt/npm-tools/node_modules/@esbuild/linux-x64/bin/esbuild"
-NEED = ["app.jsx", "common.jsx", "tax.jsx", "fa.jsx", "econ.jsx", "law.jsx", "biz.jsx", "cost.jsx", "fin.jsx"]
+NEED = ["app.jsx", "common.jsx", "tax.jsx", "fa.jsx", "econ.jsx", "law.jsx", "biz.jsx", "cost.jsx", "fin.jsx", "quiz.jsx", "quiz_tax.js"]
 
 src = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "/home/claude/full")
 repo = os.path.abspath(sys.argv[2] if len(sys.argv) > 2 else "/home/claude/cpa")

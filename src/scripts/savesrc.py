@@ -1,12 +1,14 @@
 # -*- coding: utf-8 -*-
 """「최신화」 — 작업 폴더의 원본을 저장소 src/ 에 올린다 (2026-12-08부터 프로젝트 대신 저장소에 보관)
 사용 : python3 savesrc.py <작업폴더> <저장소폴더> [파일 ...]
-  파일을 안 주면 과목 파일 9개(app/common/tax/fa/econ/law/biz/cost/fin.jsx) 중 바뀐 것만 올림
+  파일을 안 주면 과목 파일 9개(app/common/tax/fa/econ/law/biz/cost/fin.jsx) + quiz.jsx · quiz_tax.js · qz/(퀴즈 원본 JSON) 중 바뀐 것만 올림
 결과 : commit → push → SAVE_OK"""
 import os, sys, shutil, subprocess, datetime
 w, repo, files = sys.argv[1], sys.argv[2], sys.argv[3:]
 if not files:
-    files = ["app.jsx", "common.jsx", "tax.jsx", "fa.jsx", "econ.jsx", "law.jsx", "biz.jsx", "cost.jsx", "fin.jsx"]
+    files = ["app.jsx", "common.jsx", "tax.jsx", "fa.jsx", "econ.jsx", "law.jsx", "biz.jsx", "cost.jsx", "fin.jsx", "quiz.jsx", "quiz_tax.js"]
+    import glob
+    files += [os.path.relpath(x, w) for x in sorted(glob.glob(os.path.join(w, "qz", "*.js*")))]
 def git(*a, check=True):
     return subprocess.run(["git", "-C", repo, *a], check=check, capture_output=True, text=True)
 git("pull", "-q", "--ff-only", "origin", "main", check=False)
