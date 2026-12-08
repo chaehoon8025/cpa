@@ -102,7 +102,6 @@ function QuizScreen({ crumbItems, eyebrow, title, data, storageKey, accent }) {
     setCur({ ...cur, picked: o });
     setSt(s);
     clearTimeout(timer.current);
-    if (ok) timer.current = setTimeout(() => setCur(null), 1200);
   };
   const next = () => { clearTimeout(timer.current); setCur(null); };
   const pickSec = (k) => {
@@ -234,7 +233,7 @@ function QuizScreen({ crumbItems, eyebrow, title, data, storageKey, accent }) {
                   <Html h={q[4]} />
                 </div>
                 <div style={{ textAlign: "right", marginTop: 10, fontSize: 12, color: "#8A8F98" }}>
-                  {ok ? "잠시 후 다음 문제로 넘어가요" : "화면을 누르면 다음 문제"}
+                  화면을 누르면 다음 문제
                 </div>
               </>
             )}
