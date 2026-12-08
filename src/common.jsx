@@ -1,0 +1,1652 @@
+import React, { useState, useEffect, useRef, useLayoutEffect } from "react";
+
+
+/* =====  과목 정의  ===== */
+
+const SUBJECTS = [
+  { code: "101", name: "재무회계", group: "회계학", color: "#1F5C4F", desc: "재무제표 작성과 회계기준" },
+  { code: "102", name: "원가관리회계", group: "회계학", color: "#2E6B8A", desc: "원가계산과 관리회계 의사결정" },
+  { code: "103", name: "세무회계", group: "세법", color: "#8A5A2B", desc: "법인세, 소득세, 부가가치세" },
+  { code: "201", name: "재무관리", group: "경영학", color: "#6B4A8A", desc: "기업재무와 투자의사결정" },
+  { code: "202", name: "경영학", group: "경영학", color: "#3D4F66", desc: "조직, 마케팅, 인사관리" },
+  { code: "301", name: "상법", group: "법학", color: "#8A3F55", desc: "회사법과 상행위" },
+  { code: "401", name: "경제학", group: "경제학", color: "#5E7A2E", desc: "미시경제와 거시경제" },
+];
+
+// 과목명 → 색상 (과목별로 모두 다름)
+const SUBJECT_COLOR = SUBJECTS.reduce((acc, s) => {
+  acc[s.name] = s.color;
+  return acc;
+}, {});
+
+
+
+const CATEGORY_SUBJECT = {
+  법인세: { label: "세무회계", screen: "tax" },
+  소득세: { label: "세무회계", screen: "tax" },
+  부가가치세: { label: "세무회계", screen: "tax" },
+  중급재무회계: { label: "재무회계", screen: "financial" },
+  고급재무회계: { label: "재무회계", screen: "financial" },
+  미시경제: { label: "경제학", screen: "economics" },
+  거시경제: { label: "경제학", screen: "economics" },
+  경영학: { label: "경영학", screen: "business" },
+  총칙: { label: "상법", screen: "law" },
+  회사편: { label: "상법", screen: "law" },
+  상행위편: { label: "상법", screen: "law" },
+  재무관리: { label: "재무관리", screen: "finance" },
+};
+
+const CHAPTER_WORKSHEETS = {
+  "법인세-3": "has-subs",
+  "법인세-4": "has-subs",
+  "법인세-5": "has-subs",
+  "법인세-6": "has-subs",
+  "법인세-7": "has-subs",
+  "법인세-8": "has-subs",
+  "법인세-9": "has-subs",
+  "법인세-10": "has-subs",
+  "소득세-2": "has-subs",
+  "소득세-3": "has-subs",
+  "부가가치세-1": "has-subs",
+  "미시경제-1": "has-subs",
+  "미시경제-2": "has-subs",
+  "미시경제-3": "has-subs",
+  "미시경제-4": "has-subs",
+  "미시경제-5": "has-subs",
+  "미시경제-6": "has-subs",
+  "미시경제-7": "has-subs",
+  "미시경제-8": "has-subs",
+  "미시경제-9": "has-subs",
+  "거시경제-1": "has-subs",
+  "거시경제-2": "has-subs",
+  "중급재무회계-1": "has-subs",
+  "중급재무회계-2": "has-subs",
+  "중급재무회계-3": "has-subs",
+  "중급재무회계-4": "has-subs",
+  "중급재무회계-5": "has-subs",
+  "중급재무회계-6": "has-subs",
+  "중급재무회계-7": "has-subs",
+  "중급재무회계-8": "has-subs",
+  "중급재무회계-9": "has-subs",
+  "중급재무회계-10": "has-subs",
+  "중급재무회계-13": "has-subs",
+  "중급재무회계-14": "has-subs",
+  "중급재무회계-15": "has-subs",
+  "중급재무회계-16": "has-subs",
+  "중급재무회계-17": "has-subs",
+  "중급재무회계-18": "has-subs",
+  "부가가치세-2": "has-subs",
+  "부가가치세-3": "has-subs",
+  "부가가치세-4": "has-subs",
+  "부가가치세-5": "has-subs",
+  "부가가치세-6": "has-subs",
+  "소득세-6": "has-subs",
+  "소득세-7": "has-subs",
+  "법인세-11": "has-subs",
+  "법인세-12": "has-subs",
+  "법인세-13": "has-subs",
+  "회사편-0": "law-mnemonic",
+  "회사편-1": "has-subs",
+  "회사편-2": "has-subs",
+  "재무관리-0": "has-subs",
+  "재무관리-1": "has-subs",
+  "재무관리-2": "has-subs",
+  "재무관리-3": "has-subs",
+  "재무관리-4": "has-subs",
+  "재무관리-5": "has-subs",
+  "재무관리-6": "has-subs",
+  "재무관리-7": "has-subs",
+  "재무관리-8": "has-subs",
+};
+
+// 챕터 안에서 다시 나뉘는 소분류
+
+const pageWrap = {
+  minHeight: "100vh",
+  background: "#12181F",
+  color: "#EDE7D9",
+  fontFamily: "'Noto Sans KR', sans-serif",
+  padding: "40px 20px",
+};
+const inner = { maxWidth: 900, margin: "0 auto" };
+const divider = {
+  height: 1,
+  background:
+    "repeating-linear-gradient(90deg, #3A4048 0, #3A4048 6px, transparent 6px, transparent 12px)",
+  marginTop: 18,
+};
+const box = { background: "#171D24", border: "1px solid #2A3038", borderRadius: 4 };
+const mono = "'IBM Plex Mono', monospace";
+const serif = "'Noto Serif KR', serif";
+
+const frameTh = {
+  textAlign: "left",
+  padding: "8px 10px",
+  background: "#1A2129",
+  color: "#8A8F98",
+  fontFamily: mono,
+  fontSize: 11.5,
+  fontWeight: 400,
+  border: "1px solid #2A3038",
+  whiteSpace: "nowrap",
+};
+const frameTd = {
+  verticalAlign: "top",
+  padding: "10px",
+  border: "1px solid #2A3038",
+  color: "#C7C2B4",
+  lineHeight: 1.6,
+};
+const frameTdLabel = {
+  ...frameTd,
+  color: "#EDE7D9",
+  fontWeight: 700,
+  background: "#171D24",
+  whiteSpace: "nowrap",
+};
+const miniTh = {
+  padding: "3px 7px",
+  border: "1px solid #2A3038",
+  color: "#8A8F98",
+  fontWeight: 400,
+  fontSize: 10.5,
+  whiteSpace: "nowrap",
+};
+const miniTd = {
+  padding: "3px 7px",
+  border: "1px solid #2A3038",
+  color: "#C7C2B4",
+  whiteSpace: "nowrap",
+};
+const miniTdLabel = { ...miniTd, color: "#EDE7D9" };
+const frameHeadStyle = {
+  fontFamily: serif,
+  fontSize: 14,
+  fontWeight: 700,
+  color: "#EDE7D9",
+  marginBottom: 8,
+  paddingBottom: 6,
+  borderBottom: "1px solid #2A3038",
+};
+const noteInput = {
+  width: "100%",
+  boxSizing: "border-box",
+  background: "#12181F",
+  border: "1px solid #2A3038",
+  borderRadius: 3,
+  color: "#EDE7D9",
+  fontSize: 13,
+  padding: "6px 8px",
+  outline: "none",
+};
+
+/* ===================================================
+   공통 컴포넌트
+=================================================== */
+function Breadcrumb({ items }) {
+  return (
+    <div
+      data-find-skip=""
+      style={{
+        display: "flex",
+        alignItems: "center",
+        flexWrap: "wrap",
+        gap: 6,
+        marginBottom: 18,
+        fontFamily: mono,
+        fontSize: 12,
+      }}
+    >
+      {items.map((it, idx) => (
+        <React.Fragment key={idx}>
+          {idx > 0 && <span style={{ color: "#3A4048" }}>/</span>}
+          {it.onClick ? (
+            <button
+              onClick={it.onClick}
+              style={{
+                cursor: "pointer",
+                background: "transparent",
+                border: "none",
+                color: "#8A8F98",
+                padding: 0,
+                fontFamily: mono,
+                fontSize: 12,
+                textDecoration: "underline",
+              }}
+            >
+              {it.label}
+            </button>
+          ) : (
+            <span style={{ color: "#EDE7D9" }}>{it.label}</span>
+          )}
+        </React.Fragment>
+      ))}
+    </div>
+  );
+}
+
+/* 빈칸 모드: FrameBox가 상태를 갖고, 내부의 <M> 이 자동으로 가려짐 */
+
+const BlankContext = React.createContext(false);
+
+/** 암기용 마스킹 — 빈칸 모드에서 글자가 사라지되 자리(높이/너비)는 유지 */
+function M({ children }) {
+  const blank = React.useContext(BlankContext);
+  return (
+    <span style={blank ? { visibility: "hidden" } : undefined}>{children}</span>
+  );
+}
+
+/** 정리 내용 안의 핵심 용어 — 강조 표시되고, 빈칸 모드에서 가려짐 */
+function K({ children, c }) {
+  const blank = React.useContext(BlankContext);
+  return (
+    <b
+      style={{
+        color: c || "#EDE7D9",
+        ...(blank ? { visibility: "hidden" } : null),
+      }}
+    >
+      {children}
+    </b>
+  );
+}
+
+/** 아주 중요한 용어 (원본에서 빨강 하이라이트) — K보다 한 단계 더 강조, 빈칸 모드에서 가려짐 */
+const CRITICAL_COLOR = "#C94F4F";
+const CONNECTOR_COLOR = "#8B6BB5"; // 원본의 보라색 연결 화살표
+function VK({ children }) {
+  const blank = React.useContext(BlankContext);
+  return (
+    <b
+      style={{
+        color: CRITICAL_COLOR,
+        ...(blank ? { visibility: "hidden" } : null),
+      }}
+    >
+      {children}
+    </b>
+  );
+}
+
+/* 예외 표시 — 원본의 보라색 "예외" 손글씨 메모 */
+function Ex({ children }) {
+  return (
+    <span
+      style={{
+        color: CONNECTOR_COLOR,
+        fontFamily: mono,
+        fontSize: 10.5,
+        fontWeight: 700,
+        border: `1px solid ${CONNECTOR_COLOR}`,
+        borderRadius: 3,
+        padding: "1px 5px",
+        margin: "0 4px",
+        whiteSpace: "nowrap",
+      }}
+    >
+      {children || "예외"}
+    </span>
+  );
+}
+
+/** 파란 하이라이트 용어 — K/VK와 같은 계열, 빈칸 모드에서 가려짐 */
+const BLUE_COLOR = "#6FA8C7";
+function BK({ children }) {
+  const blank = React.useContext(BlankContext);
+  return (
+    <b
+      style={{
+        color: BLUE_COLOR,
+        ...(blank ? { visibility: "hidden" } : null),
+      }}
+    >
+      {children}
+    </b>
+  );
+}
+
+/** 교재에서 색만 다른 글씨 — K와 같은 진한 흰색 굵게. 하이라이트가 아니므로 빈칸으로는 뚫지 않는다 */
+function W({ children }) {
+  return <b style={{ color: "#EDE7D9" }}>{children}</b>;
+}
+
+/** 원본 형광펜 색 그대로 (세무회계 2026-10~) — 배경색으로 칠함. 빈칸 모드에서 가려짐 */
+const HL_GREEN = "rgba(92, 190, 100, 0.38)";
+const HL_BLUE = "rgba(111, 168, 199, 0.38)";
+const HL_YELLOW = "rgba(230, 200, 70, 0.38)";
+const HL_PINK = "rgba(230, 110, 130, 0.38)";
+const UL_GREEN = "#5DBB6A";
+const UL_BLUE = "#6FA8C7";
+const UL_RED = "#C94F4F";
+const UL_BLACK = "#C7C2B4";
+function Hl({ children, c = HL_YELLOW, keep }) {
+  // keep : 번호(1. ① 등)처럼 칠해져 있어도 빈칸으로 뚫지 않을 것
+  const blank = React.useContext(BlankContext) && !keep;
+  return (
+    <span
+      style={{
+        background: c,
+        color: "#EDE7D9",
+        borderRadius: 2,
+        padding: "0 2px",
+        ...(blank ? { visibility: "hidden" } : null),
+      }}
+    >
+      {children}
+    </span>
+  );
+}
+
+/** 원본의 밑줄 — 원본 밑줄 색 그대로(c). 강조 표시이므로 빈칸 모드에서 가려짐 */
+// 판정사례 O/X 빈칸 (모든 과목 공통)
+// <OXCase> 로 감싼 영역 : 빈칸모드에서도 사례 문장(밑줄 · 형광펜 포함)은 그대로 보이고, <OX> ○/× 만 가린다
+const OXBlankContext = React.createContext(null);
+function OXCase({ children }) {
+  const blank = React.useContext(BlankContext);
+  return (
+    <OXBlankContext.Provider value={blank}>
+      <BlankContext.Provider value={false}>{children}</BlankContext.Provider>
+    </OXBlankContext.Provider>
+  );
+}
+function OX({ children }) {
+  const ox = React.useContext(OXBlankContext);
+  const b = React.useContext(BlankContext);
+  const blank = ox === null ? b : ox;
+  return (
+    <span
+      style={{
+        display: "inline-block",
+        minWidth: 22,
+        textAlign: "center",
+        fontWeight: 700,
+        color: "#EDE7D9",
+        borderBottom: blank ? "1px dashed #5B6470" : "none",
+      }}
+    >
+      <span style={blank ? { visibility: "hidden" } : null}>{children}</span>
+    </span>
+  );
+}
+
+function U({ children, c = "#EDE7D9" }) {
+  const blank = React.useContext(BlankContext);
+  return (
+    <span
+      style={{
+        textDecoration: "underline",
+        textDecorationColor: c,
+        textDecorationThickness: 1.5,
+        textUnderlineOffset: 3,
+        ...(blank ? { visibility: "hidden" } : null),
+      }}
+    >
+      {children}
+    </span>
+  );
+}
+
+/** ★ 표시가 붙은 핵심 문장 — 별표는 빈칸 모드에서도 남는다(단서 역할) */
+function Star({ children }) {
+  return (
+    <div style={{ display: "flex", gap: 7, alignItems: "flex-start" }}>
+      <span style={{ color: CRITICAL_COLOR, fontSize: 12, lineHeight: 1.9, flexShrink: 0 }}>★</span>
+      <span style={{ flex: 1 }}>{children}</span>
+    </div>
+  );
+}
+
+function FrameBox({ accent, children, label = "암기할 틀" }) {
+  const [isBlank, setIsBlank] = useState(false);
+  return (
+    <div style={{ ...box, padding: "18px 18px 22px", marginBottom: 18, borderColor: accent }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+        <div style={{ fontFamily: mono, fontSize: 11, letterSpacing: 1, color: accent }}>{label}</div>
+        <button
+          onClick={() => setIsBlank((v) => !v)}
+          style={{
+            cursor: "pointer",
+            background: isBlank ? accent : "transparent",
+            border: `1px solid ${isBlank ? accent : "#2A3038"}`,
+            borderRadius: 4,
+            color: isBlank ? "#12181F" : "#8A8F98",
+            fontFamily: mono,
+            fontSize: 12,
+            padding: "5px 12px",
+            fontWeight: isBlank ? 700 : 400,
+          }}
+        >
+          {isBlank ? "다시 보기" : "빈칸"}
+        </button>
+      </div>
+      <BlankContext.Provider value={isBlank}>{children}</BlankContext.Provider>
+    </div>
+  );
+}
+
+/** 정리 내용 박스 — 암기용 틀이 아닌 참고/정리 내용 (빈칸 기능 없음) */
+function ContentBox({ accent, children, label = "정리 내용", badge }) {
+  const [isBlank, setIsBlank] = useState(false);
+  return (
+    <div style={{ ...box, padding: "18px 18px 22px", marginBottom: 18 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
+        <div style={{ fontFamily: mono, fontSize: 11, letterSpacing: 1, color: accent }}>{label}</div>
+        {badge && (
+          <span
+            style={{
+              fontFamily: mono,
+              fontSize: 9.5,
+              letterSpacing: 0.5,
+              color: "#12181F",
+              background: accent,
+              borderRadius: 3,
+              padding: "2px 6px",
+              fontWeight: 700,
+              flexShrink: 0,
+            }}
+          >
+            {badge}
+          </span>
+        )}
+        <button
+          onClick={() => setIsBlank((v) => !v)}
+          style={{
+            marginLeft: "auto",
+            cursor: "pointer",
+            background: isBlank ? accent : "transparent",
+            border: `1px solid ${isBlank ? accent : "#2A3038"}`,
+            borderRadius: 4,
+            color: isBlank ? "#12181F" : "#8A8F98",
+            fontFamily: mono,
+            fontSize: 12,
+            padding: "5px 12px",
+            fontWeight: isBlank ? 700 : 400,
+            flexShrink: 0,
+          }}
+        >
+          {isBlank ? "다시 보기" : "빈칸"}
+        </button>
+      </div>
+      <BlankContext.Provider value={isBlank}>{children}</BlankContext.Provider>
+    </div>
+  );
+}
+
+/** 확인사항 · 개념 정리 (텍스트 메모, 저장 지원) */
+
+function NotesSection({ storageKey, accent }) {
+  const [notes, setNotes] = useState(["", "", ""]);
+  const [loaded, setLoaded] = useState(false);
+  const [status, setStatus] = useState("");
+  const available =
+    typeof window !== "undefined" && window.storage && typeof window.storage.get === "function";
+
+  useEffect(() => {
+    if (!available) {
+      setStatus("이 미리보기에서는 저장 미지원");
+      setLoaded(true);
+      return;
+    }
+    (async () => {
+      try {
+        const r = await window.storage.get(storageKey, false);
+        if (r && r.value) setNotes(JSON.parse(r.value));
+      } catch (e) {
+        // 저장된 값 없음
+      } finally {
+        setLoaded(true);
+      }
+    })();
+  }, [storageKey]);
+
+  useEffect(() => {
+    if (!loaded || !available) return;
+    setStatus("저장중...");
+    const t = setTimeout(async () => {
+      try {
+        const r = await window.storage.set(storageKey, JSON.stringify(notes), false);
+        setStatus(r ? "저장됨" : "저장 실패");
+      } catch (e) {
+        setStatus("저장 실패");
+      }
+    }, 500);
+    return () => clearTimeout(t);
+  }, [notes, loaded]);
+
+  return (
+    <div style={{ ...box, padding: "16px 18px", marginTop: 18 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+        <div style={{ fontFamily: serif, fontSize: 15, fontWeight: 700, color: accent }}>
+          확인사항 · 개념 정리
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <span style={{ fontFamily: mono, fontSize: 11, color: "#5B6470" }}>{status}</span>
+          <button
+            onClick={() => setNotes((p) => [...p, ""])}
+            style={{
+              cursor: "pointer",
+              background: "transparent",
+              border: "1px solid #2A3038",
+              borderRadius: 4,
+              color: "#8A8F98",
+              fontFamily: mono,
+              fontSize: 12,
+              padding: "5px 10px",
+            }}
+          >
+            + 항목 추가
+          </button>
+        </div>
+      </div>
+      {notes.map((n, i) => (
+        <div key={i} style={{ marginBottom: 10, display: "flex", gap: 8, alignItems: "flex-start" }}>
+          <textarea
+            value={n}
+            rows={1}
+            ref={(el) => {
+              if (el) {
+                el.style.height = "auto";
+                el.style.height = el.scrollHeight + "px";
+              }
+            }}
+            onChange={(e) => {
+              e.target.style.height = "auto";
+              e.target.style.height = e.target.scrollHeight + "px";
+              setNotes((p) => p.map((x, j) => (j === i ? e.target.value : x)));
+            }}
+            placeholder="개념/주의사항을 나중에 입력하세요"
+            style={{
+              ...noteInput,
+              flex: 1,
+              resize: "none",
+              overflow: "hidden",
+              minHeight: 38,
+              lineHeight: 1.6,
+            }}
+          />
+          <button
+            onClick={() => setNotes((p) => p.filter((_, j) => j !== i))}
+            style={{
+              cursor: "pointer",
+              background: "transparent",
+              border: "1px solid #2A3038",
+              borderRadius: 4,
+              color: "#5B6470",
+              fontFamily: mono,
+              fontSize: 12,
+              padding: "6px 9px",
+            }}
+          >
+            ✕
+          </button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function FrameHeader({ eyebrow, title, sub, badge }) {
+  return (
+    <div style={{ marginBottom: 22 }}>
+      <div data-find-skip="" style={{ fontFamily: mono, fontSize: 12, letterSpacing: 3, color: "#8A8F98", marginBottom: 8 }}>
+        {eyebrow}
+      </div>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+        <h1 data-find-skip="" style={{ fontFamily: serif, fontSize: 26, fontWeight: 700, margin: 0 }}>{title}</h1>
+        {badge && (
+          <span
+            style={{
+              fontFamily: mono,
+              fontSize: 11,
+              color: "#FFFFFF",
+              background: CRITICAL_COLOR,
+              borderRadius: 3,
+              padding: "3px 9px",
+              fontWeight: 700,
+              flexShrink: 0,
+            }}
+          >
+            {badge}
+          </span>
+        )}
+      </div>
+      {sub && <div style={{ fontSize: 13, color: "#8A8F98", marginTop: 6 }}>{sub}</div>}
+    </div>
+  );
+}
+
+/* ===================================================
+   화면 1: 과목 선택 (홈)
+=================================================== */
+
+function SubjectScreen({ onSelect }) {
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <div style={{ marginBottom: 36 }}>
+          <div style={{ fontFamily: mono, fontSize: 12, letterSpacing: 3, color: "#8A8F98", marginBottom: 8 }}>
+            ACCOUNTING STUDY APP
+          </div>
+          <h1 style={{ fontFamily: serif, fontSize: 24, fontWeight: 700, margin: 0, letterSpacing: -0.3 }}>
+            과목을 선택하세요
+          </h1>
+          <div style={divider} />
+        </div>
+
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))", gap: 14 }}>
+          {SUBJECTS.map((s) => {
+            const accent = s.color;
+            return (
+              <button
+                key={s.code}
+                onClick={() => onSelect(s)}
+                style={{
+                  textAlign: "left",
+                  cursor: "pointer",
+                  background: "#171D24",
+                  border: "1px solid #2A3038",
+                  borderLeft: `4px solid ${accent}`,
+                  borderRadius: 4,
+                  padding: "16px 18px",
+                }}
+              >
+                <div style={{ fontFamily: mono, fontSize: 12, color: accent, marginBottom: 6, letterSpacing: 1 }}>
+                  ACCT {s.code}
+                </div>
+                <div style={{ fontFamily: serif, fontSize: 19, fontWeight: 700, color: "#EDE7D9", marginBottom: 4 }}>{s.name}</div>
+                <div style={{ fontSize: 13, color: "#8A8F98", lineHeight: 1.5 }}>{s.desc}</div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ===================================================
+   화면 2-a: 세무회계 챕터 목록
+=================================================== */
+
+
+/** 소분류(또는 소분류 목록) 아래에 암기할 틀(FrameBox)이 하나라도 있는지 */
+function hasFrameBox(x) {
+  if (!x) return false;
+  const list = Array.isArray(x) ? x : [x];
+  return list.some((sub) => sub.frameBox === true || hasFrameBox(sub.subs));
+}
+
+/* ===================================================
+   화면 2-e: 챕터 소분류
+=================================================== */
+function SubsectionScreen({ crumbItems, eyebrow, title, subsections, onSelect, intro, accent, search, find }) {
+  const ACCENT = accent || SUBJECT_COLOR["세무회계"];
+  const statusOf = (sub) => {
+    if (sub.subs) return `${sub.subs.length}개 항목${hasFrameBox(sub.subs) ? " (암기할 틀)" : ""}`;
+    if (!sub.frame) return "준비 중";
+    // "틀 있음"은 화면에 FrameBox(암기할 틀)가 실제로 들어 있을 때만
+    if ("frameBox" in sub) return sub.frameBox ? "틀 있음" : "내용 있음";
+    return "틀 있음"; // 아직 frameBox 플래그를 쓰지 않는 과목 파일
+  };
+  const activeOf = (sub) => !!(sub.subs || sub.frame);
+
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <div style={{ marginBottom: 24 }}>
+          {eyebrow && (
+            <div style={{ fontFamily: mono, fontSize: 12, letterSpacing: 3, color: "#8A8F98", marginBottom: 8 }}>
+              {eyebrow}
+            </div>
+          )}
+          <h1 style={{ fontFamily: serif, fontSize: 26, fontWeight: 700, margin: 0 }}>{title}</h1>
+          <div style={divider} />
+        </div>
+
+        {search}
+
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: 14 }}>
+          {subsections.map((sub) => (
+            <button
+              key={sub.key}
+              onClick={() => onSelect(sub)}
+              style={{
+                textAlign: "left",
+                cursor: "pointer",
+                background: "#171D24",
+                border: "1px solid #2A3038",
+                borderLeft: `4px solid ${activeOf(sub) ? ACCENT : "#3A4048"}`,
+                borderRadius: 4,
+                padding: "18px",
+              }}
+            >
+              <div
+                style={{
+                  fontFamily: serif,
+                  fontSize: 17,
+                  fontWeight: 700,
+                  color: "#EDE7D9",
+                  marginBottom: 6,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 8,
+                  flexWrap: "wrap",
+                }}
+              >
+                {sub.star && <span style={{ color: CRITICAL_COLOR, fontSize: 15 }}>★</span>}
+                {sub.label}
+                {sub.badge && (
+                  <span
+                    style={{
+                      fontFamily: mono,
+                      fontSize: 10,
+                      fontWeight: 700,
+                      letterSpacing: 0.5,
+                      color: "#FFFFFF",
+                      background: CRITICAL_COLOR,
+                      borderRadius: 3,
+                      padding: "2px 6px",
+                      flexShrink: 0,
+                    }}
+                  >
+                    {sub.badge}
+                  </span>
+                )}
+              </div>
+              <div style={{ fontFamily: mono, fontSize: 11, color: activeOf(sub) ? ACCENT : "#5B6470" }}>
+                {statusOf(sub)}
+              </div>
+            </button>
+          ))}
+        </div>
+
+        {intro && <div style={{ marginTop: 24 }}>{intro}</div>}
+      </div>
+      {find}
+    </div>
+  );
+}
+
+/* ===================================================
+   화면 3-a: 준비중
+=================================================== */
+function ComingSoonScreen({ crumbItems, title }) {
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <h1 style={{ fontFamily: serif, fontSize: 26, fontWeight: 700, margin: 0 }}>{title}</h1>
+        <div style={divider} />
+        <div style={{ ...box, marginTop: 20, padding: "18px 20px", fontFamily: mono, fontSize: 13, color: "#8A8F98" }}>
+          이 항목의 틀은 아직 준비 중입니다
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ===================================================
+   틀 A: 기부금 한도시부인 (법인세 CH.06)
+=================================================== */
+
+function BulletList({ items }) {
+  return (
+    <ul style={{ margin: 0, paddingLeft: 18, listStyle: "none" }}>
+      {items.map((it, i) => (
+        <li key={i} style={{ marginBottom: 6 }}>
+          <span style={{ position: "relative", left: -14, color: "#5B6470" }}>•</span>
+          {typeof it === "string" ? (
+            <M>{it}</M>
+          ) : (
+            <>
+              <M>{it.main}</M>
+              <ul style={{ margin: "4px 0 0", paddingLeft: 16, listStyle: "none" }}>
+                {it.sub.map((s, j) => (
+                  <li key={j} style={{ marginBottom: 4 }}>
+                    <span style={{ color: "#5B6470" }}>− </span>
+                    <M>{s}</M>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+
+function CaseTimeline({ accent, title, events, note }) {
+  return (
+    <div style={{ marginBottom: 18 }}>
+      <div style={{ fontFamily: serif, fontSize: 13.5, fontWeight: 700, color: "#EDE7D9", marginBottom: 10 }}>
+        {title}
+      </div>
+
+      <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 4 }}>
+        {events.map((e, i) => (
+          <div
+            key={i}
+            style={{
+              flex: "1 1 0",
+              minWidth: 128,
+              borderTop: `2px solid ${e.fail ? "#5B6470" : accent}`,
+              paddingTop: 10,
+            }}
+          >
+            <div style={{ fontFamily: mono, fontSize: 10.5, color: "#8A8F98", marginBottom: 4 }}>{e.period}</div>
+            <div style={{ fontSize: 12.5, color: "#EDE7D9", marginBottom: 2 }}>{e.label}</div>
+            <div style={{ fontFamily: mono, fontSize: 12.5, color: "#C7C2B4", marginBottom: 8 }}>{e.amount}</div>
+            <div style={{ fontSize: 11.5, color: "#8A8F98", lineHeight: 1.65 }}>{e.result}</div>
+          </div>
+        ))}
+      </div>
+
+      {note && (
+        <div
+          style={{
+            marginTop: 10,
+            padding: "10px 12px",
+            background: "#12181F",
+            border: "1px solid #2A3038",
+            borderRadius: 4,
+            fontSize: 12,
+            color: "#C7C2B4",
+            lineHeight: 1.75,
+          }}
+        >
+          {note}
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+const CIRCLED = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩", "⑪", "⑫"];
+
+function CaseList({ items }) {
+  return (
+    <div>
+      {items.map((it, i) => (
+        <div
+          key={i}
+          style={{
+            display: "flex",
+            gap: 10,
+            padding: "10px 12px",
+            marginBottom: 6,
+            borderRadius: 4,
+            background: it.mark ? "#1A2129" : "transparent",
+            borderLeft: `3px solid ${it.mark ? "#EDE7D9" : "transparent"}`,
+          }}
+        >
+          <span
+            style={{
+              flexShrink: 0,
+              fontSize: 13,
+              color: it.mark ? "#EDE7D9" : "#5B6470",
+              fontWeight: it.mark ? 700 : 400,
+            }}
+          >
+            {CIRCLED[i]}
+          </span>
+          <div
+            style={{
+              flex: 1,
+              minWidth: 0,
+              fontSize: 12.5,
+              lineHeight: 1.75,
+              color: it.mark ? "#EDE7D9" : "#8A8F98",
+            }}
+          >
+            {it.mark ? <K>{it.text}</K> : it.text}
+            {it.tag && (
+              <span
+                style={{
+                  marginLeft: 6,
+                  fontFamily: mono,
+                  fontSize: 10.5,
+                  color: "#8A8F98",
+                  border: "1px solid #3A4048",
+                  borderRadius: 3,
+                  padding: "1px 5px",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {it.tag}
+              </span>
+            )}
+            {it.why && <span style={{ color: "#5B6470" }}> (∵ {it.why})</span>}
+
+            {it.subs && (
+              <div style={{ marginTop: 6 }}>
+                {it.subs.map((s, j) => (
+                  <div
+                    key={j}
+                    style={{
+                      display: "flex",
+                      gap: 6,
+                      marginBottom: 5,
+                      color: "#8A8F98",
+                      fontSize: 12,
+                      lineHeight: 1.7,
+                      fontWeight: 400,
+                    }}
+                  >
+                    <span style={{ color: "#5B6470", flexShrink: 0 }}>•</span>
+                    <span>
+                      {s.t}
+                      {s.compare && (
+                        <span
+                          style={{
+                            marginLeft: 6,
+                            fontFamily: mono,
+                            fontSize: 10.5,
+                            color: "#12181F",
+                            background: "#B85C5C",
+                            borderRadius: 3,
+                            padding: "1px 5px",
+                            whiteSpace: "nowrap",
+                            fontWeight: 700,
+                          }}
+                        >
+                          {s.compare}
+                        </span>
+                      )}
+                      {s.example && (
+                        <div style={{ marginTop: 4, color: "#5B6470", fontSize: 11.5 }}>{s.example}</div>
+                      )}
+                      {s.compareTable && (
+                        <div
+                          style={{
+                            marginTop: 8,
+                            display: "flex",
+                            flexWrap: "wrap",
+                            gap: 8,
+                          }}
+                        >
+                          {[s.compareTable.left, s.compareTable.right].map((side, k) => (
+                            <div
+                              key={k}
+                              style={{
+                                flex: "1 1 220px",
+                                minWidth: 0,
+                                padding: "10px 12px",
+                                background: "#12181F",
+                                border: "1px solid #2A3038",
+                                borderTop: `2px solid ${side.positive ? "#EDE7D9" : "#B85C5C"}`,
+                                borderRadius: 3,
+                                fontSize: 11.5,
+                                lineHeight: 1.7,
+                              }}
+                            >
+                              <div style={{ color: "#EDE7D9", fontWeight: 700, marginBottom: 5 }}>
+                                {side.title}
+                              </div>
+                              <div style={{ color: "#8A8F98", marginBottom: 5 }}>{side.body}</div>
+                              <div style={{ color: "#5B6470", marginBottom: 6 }}>∵ {side.why}</div>
+                              <div
+                                style={{
+                                  fontFamily: mono,
+                                  fontSize: 11.5,
+                                  fontWeight: 700,
+                                  color: side.positive ? "#EDE7D9" : "#B85C5C",
+                                }}
+                              >
+                                ⇒ {side.result}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {it.note && (
+              <div style={{ marginTop: 6, color: "#8A8F98", fontSize: 12, lineHeight: 1.7, fontWeight: 400 }}>
+                {it.note}
+              </div>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+
+const MNEMONIC_BG = "#2F6B52";
+
+/** 앞글자에 하이라이트를 준다 (암기용 두문자) */
+function Mn({ children }) {
+  const s = String(children);
+  return (
+    <>
+      <span
+        style={{
+          background: MNEMONIC_BG,
+          color: "#FFFFFF",
+          borderRadius: 3,
+          padding: "0 3px",
+          fontWeight: 700,
+        }}
+      >
+        {s.charAt(0)}
+      </span>
+      {s.slice(1)}
+    </>
+  );
+}
+
+
+/* ===================================================
+   찾기 기능
+   - ChapterSearch : 챕터 소분류 화면에서 챕터 전체를 검색 → 결과를 누르면 그 화면으로 이동
+   - FindScope     : 내용 화면 안에서 찾기 (Ctrl+F 처럼 표시 · ▲▼ 이동)
+   - data-find-skip 이 붙은 곳(브레드크럼, 화면 위 작은 제목)과 버튼 · 메모 입력칸은 검색하지 않는다
+=================================================== */
+const FIND_BLOCK_TAGS = new Set([
+  "DIV", "P", "LI", "UL", "OL", "TD", "TH", "TR", "TABLE", "H1", "H2", "H3", "H4", "H5", "H6", "SECTION", "text", "tspan",
+]);
+const FIND_SKIP_TAGS = new Set(["TEXTAREA", "BUTTON", "INPUT", "SCRIPT", "STYLE", "defs"]);
+
+/** root 안의 글자를 이어 붙인 문자열과, 글자 위치 → 텍스트 노드 대응표 */
+function collectFindText(root) {
+  const nodes = [];
+  let text = "";
+  let prevBlock = null;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(n) {
+      if (!n.nodeValue) return NodeFilter.FILTER_REJECT;
+      for (let el = n.parentElement; el && el !== root; el = el.parentElement) {
+        if (FIND_SKIP_TAGS.has(el.tagName) || el.hasAttribute("data-find-skip")) return NodeFilter.FILTER_REJECT;
+      }
+      return NodeFilter.FILTER_ACCEPT;
+    },
+  });
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    let block = n.parentElement;
+    while (block && block !== root && !FIND_BLOCK_TAGS.has(block.tagName)) block = block.parentElement;
+    if (text && block !== prevBlock) text += " "; // 다른 칸·줄의 글자끼리 붙어서 검색되지 않게
+    nodes.push({ node: n, start: text.length });
+    text += n.nodeValue;
+    prevBlock = block;
+  }
+  return { text, nodes };
+}
+
+function normFind(q) {
+  return (q || "").trim().toLowerCase();
+}
+
+function findAll(text, q) {
+  const out = [];
+  if (!q) return out;
+  const lower = text.toLowerCase();
+  let p = lower.indexOf(q);
+  while (p !== -1 && out.length < 999) {
+    out.push(p);
+    p = lower.indexOf(q, p + q.length);
+  }
+  return out;
+}
+
+function locateFind(nodes, pos, isEnd) {
+  for (let i = 0; i < nodes.length; i++) {
+    const { node, start } = nodes[i];
+    const len = node.nodeValue.length;
+    if (isEnd ? pos <= start + len : pos < start + len) {
+      return { node, offset: Math.max(0, Math.min(len, pos - start)) };
+    }
+  }
+  const last = nodes[nodes.length - 1];
+  return { node: last.node, offset: last.node.nodeValue.length };
+}
+
+/** 렌더링 중 에러가 나는 화면이 있어도 검색 전체가 멈추지 않게 */
+class FindErrorBoundary extends React.Component {
+  constructor(p) {
+    super(p);
+    this.state = { err: false };
+  }
+  static getDerivedStateFromError() {
+    return { err: true };
+  }
+  render() {
+    return this.state.err ? null : this.props.children;
+  }
+}
+
+const FIND_TEXT_CACHE = new Map(); // 내용 컴포넌트 → 화면 글자
+
+const findMark = { background: "rgba(230, 200, 70, 0.38)", color: "#EDE7D9", borderRadius: 2, padding: "0 1px" };
+
+/**
+ * 챕터 전체 검색
+ * entries : [{ key, label, Frame }]  (label = "소분류 › 소분류")
+ * onOpen(entry, query, index) : 결과를 눌렀을 때 (index = 그 화면에서 몇 번째 일치)
+ */
+function ChapterSearch({ entries, accent, initialQuery = "", onQueryChange, onOpen, placeholder = "이 과목 전체에서 찾기" }) {
+  const ACCENT = accent || "#8A8F98";
+  const [q, setQ] = useState(initialQuery);
+  const [dq, setDq] = useState(normFind(initialQuery));
+  const [, setTick] = useState(0);
+  const hiddenRef = useRef(null);
+
+  useEffect(() => {
+    if (onQueryChange) onQueryChange(q);
+    const t = setTimeout(() => setDq(normFind(q)), 200);
+    return () => clearTimeout(t);
+  }, [q]);
+
+  // 아직 글자를 모으지 않은 화면은 보이지 않게 한 번 그려서 글자만 모은다
+  const missingAll = dq ? entries.filter((e) => !FIND_TEXT_CACHE.has(e.Frame)) : [];
+  const missing = missingAll.slice(0, 8); // 화면이 많으면 8개씩 나눠서 (멈춤 방지)
+  useLayoutEffect(() => {
+    if (!missing.length || !hiddenRef.current) return;
+    hiddenRef.current.querySelectorAll("[data-find-i]").forEach((el) => {
+      const e = missing[Number(el.getAttribute("data-find-i"))];
+      if (e) FIND_TEXT_CACHE.set(e.Frame, collectFindText(el).text);
+    });
+    const t = setTimeout(() => setTick((x) => x + 1), 0);
+    return () => clearTimeout(t);
+  });
+
+  const results = [];
+  let total = 0;
+  if (dq) {
+    entries.forEach((e) => {
+      const t = FIND_TEXT_CACHE.get(e.Frame);
+      if (t == null) return;
+      const idx = findAll(t, dq);
+      if (idx.length) {
+        results.push({ e, t, idx });
+        total += idx.length;
+      }
+    });
+  }
+
+  const snippet = (t, i) => {
+    const a = Math.max(0, i - 28);
+    const b = Math.min(t.length, i + dq.length + 40);
+    return (
+      <>
+        {a > 0 && "…"}
+        {t.slice(a, i)}
+        <span style={findMark}>{t.slice(i, i + dq.length)}</span>
+        {t.slice(i + dq.length, b)}
+        {b < t.length && "…"}
+      </>
+    );
+  };
+
+  return (
+    <div style={{ marginBottom: 22 }}>
+      <div style={{ position: "relative" }}>
+        <span
+          style={{
+            position: "absolute",
+            left: 11,
+            top: "50%",
+            transform: "translateY(-50%)",
+            color: "#5B6470",
+            fontSize: 13,
+            pointerEvents: "none",
+          }}
+        >
+          🔍
+        </span>
+        <input
+          type="search"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder={placeholder}
+          style={{
+            ...noteInput,
+            fontSize: 16,
+            padding: "10px 12px 10px 34px",
+            borderColor: q ? ACCENT : "#2A3038",
+          }}
+        />
+      </div>
+
+      {dq && (
+        <div style={{ marginTop: 10 }}>
+          <div style={{ fontFamily: mono, fontSize: 11.5, color: "#8A8F98", marginBottom: 8 }}>
+            {missing.length
+              ? `찾는 중… ${entries.length - missingAll.length}/${entries.length}`
+              : results.length
+              ? `${results.length}개 화면 · ${total}곳`
+              : "찾는 내용이 없습니다"}
+          </div>
+          {results.map(({ e, t, idx }) => (
+            <div key={e.key} style={{ ...box, marginBottom: 8, borderLeft: `3px solid ${ACCENT}` }}>
+              <button
+                onClick={() => onOpen(e, dq, 0)}
+                style={{
+                  width: "100%",
+                  textAlign: "left",
+                  cursor: "pointer",
+                  background: "transparent",
+                  border: "none",
+                  padding: "10px 12px 4px",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 8,
+                }}
+              >
+                <span style={{ fontFamily: serif, fontSize: 14, fontWeight: 700, color: "#EDE7D9", flex: 1 }}>
+                  {e.label}
+                </span>
+                <span style={{ fontFamily: mono, fontSize: 11, color: ACCENT, flexShrink: 0 }}>{idx.length}곳 ›</span>
+              </button>
+              <div style={{ padding: "0 4px 6px" }}>
+                {idx.slice(0, 3).map((i, k) => (
+                  <button
+                    key={k}
+                    onClick={() => onOpen(e, dq, k)}
+                    style={{
+                      display: "block",
+                      width: "100%",
+                      textAlign: "left",
+                      cursor: "pointer",
+                      background: "transparent",
+                      border: "none",
+                      borderTop: "1px solid #22282F",
+                      padding: "7px 8px",
+                      fontSize: 12.5,
+                      lineHeight: 1.7,
+                      color: "#8A8F98",
+                    }}
+                  >
+                    {snippet(t, i)}
+                  </button>
+                ))}
+                {idx.length > 3 && (
+                  <div style={{ fontFamily: mono, fontSize: 11, color: "#5B6470", padding: "2px 8px 4px" }}>
+                    + {idx.length - 3}곳 더 (화면에서 ▼로 이동)
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {missing.length > 0 && (
+        <div ref={hiddenRef} aria-hidden="true" style={{ display: "none" }}>
+          {missing.map((e, i) => (
+            <div key={e.key} data-find-i={i}>
+              <FindErrorBoundary>
+                <e.Frame crumbItems={[]} />
+              </FindErrorBoundary>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * 챕터 안에서 찾기 — 챕터에 들어가면(소분류 목록 화면) 오른쪽 아래 돋보기
+ * 누르면 아래에서 찾기 창이 열리고, 이 챕터의 내용 화면 전체에서 찾는다
+ */
+function ChapterFindButton({ entries, accent, onOpen, initialQuery = "", onQueryChange }) {
+  const ACCENT = accent || "#8A8F98";
+  const [open, setOpen] = useState(!!initialQuery);
+  return open ? (
+    <>
+      <div style={{ height: "60vh" }} />
+      <div
+        data-find-skip=""
+        style={{
+          position: "fixed",
+          left: 0,
+          right: 0,
+          bottom: 0,
+          maxHeight: "60vh",
+          overflowY: "auto",
+          padding: "12px 12px calc(12px + env(safe-area-inset-bottom))",
+          background: "rgba(18, 24, 31, 0.97)",
+          borderTop: `1px solid ${ACCENT}`,
+          zIndex: 50,
+        }}
+      >
+        <div style={{ maxWidth: 900, margin: "0 auto" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+            <span style={{ fontFamily: mono, fontSize: 11.5, color: ACCENT }}>이 챕터에서 찾기</span>
+            <button
+              onClick={() => setOpen(false)}
+              aria-label="닫기"
+              style={{
+                cursor: "pointer",
+                background: "transparent",
+                border: "1px solid #2A3038",
+                borderRadius: 4,
+                color: "#C7C2B4",
+                fontSize: 13,
+                width: 34,
+                height: 34,
+              }}
+            >
+              ✕
+            </button>
+          </div>
+          <ChapterSearch
+            entries={entries}
+            accent={ACCENT}
+            initialQuery={initialQuery}
+            onQueryChange={onQueryChange}
+            onOpen={onOpen}
+            placeholder="이 챕터에서 찾기"
+          />
+        </div>
+      </div>
+    </>
+  ) : (
+    <button
+      onClick={() => setOpen(true)}
+      aria-label="이 챕터에서 찾기"
+      style={{
+        position: "fixed",
+        right: 16,
+        bottom: "calc(16px + env(safe-area-inset-bottom))",
+        width: 46,
+        height: 46,
+        borderRadius: "50%",
+        cursor: "pointer",
+        background: "#171D24",
+        border: `1px solid ${ACCENT}`,
+        color: "#EDE7D9",
+        fontSize: 18,
+        zIndex: 50,
+        boxShadow: "0 2px 10px rgba(0,0,0,0.4)",
+      }}
+    >
+      🔍
+    </button>
+  );
+}
+
+/**
+ * 화면 안에서 찾기 — 내용 화면을 감싼다
+ * initialQuery 가 있으면 열리자마자 그 단어를 표시하고 initialIndex 번째로 이동
+ */
+function FindScope({ children, initialQuery = "", initialIndex = 0, accent }) {
+  const ACCENT = accent || "#8A8F98";
+  const rootRef = useRef(null);
+  const inputRef = useRef(null);
+  const firstRef = useRef(true);
+  const lastQRef = useRef("");
+  const wantJumpRef = useRef(false); // 검색어가 바뀌었을 때만 스크롤 (메모 입력 등으로 다시 찾을 땐 그대로)
+  const lastCurRef = useRef(-1);
+  const [open, setOpen] = useState(!!initialQuery);
+  const [q, setQ] = useState(initialQuery);
+  const [ranges, setRanges] = useState([]);
+  const [cur, setCur] = useState(0);
+  const [ver, setVer] = useState(0);
+  const canHL = typeof CSS !== "undefined" && CSS.highlights && typeof Highlight !== "undefined";
+
+  // 화면 글자가 바뀌면(빈칸 전환 등) 다시 찾기
+  useEffect(() => {
+    if (!open || !rootRef.current || typeof MutationObserver === "undefined") return;
+    let t;
+    const mo = new MutationObserver(() => {
+      clearTimeout(t);
+      t = setTimeout(() => setVer((v) => v + 1), 150);
+    });
+    mo.observe(rootRef.current, { childList: true, subtree: true, characterData: true });
+    return () => {
+      clearTimeout(t);
+      mo.disconnect();
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) {
+      setRanges([]);
+      return;
+    }
+    const t = setTimeout(
+      () => {
+        const qq = normFind(q);
+        if (!qq || !rootRef.current) {
+          setRanges([]);
+          return;
+        }
+        const { text, nodes } = collectFindText(rootRef.current);
+        const rs = findAll(text, qq).map((i) => {
+          const a = locateFind(nodes, i, false);
+          const b = locateFind(nodes, i + qq.length, true);
+          const r = document.createRange();
+          r.setStart(a.node, a.offset);
+          r.setEnd(b.node, b.offset);
+          return r;
+        });
+        setRanges(rs);
+        if (firstRef.current || lastQRef.current !== qq) wantJumpRef.current = true;
+        if (firstRef.current) {
+          firstRef.current = false;
+          setCur(Math.max(0, Math.min(initialIndex, rs.length - 1)));
+        } else if (lastQRef.current !== qq) {
+          setCur(0); // 검색어가 바뀌면 처음 결과부터
+        } else {
+          setCur((c) => Math.max(0, Math.min(c, rs.length - 1)));
+        }
+        lastQRef.current = qq;
+      },
+      firstRef.current ? 50 : 200
+    );
+    return () => clearTimeout(t);
+  }, [q, open, ver]);
+
+  // 표시 + 현재 결과로 스크롤
+  useEffect(() => {
+    if (canHL) {
+      if (ranges.length) CSS.highlights.set("cpa-find", new Highlight(...ranges));
+      else CSS.highlights.delete("cpa-find");
+      if (ranges[cur]) CSS.highlights.set("cpa-find-cur", new Highlight(ranges[cur]));
+      else CSS.highlights.delete("cpa-find-cur");
+    }
+    return () => {
+      if (canHL) {
+        CSS.highlights.delete("cpa-find");
+        CSS.highlights.delete("cpa-find-cur");
+      }
+    };
+  }, [ranges, cur]);
+
+  const jumpTo = (i) => {
+    const r = ranges[i];
+    if (!r) return;
+    const el = r.startContainer.parentElement;
+    if (el) el.scrollIntoView({ block: "center", behavior: "smooth" });
+    if (!canHL) {
+      try {
+        const s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+      } catch (e) {}
+    }
+  };
+  useEffect(() => {
+    if (wantJumpRef.current || lastCurRef.current !== cur) jumpTo(cur);
+    wantJumpRef.current = false;
+    lastCurRef.current = cur;
+  }, [ranges, cur]);
+
+  const step = (d) => {
+    if (!ranges.length) return;
+    setCur((c) => (c + d + ranges.length) % ranges.length);
+  };
+
+  const iconBtn = {
+    cursor: "pointer",
+    background: "transparent",
+    border: "1px solid #2A3038",
+    borderRadius: 4,
+    color: "#C7C2B4",
+    fontSize: 13,
+    width: 34,
+    height: 34,
+    flexShrink: 0,
+  };
+
+  return (
+    <>
+      <style>{`::highlight(cpa-find){background-color:rgba(230,200,70,0.38);color:#EDE7D9}::highlight(cpa-find-cur){background-color:#E6A23C;color:#12181F}`}</style>
+      <div ref={rootRef}>{children}</div>
+      {open && <div style={{ height: 70 }} />}
+
+      {open ? (
+        <div
+          data-find-skip=""
+          style={{
+            position: "fixed",
+            left: 0,
+            right: 0,
+            bottom: 0,
+            padding: "10px 12px calc(10px + env(safe-area-inset-bottom))",
+            background: "rgba(18, 24, 31, 0.96)",
+            borderTop: `1px solid ${ACCENT}`,
+            zIndex: 50,
+          }}
+        >
+          <div style={{ maxWidth: 900, margin: "0 auto", display: "flex", alignItems: "center", gap: 6 }}>
+            <input
+              ref={inputRef}
+              type="search"
+              value={q}
+              autoFocus={!initialQuery}
+              onChange={(e) => setQ(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  step(e.shiftKey ? -1 : 1);
+                } else if (e.key === "Escape") setOpen(false);
+              }}
+              placeholder="이 화면에서 찾기"
+              style={{ ...noteInput, flex: 1, minWidth: 0, fontSize: 16, padding: "7px 10px" }}
+            />
+            <span
+              style={{
+                fontFamily: mono,
+                fontSize: 12,
+                color: normFind(q) && !ranges.length ? CRITICAL_COLOR : "#8A8F98",
+                minWidth: 48,
+                textAlign: "center",
+                flexShrink: 0,
+              }}
+            >
+              {normFind(q) ? (ranges.length ? `${cur + 1}/${ranges.length}` : "0/0") : ""}
+            </span>
+            <button style={iconBtn} onClick={() => step(-1)} aria-label="이전">
+              ▲
+            </button>
+            <button style={iconBtn} onClick={() => step(1)} aria-label="다음">
+              ▼
+            </button>
+            <button style={iconBtn} onClick={() => setOpen(false)} aria-label="닫기">
+              ✕
+            </button>
+          </div>
+        </div>
+      ) : (
+        <button
+          onClick={() => setOpen(true)}
+          aria-label="이 화면에서 찾기"
+          style={{
+            position: "fixed",
+            right: 16,
+            bottom: "calc(16px + env(safe-area-inset-bottom))",
+            width: 46,
+            height: 46,
+            borderRadius: "50%",
+            cursor: "pointer",
+            background: "#171D24",
+            border: `1px solid ${ACCENT}`,
+            color: "#EDE7D9",
+            fontSize: 18,
+            zIndex: 50,
+            boxShadow: "0 2px 10px rgba(0,0,0,0.4)",
+          }}
+        >
+          🔍
+        </button>
+      )}
+    </>
+  );
+}
+
+/* ===================================================
+   내보내기
+=================================================== */
+export {
+  SUBJECTS,
+  SUBJECT_COLOR,
+  CATEGORY_SUBJECT,
+  CHAPTER_WORKSHEETS,
+  pageWrap,
+  inner,
+  divider,
+  box,
+  mono,
+  serif,
+  frameTh,
+  frameTd,
+  frameTdLabel,
+  miniTh,
+  miniTd,
+  miniTdLabel,
+  frameHeadStyle,
+  noteInput,
+  Breadcrumb,
+  BlankContext,
+  M,
+  K,
+  CRITICAL_COLOR,
+  CONNECTOR_COLOR,
+  VK,
+  Ex,
+  BLUE_COLOR,
+  BK,
+  W,
+  U,
+  OX,
+  OXCase,
+  Hl,
+  HL_GREEN,
+  HL_BLUE,
+  HL_YELLOW,
+  HL_PINK,
+  UL_GREEN,
+  UL_BLUE,
+  UL_RED,
+  UL_BLACK,
+  Star,
+  FrameBox,
+  ContentBox,
+  NotesSection,
+  FrameHeader,
+  SubjectScreen,
+  hasFrameBox,
+  SubsectionScreen,
+  ComingSoonScreen,
+  BulletList,
+  CaseTimeline,
+  CIRCLED,
+  CaseList,
+  MNEMONIC_BG,
+  Mn,
+  ChapterSearch,
+  ChapterFindButton,
+  FindScope,
+};

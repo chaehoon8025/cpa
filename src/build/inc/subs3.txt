@@ -1,0 +1,28 @@
+  "소득세-3": [
+    { key: "건물임대", label: "★ 건물임대(부동산임대) 모음", frame: "inc-rent-collect", frameBox: false },
+    {
+      key: "사업소득",
+      label: "3.1 사업소득",
+      frame: null,
+      subs: [
+        { key: "범위", label: "1. 사업소득의 범위", frame: "inc-biz-scope", frameBox: false },
+        { key: "비과세", label: "2. 비과세 사업소득", frame: "inc-biz-taxfree", frameBox: false },
+        {
+          key: "계산",
+          label: "3. 사업소득금액의 계산",
+          frame: null,
+          subs: [
+            { key: "계산구조", label: "(1) 계산구조 · 총수입금액", frame: "inc-biz-calc", frameBox: false },
+            { key: "필요경비", label: "(1) 필요경비산입 · 불산입 · 금전 외의 수입", frame: "inc-biz-expense", frameBox: false },
+            { key: "임대수입", label: "(2) 부동산임대업의 총수입금액", frame: "inc-rent-income", frameBox: false },
+            { key: "주택간주", label: "(2) 주택 수에 따른 과세 여부 · 간주임대료 사례", frame: "inc-rent-house", frameBox: false },
+            { key: "간주세부", label: "〔참고〕 간주임대료 관련 세부사항", frame: "inc-rent-detail", frameBox: false },
+          ],
+        },
+        { key: "수입시기", label: "4. 사업소득의 수입시기", frame: "inc-biz-timing", frameBox: false },
+        { key: "과세방법", label: "5. 사업소득의 과세방법", frame: "inc-biz-taxmethod", frameBox: false },
+      ],
+    },
+    { key: "법소비교", label: "3.2 법인세와 소득세 비교", frame: "inc-corp-compare", frameBox: false },
+    { key: "추계", label: "3.3 추계시 사업소득금액 계산", frame: "inc-biz-estimate", frameBox: false },
+  ],

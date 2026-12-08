@@ -1,0 +1,57 @@
+  "소득세-2": [
+    {
+      key: "이자소득",
+      label: "이자소득",
+      frame: null,
+      subs: [
+        { key: "범위", label: "이자소득의 범위", frame: "int-scope", frameBox: false },
+        {
+          key: "종류",
+          label: "이자소득의 종류",
+          frame: null,
+          subs: [
+            { key: "채권이자", label: "1. 채권 또는 증권의 이자와 할인액", frame: "int-bond", frameBox: false },
+            { key: "환매조건부", label: "2. 채권 또는 증권의 환매조건부 매매차익", frame: "int-repo", frameBox: false },
+            { key: "보험차익", label: "3. 보험차익", frame: "int-insurance", frameBox: false },
+            { key: "직장공제회", label: "4. 직장공제회 초과반환금", frame: "int-mutual", frameBox: false },
+            { key: "비영업대금", label: "5. 비영업대금의 이익", frame: "int-loan", frameBox: false },
+            { key: "유사이자", label: "6. 유사이자소득", frame: "inc-similar-interest", frameBox: false },
+            { key: "복합금융", label: "7. 이자부 복합금융거래에서 발생한 이익", frame: "int-hybrid", frameBox: false },
+          ],
+        },
+        { key: "제외", label: "이자소득으로 보지 않는 소득", frame: "int-not", frameBox: false },
+        { key: "비과세", label: "비과세 이자소득", frame: "int-taxfree", frameBox: false },
+        { key: "금액계산", label: "이자소득금액의 계산", frame: "int-amount", frameBox: false },
+        { key: "수입시기", label: "이자소득의 수입시기", frame: "int-timing", frameBox: false },
+      ],
+    },
+    {
+      key: "배당소득",
+      label: "배당소득",
+      frame: null,
+      subs: [
+        {
+          key: "범위",
+          label: "1. 배당소득의 범위",
+          frame: null,
+          subs: [
+            { key: "범위1", label: "범위 · 자본준비금 감액 배당 · 신탁 · 의제배당", frame: "inc-div-scope", frameBox: false },
+            { key: "범위2", label: "의제배당 사례 · 집합투자기구로부터의 이익 · 신탁의 이익", frame: "inc-div-scope2", frameBox: false },
+            { key: "범위3", label: "파생결합증권 · 조각투자 · 출자공동사업자 · 유사배당", frame: "inc-div-scope3", frameBox: false },
+          ],
+        },
+        { key: "비과세", label: "2. 비과세 배당소득", frame: "inc-div-taxfree", frameBox: false },
+        { key: "금액계산", label: "3. 배당소득금액의 계산 (Gross-up)", frame: "inc-div-amount", frameBox: false },
+        { key: "수입시기", label: "4. 배당소득의 수입시기", frame: "inc-div-timing", frameBox: false },
+      ],
+    },
+    {
+      key: "금융소득과세",
+      label: "금융소득의 과세방법",
+      frame: null,
+      subs: [
+        { key: "원천징수구분", label: "1. 원천징수 · 2. (1) 금융소득의 구분 · 무조건 분리과세", frame: "inc-fin-tax", frameBox: false },
+        { key: "금융소득금액", label: "장기채권 · 2. (2) 종합소득금액에 합산되는 금융소득금액", frame: "inc-fin-amount", frameBox: true },
+      ],
+    },
+  ],
