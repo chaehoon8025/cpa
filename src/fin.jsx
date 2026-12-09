@@ -124,27 +124,28 @@ export function FinanceChapterScreen({ onHome, onOpen, search, quiz = {}, onQuiz
           <div style={divider} />
         </div>
         {search}
+        <div style={{ display: "flex", alignItems: "stretch", marginBottom: 26, background: "#171D24", border: "1px solid #2A3038", borderLeft: `4px solid ${ACCENT}`, borderRadius: 4, overflow: "hidden" }}>
         <button
           onClick={() => onOpen({ category: "재무관리", num: 0, title: "공식 모음" })}
           style={{
-            width: "100%",
+            flex: 1,
+            minWidth: 0,
+            border: "none",
             textAlign: "left",
             cursor: "pointer",
             display: "flex",
             alignItems: "center",
             gap: 12,
             padding: "14px 18px",
-            marginBottom: 26,
             background: "#171D24",
-            border: "1px solid #2A3038",
-            borderLeft: `4px solid ${ACCENT}`,
-            borderRadius: 4,
           }}
         >
           <span style={{ fontFamily: mono, fontSize: 11, color: ACCENT, border: `1px solid ${ACCENT}`, borderRadius: 3, padding: "1px 7px", flexShrink: 0 }}>Chapter 0</span>
-          <span style={{ fontSize: 15, fontWeight: 700, color: "#EDE7D9", flex: 1 }}>공식 모음</span>
+          <span style={{ fontSize: 15, fontWeight: 700, color: "#EDE7D9", flex: 1, whiteSpace: "nowrap" }}>공식 모음</span>
           <span style={{ fontFamily: mono, fontSize: 11, color: ACCENT, flexShrink: 0 }}>챕터별 공식 · 의미 · 기호</span>
         </button>
+        {quiz["재무관리-0"] && QuizButton && <QuizButton accent={ACCENT} count={quiz["재무관리-0"].Q.length} onClick={() => onQuiz({ category: "재무관리", num: 0, title: "공식 모음" })} />}
+        </div>
         {FIN_PARTS.map((p) => (
           <div key={p.part} style={{ marginBottom: 26 }}>
             <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginBottom: 10 }}>
