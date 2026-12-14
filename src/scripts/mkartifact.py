@@ -61,7 +61,9 @@ open(f"{work}/entry.jsx", "w", encoding="utf-8").write(f'''import "{work}/shim.j
 import React from "react";
 import {{ createRoot }} from "react-dom/client";
 import App from "{src}/app.jsx";
+import AskClaude from "{src}/ask.jsx";
 createRoot(document.getElementById("root")).render(<App />);
+createRoot(document.getElementById("ask-root")).render(<AskClaude />);
 ''')
 env = dict(os.environ, NODE_PATH="/opt/npm-tools/node_modules")
 subprocess.run([ESBUILD, f"{work}/entry.jsx", "--bundle", "--minify", "--format=iife",
@@ -82,6 +84,7 @@ body { font-family: 'Noto Sans KR', system-ui, sans-serif; overflow-x: hidden; }
 </style>
 </head><body>
 <div id="root"></div>
+<div id="ask-root"></div>
 <script>""" + js + """</script>
 </body></html>
 """
