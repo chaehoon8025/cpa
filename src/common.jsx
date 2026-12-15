@@ -97,6 +97,8 @@ const CHAPTER_WORKSHEETS = {
   "재무관리-6": "has-subs",
   "재무관리-7": "has-subs",
   "재무관리-8": "has-subs",
+  "재무관리-9": "has-subs",
+  "재무관리-10": "has-subs",
 };
 
 // 챕터 안에서 다시 나뉘는 소분류

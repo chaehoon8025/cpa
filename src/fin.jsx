@@ -48,6 +48,8 @@ export const FIN_CATEGORIES = {
     "위험과 평균-분산 기준",
     "포트폴리오 선택이론",
     "자본자산가격결정모형(CAPM)",
+    "차익거래가격결정모형(APT)",
+    "효율적 자본시장과 자본조달",
   ],
 };
 
@@ -73,7 +75,7 @@ export const FIN_PARTS = [
     chapters: [
       { no: 3, title: "포트폴리오 선택이론", nums: [6, 7] },
       { no: 4, title: "자본자산가격결정모형 (CAPM)", nums: [8] },
-      { no: 5, title: "차익거래가격결정모형 (APT)", nums: [] },
+      { no: 5, title: "차익거래가격결정모형 (APT)", nums: [9] },
     ],
   },
   {
@@ -81,7 +83,7 @@ export const FIN_PARTS = [
     title: "자본구조와 기업가치평가",
     color: "#4F7FB0",
     chapters: [
-      { no: 6, title: "효율적 자본시장과 자본조달", nums: [] },
+      { no: 6, title: "효율적 자본시장과 자본조달", nums: [10] },
       { no: 7, title: "자본구조이론", nums: [] },
       { no: 8, title: "자본조달을 고려한 투자의사결정과 경영성과 분석", nums: [] },
       { no: 9, title: "배당정책", nums: [] },
@@ -7307,23 +7309,1665 @@ function Fin8RealContent({ crumbItems }) {
 }
 
 /* ===================================================
+   CH.09 차익거래가격결정모형(APT) (강의노트 9-1 ~ 9-13, 제1절 ~ 제6절, 2026-12-15) — 손글씨 빨간 ★★
+   - 형광펜(노랑) : 요인모형(linear factor model) · 단일요인모형 Ri−E(Ri)=biF+ei / Ri=E(Ri)+biF+ei / Var · Cov
+   - 손글씨 : 제목 옆 CAPM · APT 흐름 메모, 「= 시장모형」, Cov(Fk, Fl) 「= 0」
+   - 인쇄 색글씨(파랑 · 빨강 · 주황)는 교재 그대로 F_BL · F_RD · F_OR
+=================================================== */
+const F9_EYE = "재무관리 · CH.09 차익거래가격결정모형(APT)";
+const F9_TITLE = (t) => (
+  <>
+    <span style={{ color: CRITICAL_COLOR, fontSize: 18 }}>★★</span> {t}
+  </>
+);
+const c9 = (col, t) => <span style={{ color: col }}>{t}</span>;
+const R9 = (s) => (
+  <Fi>
+    R<sub>{s}</sub>
+  </Fi>
+);
+const E9 = (x) => (
+  <>
+    <Fi>E</Fi>({x})
+  </>
+);
+const b9 = (s, p) => (
+  <Fi>
+    b<sub>{s}</sub>
+    {p && <sup>{p}</sup>}
+  </Fi>
+);
+const B9 = (s) => (
+  <Fi>
+    β<sub>{s}</sub>
+  </Fi>
+);
+const F9 = (s) => (
+  <Fi>
+    F<sub>{s}</sub>
+  </Fi>
+);
+const f9 = (s) => (
+  <Fi>
+    f<sub>{s}</sub>
+  </Fi>
+);
+const e9 = (s = "i") => (
+  <Fi>
+    e<sub>{s}</sub>
+  </Fi>
+);
+const L9 = (s) => (
+  <Fi>
+    λ<sub>{s}</sub>
+  </Fi>
+);
+const w9 = (s) => (
+  <Fi>
+    w<sub>{s}</sub>
+  </Fi>
+);
+const V9 = (x) => (
+  <>
+    <Fi>Var</Fi>({x})
+  </>
+);
+const C9 = (a, b) => (
+  <>
+    <Fi>Cov</Fi>({a}, {b})
+  </>
+);
+const Rf9 = R9("f");
+const MRP9 = (
+  <>
+    {"{"}
+    {E9(R9("m"))} − {Rf9}
+    {"}"}
+  </>
+);
+const F9_CELL = { border: "1px solid #3A4048", padding: "10px 8px", textAlign: "center", fontSize: 12.5, lineHeight: 1.6, ...F_MATH, fontStyle: "normal" };
+
+/* ---------- 제1절 요인모형 ---------- */
+function Fin9FactorContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F9_EYE} title={F9_TITLE("제1절 요인모형")} />
+        <div style={{ ...F_P, marginBottom: 12 }}>
+          <FMe>
+            CAPM : 시장모형 ({B9("i")} 확인) → 시장균형모형 → SML
+            <br />
+            APT : 요인모형 ({b9("i")} 확인) → 시장균형모형 → APT
+          </FMe>
+        </div>
+
+        <ContentBox accent={ACCENT} label="요인모형의 의의">
+          <div style={F_P}>
+            ① {fy("요인모형(linear factor model)")}: 모든 자산에 공통적으로 영향을 미치는 공통요인의 변동이 개별자산의 수익률의 변동을 설명할 수 있다는 모형으로 수익률생성모형이라고도 한다.
+          </div>
+          <div style={F_EQ}>
+            • {c9(F_BL, <>{R9("i")} = {E9(R9("i"))} + {b9("i1")}{F9(1)} + {b9("i2")}{F9(2)} + ⋯ + {b9("ik")}{F9("k")} + {e9()}</>)}
+            <br />
+            <span style={{ fontSize: 11, color: "#8A8F98", fontStyle: "normal" }}>&nbsp;&nbsp;&nbsp;&nbsp;{b9("i1")}{F9(1)} + ⋯ + {b9("ik")}{F9("k")} : 공통요인에 의한 변동 &nbsp;/&nbsp; {e9()} : 개별기업 특성에 의한 변동</span>
+          </div>
+          <div style={F_P}>
+            ② 개별주식의 실제수익률({R9("i")})이 기대수익률({E9(R9("i"))})과 차이가 나는 부분을 위험이라 한다.
+            <br />③ 개별주식 전체에 영향을 미치는 거시적 공통요인(factor)에 의한 변동({b9("ik")}{F9("k")})을 체계적위험에 의한 수익률 변동으로 보며, 개별 기업의 특성으로 인한 수익률 변동({e9()})을 기업특성위험(firm−specific risk) 또는 비체계적위험에 의한 변동으로 본다.
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="1. 요인모형의 가정">
+          <div style={F_P}>
+            ① 공통요인의 예측오차는 없다. ➡ {E9(F9("k"))} = 0
+            <br />② 개별기업특성요인은 없을 것으로 예상된다. ➡ {E9(e9())} = 0 ➡ 시장모형과 동일
+            <br />③ 공통요인과 개별기업특성요인은 상관관계가 없다. ➡ {C9(F9("k"), e9())} = 0 ➡ 시장모형과 동일
+            <br />④ 개별기업특성요인 간의 상관관계는 없다. ➡ {C9(e9(), e9("k"))} = 0 ➡ 시장모형과 동일
+            <br />⑤ 공통요인간 상관관계 없다. ➡ {C9(F9("k"), F9("l"))} <FMe>= 0</FMe>
+          </div>
+          <FFig title="• 그림 01  공통요인의 예측오차" minWidth={560}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 18, ...F_P, ...F_MATH, fontStyle: "normal" }}>
+              <div>
+                <div style={{ color: F_GR }}>공통요인 <Fi>f</Fi></div>
+                <div>
+                  {R9("m")} ⟶ 30% / 10% (확률 0.5씩)
+                </div>
+                <div style={{ color: F_GR }}>{E9(<Fi>f</Fi>)}</div>
+                <div>
+                  {E9(R9("m"))} = 0.5 × 30% + 0.5 × 10% = 20%
+                </div>
+                <div style={{ color: F_GR }}>{V9(<Fi>f</Fi>)}</div>
+                <div>
+                  {V9(R9("m"))} = (30% − 20%)² × 0.5 + (10% − 20%)² × 0.5 = 0.01
+                </div>
+              </div>
+              <div>
+                <div style={{ color: F_OR }}>
+                  공통요인의 편차 = <Fi>F</Fi> = <Fi>f</Fi> − {E9(<Fi>f</Fi>)}
+                </div>
+                <div>
+                  <Fi>F</Fi> ⟶ +10% / −10%
+                </div>
+                <div style={{ color: F_OR }}>{E9(<Fi>F</Fi>)}</div>
+                <div>{E9(<Fi>F</Fi>)} = 0.5 × 10% + 0.5 × (−10%) = 0</div>
+                <div style={{ color: F_OR }}>{V9(<Fi>F</Fi>)}</div>
+                <div>
+                  {V9(<Fi>F</Fi>)} = (10% − 0)² × 0.5 + (−10% − 0)² × 0.5 = 0.01 <span style={{ color: F_RD }}>(= {V9(<Fi>f</Fi>)})</span>
+                </div>
+              </div>
+            </div>
+          </FFig>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label={<>2. 단일요인모형(single factor model) <FMe>= 시장모형</FMe></>}>
+          <div style={F_P}>
+            <b>(1) 단일요인모형의 이해</b>
+            <br />① 시장의 개별증권에 공통적인 영향을 미치는 요인이 하나인 모형이다.
+            <br />② 개별증권과의 선형회귀모형
+          </div>
+          <div style={F_EQ}>
+            • {R9("i")} = <Fi>α<sub>i</sub></Fi> + {b9("i")}<Fi>f</Fi> + {e9()} &nbsp;&nbsp;&nbsp;&nbsp;<span style={{ fontStyle: "normal" }}><Fi>f</Fi> = 공통요인의 변동률</span>
+          </div>
+          <div style={F_P}>③ 단일요인모형하의 기대수익률</div>
+          <div style={F_EQ}>
+            • {E9(R9("i"))} = <Fi>α<sub>i</sub></Fi> + {b9("i")}{E9(<Fi>f</Fi>)} + {E9(e9())}
+            <br />
+            &nbsp;&nbsp;➡ {E9(R9("i"))} = <Fi>α<sub>i</sub></Fi> + {b9("i")}{E9(<Fi>f</Fi>)} &nbsp;&nbsp;&nbsp;&nbsp;∵ {E9(e9())} = 0
+          </div>
+          <div style={F_P}>④ 실제수익률({R9("i")})에서 기대수익률({E9(R9("i"))})을 차감</div>
+          <div style={F_EQ}>
+            • {R9("i")} − {E9(R9("i"))} = (<Fi>α<sub>i</sub></Fi> + {b9("i")}<Fi>f</Fi> + {e9()}) − (<Fi>α<sub>i</sub></Fi> + {b9("i")}{E9(<Fi>f</Fi>)})
+            <br />
+            &nbsp;&nbsp;➡ {R9("i")} − {E9(R9("i"))} = {b9("i")}{"{"}
+            <Fi>f</Fi> − {E9(<Fi>f</Fi>)}
+            {"}"} + {e9()}
+            <br />
+            &nbsp;&nbsp;➡ {fy(c9(F_BL, <>{R9("i")} − {E9(R9("i"))} = {b9("i")}<Fi>F</Fi> + {e9()}</>))}
+          </div>
+          <div style={F_P}>
+            ⑤ <Fi>F</Fi> = <Fi>f</Fi> − {E9(<Fi>f</Fi>)} = 공통요인의 실제변동률 − 예상변동률
+            <br />
+            &nbsp;&nbsp;➡ 공통요인의 실제변동이 예상치에서 벗어난 정도를 측정하는 예측오차를 의미한다.
+            <br />⑥ 요인모형: 개별주식의 실제수익률과 예상수익률의 차이는 공통요인의 변동이 영향을 미친 부분과 개별기업특성의 변동이 영향을 미친 부분으로 구분된다.
+          </div>
+          <div style={F_EQ}>
+            • {R9("i")} − {E9(R9("i"))} = {b9("i")}<Fi>F</Fi> + {e9()}
+            <br />
+            &nbsp;&nbsp;➡ {fy(c9(F_RD, <>{R9("i")} = {E9(R9("i"))} + {b9("i")}<Fi>F</Fi> + {e9()}</>))}
+          </div>
+          <div style={F_P}>
+            <b>(2) 단일요인모형의 분산</b>
+            <br />① 단일요인모형하의 분산
+          </div>
+          <div style={F_EQ}>
+            • {V9(R9("i"))} = <Fi>Var</Fi>({E9(R9("i"))} + {b9("i")}<Fi>F</Fi> + {e9()}) = {b9("i", 2)}{V9(<Fi>F</Fi>)} + {V9(e9())} + 2{b9("i")}{C9(<Fi>F</Fi>, e9())}
+            <br />• {fy(c9(F_RD, <>{V9(R9("i"))} = {b9("i", 2)}{V9(<Fi>F</Fi>)} + {V9(e9())}</>))} &nbsp;&nbsp;&nbsp;&nbsp;∵ {C9(<Fi>F</Fi>, e9())} = 0
+            <br />
+            <span style={{ fontStyle: "normal" }}>&nbsp;&nbsp;&nbsp;&nbsp;➡ 접근방법에 차이가 있을 뿐 시장모형과 동일</span>
+          </div>
+          <div style={F_P}>② 단일요인모형하의 개별자산 간의 공분산</div>
+          <div style={F_EQ}>
+            • {fy(c9(F_RD, <>{C9(R9("i"), R9("j"))} = {b9("i")}{b9("j")}{V9(<Fi>F</Fi>)}</>))} &nbsp;&nbsp;&nbsp;&nbsp;<span style={{ fontStyle: "normal" }}>➡ 시장모형과 동일</span>
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="3. 다요인모형(multi factor model)">
+          <div style={F_P}>
+            <b>(1) 다요인모형의 이해</b>
+            <br />① 시장의 개별증권에 공통적인 영향을 미치는 요인이 여러 개인 모형이다.
+            <br />② 개별증권과의 선형회귀모형
+          </div>
+          <div style={F_EQ}>
+            • {R9("i")} = <Fi>α<sub>i</sub></Fi> + {b9("i1")}{f9(1)} + {b9("i2")}{f9(2)} + ⋯ + {b9("ik")}{f9("k")} + {e9()} &nbsp;&nbsp;&nbsp;&nbsp;<span style={{ fontStyle: "normal" }}>{f9("k")} = 공통요인의 변동률</span>
+          </div>
+          <div style={F_P}>③ 다요인모형하의 기대수익률</div>
+          <div style={F_EQ}>
+            • {E9(R9("i"))} = <Fi>α<sub>i</sub></Fi> + {b9("i1")}{E9(f9(1))} + {b9("i2")}{E9(f9(2))} + ⋯ + {b9("ik")}{E9(f9("k"))} + {E9(e9())}
+            <br />
+            &nbsp;&nbsp;➡ {E9(R9("i"))} = <Fi>α<sub>i</sub></Fi> + {b9("i1")}{E9(f9(1))} + {b9("i2")}{E9(f9(2))} + ⋯ + {b9("ik")}{E9(f9("k"))} &nbsp;&nbsp;&nbsp;&nbsp;∵ {E9(e9())} = 0
+          </div>
+          <div style={F_P}>④ 실제수익률({R9("i")})에서 기대수익률({E9(R9("i"))})을 차감</div>
+          <div style={F_EQ}>
+            • {R9("i")} − {E9(R9("i"))} = {b9("i1")}{"{"}
+            {f9(1)} − {E9(f9(1))}
+            {"}"} + {b9("i2")}{"{"}
+            {f9(2)} − {E9(f9(2))}
+            {"}"} + ⋯ + {b9("ik")}{"{"}
+            {f9("k")} − {E9(f9("k"))}
+            {"}"} + {e9()}
+            <br />
+            &nbsp;&nbsp;➡ {c9(F_BL, <>{R9("i")} − {E9(R9("i"))} = {b9("i1")}{F9(1)} + {b9("i2")}{F9(2)} + ⋯ + {b9("ik")}{F9("k")} + {e9()}</>)}
+          </div>
+          <div style={F_P}>
+            ⑤ {F9("k")} = {f9("k")} − {E9(f9("k"))} = 공통요인의 실제변동률 − 예상변동률
+            <br />
+            &nbsp;&nbsp;➡ 공통요인의 실제변동이 예상치에서 벗어난 정도를 측정하는 예측오차를 의미한다.
+            <br />⑥ 요인모형: 개별주식의 실제수익률과 예상수익률의 차이는 공통요인의 변동이 영향을 미친 부분과 개별기업특성의 변동이 영향을 미친 부분으로 구분된다.
+          </div>
+          <div style={F_EQ}>
+            • {R9("i")} − {E9(R9("i"))} = {b9("i1")}{F9(1)} + {b9("i2")}{F9(2)} + ⋯ + {b9("ik")}{F9("k")} + {e9()}
+            <br />
+            &nbsp;&nbsp;➡ {c9(F_RD, <>{R9("i")} = {E9(R9("i"))} + {b9("i1")}{F9(1)} + {b9("i2")}{F9(2)} + ⋯ + {b9("ik")}{F9("k")} + {e9()}</>)}
+          </div>
+          <div style={F_P}>
+            <b>(2) 다요인모형의 분산</b>
+            <br />① 다요인모형하의 분산
+          </div>
+          <div style={F_EQ}>
+            • {V9(R9("i"))} = <Fi>Var</Fi>({E9(R9("i"))} + {b9("i1")}{F9(1)} + {b9("i2")}{F9(2)} + ⋯ + {b9("ik")}{F9("k")} + {e9()})
+            <br />• {c9(F_RD, <>{V9(R9("i"))} = {b9("i1", 2)}{V9(F9(1))} + {b9("i2", 2)}{V9(F9(2))} + ⋯ + {b9("ik", 2)}{V9(F9("k"))} + {V9(e9())}</>)}
+          </div>
+          <div style={F_P}>② 다요인모형하의 개별자산 간의 공분산</div>
+          <div style={F_EQ}>
+            • {c9(F_RD, <>{C9(R9("i"), R9("j"))} = {b9("i1")}{b9("j1")}{V9(F9(1))} + {b9("i2")}{b9("j2")}{V9(F9(2))} + ⋯ + {b9("ik")}{b9("jk")}{V9(F9("k"))}</>)}
+          </div>
+          <FFig title="• 그림 02  개별주식의 분산(총위험)의 분해" minWidth={620}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 22 }}>
+              <div>
+                <div style={{ textAlign: "center", ...F_P }}>{V9(R9("i"))}</div>
+                <table style={{ ...F_TBL, tableLayout: "fixed" }}>
+                  <tbody>
+                    <tr>
+                      <td style={{ ...F9_CELL, background: "rgba(217,120,95,0.35)", height: 70 }}>
+                        <Fi>β<sub>i</sub><sup>2</sup>σ<sub>m</sub><sup>2</sup></Fi>
+                      </td>
+                      <td style={{ ...F9_CELL, height: 70 }}>
+                        {B9("i")}
+                        {C9(R9("m"), e9())}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style={{ ...F9_CELL, height: 70 }}>
+                        {B9("i")}
+                        {C9(R9("m"), e9())}
+                      </td>
+                      <td style={{ ...F9_CELL, background: "rgba(224,160,80,0.35)", height: 70 }}>
+                        <Fi>σ<sub>e(i)</sub><sup>2</sup></Fi>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div style={{ textAlign: "center", ...F_NOTE, marginTop: 6 }}>(a) 단일요인모형 또는 시장모형</div>
+              </div>
+              <div>
+                <div style={{ textAlign: "center", ...F_P }}>{V9(R9("i"))}</div>
+                <table style={{ ...F_TBL, tableLayout: "fixed" }}>
+                  <tbody>
+                    <tr>
+                      <td style={{ ...F9_CELL, background: "rgba(217,120,95,0.35)" }}>
+                        <Fi>b<sub>i1</sub><sup>2</sup>σ<sub>F1</sub><sup>2</sup></Fi>
+                      </td>
+                      <td style={F9_CELL}>
+                        {b9("i1")}
+                        {b9("i2")}
+                        {C9(F9(1), F9(2))}
+                      </td>
+                      <td style={{ ...F9_CELL, fontSize: 11 }}>
+                        {b9("i1")}
+                        {C9(F9(1), e9())}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style={F9_CELL}>
+                        {b9("i1")}
+                        {b9("i2")}
+                        {C9(F9(1), F9(2))}
+                      </td>
+                      <td style={{ ...F9_CELL, background: "rgba(111,168,199,0.35)" }}>
+                        <Fi>b<sub>i2</sub><sup>2</sup>σ<sub>F2</sub><sup>2</sup></Fi>
+                      </td>
+                      <td style={{ ...F9_CELL, fontSize: 11 }}>
+                        {b9("i2")}
+                        {C9(F9(2), e9())}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style={{ ...F9_CELL, fontSize: 11 }}>
+                        {b9("i1")}
+                        {C9(F9(1), e9())}
+                      </td>
+                      <td style={{ ...F9_CELL, fontSize: 11 }}>
+                        {b9("i2")}
+                        {C9(F9(2), e9())}
+                      </td>
+                      <td style={{ ...F9_CELL, background: "rgba(224,160,80,0.35)" }}>
+                        <Fi>σ<sub>e(i)</sub><sup>2</sup></Fi>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div style={{ textAlign: "center", ...F_NOTE, marginTop: 6 }}>(b) 다요인모형</div>
+              </div>
+            </div>
+          </FFig>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin9-factor" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제2절 차익거래가격결정모형(APT) ---------- */
+function Fin9AptContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const sw = (x) => (
+    <>
+      Σ{x}
+    </>
+  );
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F9_EYE} title={F9_TITLE("제2절 차익거래가격결정모형(APT)")} />
+
+        <ContentBox accent={ACCENT} label="무위험차익거래와 시장균형">
+          <div style={F_P}>
+            ① 무위험차익거래(arbitrage transaction): 동일한 자산이 서로 다른 가격 또는 서로 다른 수익률일 때 과대평가된 자산을 매도하고 과소평가된 자산을 매입하여 아무런 위험 없이 이득을 얻는 거래
+            <br />② 시장이 불균형상태일 때 무위험 차익거래가 발생한다. ➡ 차익거래를 통해서 시장은 균형으로 수렴한다. ➡ 무위험차익거래가 불가능한 경우가 시장균형상태라고 할 수 있다. ➡ 시장균형상태에서 위험자산의 균형기대수익률을 도출할 수 있다.
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="1. APT의 가정">
+          <div style={F_P}>
+            ① <Fi>APT</Fi>는 <Fi>CAPM</Fi>에 비하여 일반화된 모형이므로 완화된 가정을 사용한다.
+            <br />② 수익률은 선형 요인 모형(linear factor model)에 의하여 생성된다.
+            <br />③ 자산의 수는 거의 무한에 가깝다.
+            <br />④ 투자자들은 동질적기대를 가진다. ➡ <Fi>CAPM</Fi>과 동일
+            <br />⑤ 완전자본시장을 가정한다. ➡ <Fi>CAPM</Fi>과 동일
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="2. 시장균형의 조건">
+          <div style={F_P}>
+            ① 무위험차익거래가 가능한지 확인하기 위해 모든 것이 차익거래대상자산(<Fi>T</Fi>)과 동일한 복제포트폴리오를 구성해야 한다.
+            <br />② 동일한 자금 부담: 차익거래대상자산에 투자하는 금액을 1이라고 할 때, 다른 자산들로 구성된 차익거래대상자산에 대한 복제포트폴리오에도 동일한 금액을 투자된다.
+          </div>
+          <div style={F_EQ}>
+            • {w9("T")} = 1 ➡ 1 = {w9("A")} + {w9("B")} + ⋯ + {w9("N")}
+          </div>
+          <div style={F_P}>③ 동일한 위험 부담: 복제포트폴리오는 차익거래대상자산과 동일한 위험을 부담해야 한다. 체계적위험만 동일하다면 동일한 위험을 부담하는 것이 된다.</div>
+          <div style={F_EQ}>
+            • {b9("T1")} = {w9("A")}{b9("A1")} + {w9("B")}{b9("B1")} + ⋯ + {w9("N")}{b9("N1")}
+            <br />
+            &nbsp;&nbsp;{b9("T2")} = {w9("A")}{b9("A2")} + {w9("B")}{b9("B2")} + ⋯ + {w9("N")}{b9("N2")}
+            <br />
+            &nbsp;&nbsp;⋮
+            <br />
+            &nbsp;&nbsp;{b9("Tk")} = {w9("A")}{b9("Ak")} + {w9("B")}{b9("Bk")} + ⋯ + {w9("N")}{b9("Nk")}
+          </div>
+          <div style={F_P}>④ 동일한 수익률: 차익거래대상자산과 복제포트폴리오의 수익률 차이가 없어서 차익거래기회가 존재하지 않아야 한다.</div>
+          <div style={F_EQ}>
+            • {E9(R9("T"))} = {w9("A")}{E9(R9("A"))} + {w9("B")}{E9(R9("B"))} + ⋯ + {w9("N")}{E9(R9("N"))}
+          </div>
+          <div style={F_P}>⑤ 세 가지 조건을 만족하는 경우에 차익거래기회가 존재하지 않는 시장균형상태 달성된다.</div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="3. 차익거래 포트폴리오">
+          <div style={F_P}>
+            ① 차익거래 포트폴리오(arbitrage portfolio): 차익거래를 위해 차익거래대상자산(<Fi>T</Fi>)과 복제포트폴리오로 구성한 포트폴리오
+            <br />② 차익거래 포트폴리오에서 일정한 수익률을 얻을 수 있다면 차익거래가 가능한 시장 불균형상태를 의미하며, 아무런 수익을 얻을 수 없는 경우가 차익거래가 불가능한 시장균형의 상태를 의미한다.
+            <br />③ <Fi>No Cost</Fi>(자금부담 없음)
+          </div>
+          <div style={F_EQ}>
+            • {sw(w9("i"))} = 0; {w9("T")} + {w9("A")} + {w9("B")} + ⋯ + {w9("N")} = 0
+          </div>
+          <div style={F_P}>
+            ④ <Fi>No risk</Fi>(위험부담 없음)
+            <br />
+            &nbsp;&nbsp;❶ 비체계적위험 없음 ➡ 충분히 분산된 포트폴리오를 이용
+            <br />
+            &nbsp;&nbsp;❷ 체계적위험 없음
+          </div>
+          <div style={F_EQ}>
+            • {sw(<>{w9("i")}{b9("i1")}</>)} = 0; {w9("T")}{b9("T1")} + {w9("A")}{b9("A1")} + {w9("B")}{b9("B1")} + ⋯ + {w9("N")}{b9("N1")} = 0
+            <br />
+            &nbsp;&nbsp;{sw(<>{w9("i")}{b9("i2")}</>)} = 0; {w9("T")}{b9("T2")} + {w9("A")}{b9("A2")} + {w9("B")}{b9("B2")} + ⋯ + {w9("N")}{b9("N2")} = 0
+            <br />
+            &nbsp;&nbsp;⋮
+            <br />
+            &nbsp;&nbsp;{sw(<>{w9("i")}{b9("ik")}</>)} = 0; {w9("T")}{b9("Tk")} + {w9("A")}{b9("Ak")} + {w9("B")}{b9("Bk")} + ⋯ + {w9("N")}{b9("Nk")} = 0
+          </div>
+          <div style={F_P}>⑤ <Fi>No addtional return</Fi>(추가수익 없음)</div>
+          <div style={F_EQ}>
+            • {sw(<>{w9("i")}{E9(R9("i"))}</>)} = 0; {w9("T")}{E9(R9("T"))} + {w9("A")}{E9(R9("A"))} + {w9("B")}{E9(R9("B"))} + ⋯ + {w9("N")}{E9(R9("N"))} = 0
+          </div>
+          <div style={F_P}>⑥ 세 가지 조건이 성립하는 경우가 차익거래기회가 존재하지 않는 시장균형상태가 된다.</div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="4. APT의 도출">
+          <div style={F_P}>
+            ① 여러 개(<Fi>k</Fi>)의 공통요인이 주식의 수익률에 영향을 미치며, 비체계적위험은 충분히 분산 투자된 포트폴리오(well−diversified portfolio)를 구성하여 제거할 수 있다는 전제하에 도출된다.
+            <br />② 수익생성과정(return generating process)을 나타내는 요인모형으로부터 차익거래 포트폴리오를 구성한다.
+          </div>
+          <div style={F_EQ}>• {c9(F_BL, <>{R9("i")} = {E9(R9("i"))} + {b9("i1")}{F9(1)} + {b9("i2")}{F9(2)} + ⋯ + {b9("ik")}{F9("k")} + {e9()}</>)}</div>
+          <div style={F_P}>③ <Fi>No Cost</Fi>(자금부담 없음)</div>
+          <div style={F_EQ}>• {sw(w9("i"))} = 0</div>
+          <div style={F_P}>④ <Fi>No risk</Fi>(위험부담 없음)</div>
+          <div style={F_EQ}>
+            • 체계적위험을 제거: {sw(<>{w9("i")}{b9("ik")}</>)} = 0 &nbsp;&nbsp;(<Fi>k</Fi> = 1, 2, ⋯, <Fi>K</Fi>)
+            <br />• 비체계적위험을 제거: {sw(<>{w9("i")}{e9()}</>)} = 0 &nbsp;&nbsp;(∵ {w9("i")} ≈ <FFrac n="1" d={<Fi>n</Fi>} />, <Fi>n</Fi>은 충분히 큰 수)
+          </div>
+          <div style={F_P}>⑤ <Fi>No addtional return</Fi>(추가수익 없음)</div>
+          <div style={F_EQ}>
+            • {R9("p")} = {sw(<>{w9("i")}{R9("i")}</>)} = {sw(<>{w9("i")}{E9(R9("i"))}</>)} + {sw(<>{w9("i")}{b9("i1")}{F9(1)}</>)} + {sw(<>{w9("i")}{b9("i2")}{F9(2)}</>)} + ⋯ + {sw(<>{w9("i")}{b9("ik")}{F9("k")}</>)} + {sw(<>{w9("i")}{e9()}</>)}
+            <br />
+            &nbsp;&nbsp;➡ {R9("p")} = {sw(<>{w9("i")}{E9(R9("i"))}</>)} = 0 &nbsp;&nbsp;&nbsp;&nbsp;(∵ {sw(<>{w9("i")}{b9("ik")}</>)} = 0 and {sw(<>{w9("i")}{e9()}</>)} = 0)
+          </div>
+          <div style={F_P}>⑥ <Fi>APT</Fi>균형식 도출</div>
+          <div style={F_EQ}>• {c9(F_RD, <>{E9(R9("i"))} = {L9(0)} + {L9(1)}{b9("i1")} + {L9(2)}{b9("i2")} + ⋯ + {L9("k")}{b9("ik")}</>)}</div>
+          <FFig title="• 그림 03  CAPM과 APT의 비교" minWidth={540}>
+            <FGRow>
+              <FG
+                title="(a) CAPM"
+                w={250}
+                h={180}
+                xl="β"
+                yl="E(R)"
+                ox={false}
+                items={[
+                  { t: "line", pts: [[0, 3], [9, 8.4]], c: F_BL, w: 2 },
+                  { t: "line", pts: [[0, 3], [6, 3]], c: F_OR, dash: true },
+                  { t: "line", pts: [[6, 3], [6, 6.6]], c: "#8A8F98", dash: true },
+                  { t: "pt", x: 6, y: 6.6, open: true, label: "M", dx: 6, dy: 12, c: F_BL },
+                  { t: "txt", x: 0.3, y: 3.5, s: "Rf", c: F_GR, size: 10 },
+                  { t: "txt", x: 1.6, y: 2.1, s: "E(Rm) − Rf", c: F_OR, size: 10 },
+                ]}
+              />
+              <FG
+                title="(b) APT"
+                w={250}
+                h={180}
+                xl="b"
+                yl="E(R)"
+                ox={false}
+                items={[
+                  { t: "line", pts: [[0, 3], [9, 8.4]], c: F_RD, w: 2 },
+                  { t: "line", pts: [[0, 3], [1.2, 3], [1.2, 3.72]], c: F_OR },
+                  { t: "pt", x: 4.5, y: 5.7, open: true, label: "A", dx: 4, dy: 14, c: F_RD },
+                  { t: "pt", x: 8, y: 7.8, open: true, label: "B", dx: 4, dy: -6, c: F_RD },
+                  { t: "txt", x: 0.3, y: 3.5, s: "λ0", c: F_GR, size: 10 },
+                  { t: "txt", x: 1.5, y: 2.6, s: "λ1", c: F_OR, size: 10 },
+                ]}
+              />
+            </FGRow>
+            <div style={{ ...F_P, ...F_MATH, fontStyle: "normal", lineHeight: 2.2, marginTop: 8, textAlign: "center" }}>
+              <Fi>CAPM</Fi> : {E9(R9("i"))} = <span style={{ border: `1px solid ${F_GR}`, padding: "0 3px" }}>{Rf9}</span> + <span style={{ border: `1px solid ${F_OR}`, padding: "0 3px" }}>{MRP9}</span>
+              {B9("i")}
+              <br />
+              단일요인<Fi>APT</Fi> : {E9(R9("i"))} = <span style={{ border: `1px solid ${F_GR}`, padding: "0 3px" }}>{L9(0)}</span> + <span style={{ border: `1px solid ${F_OR}`, padding: "0 3px" }}>{L9(1)}</span> × {b9("i1")}
+              <br />
+              다요인<Fi>APT</Fi> : {E9(R9("i"))} = <span style={{ border: `1px solid ${F_GR}`, padding: "0 3px" }}>{L9(0)}</span> + <span style={{ border: `1px solid ${F_OR}`, padding: "0 3px" }}>{L9(1)}</span> × {b9("i1")} + <span style={{ border: `1px solid ${F_OR}`, padding: "0 3px" }}>{L9(2)}</span> × {b9("i2")} + ⋯
+            </div>
+          </FFig>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="5. 요인포트폴리오와 요인위험프리미엄">
+          <div style={F_P}>① {L9(0)}: 모든 공통요인에 대한 민감도가 0인 자산의 수익률로 무위험수익률이 된다.</div>
+          <div style={F_EQ}>
+            • {E9(R9("i"))} = {L9(0)} + 0 × {L9(1)} + 0 × {L9(2)} + ⋯ + 0 × {L9("k")} = {c9(F_BL, <>{L9(0)} = {Rf9}</>)}
+          </div>
+          <div style={F_P}>② 요인포트폴리오: 어느 하나의 공통요인에 대한 민감도만 1이고 나머지 공통요인에 대한 민감도가 0인 포트폴리오를 말한다.</div>
+          <div style={F_EQ}>
+            • 1번째 요인포트폴리오: {E9(R9("F1"))} = {L9(0)} + {c9(F_BL, <>1 × {L9(1)}</>)} + 0 × {L9(2)} + ⋯ + 0 × {L9("k")} = {L9(0)} + {L9(1)}
+            <br />• 2번째 요인포트폴리오: {E9(R9("F2"))} = {L9(0)} + 0 × {L9(1)} + {c9(F_BL, <>1 × {L9(2)}</>)} + ⋯ + 0 × {L9("k")} = {L9(0)} + {L9(2)}
+            <br />• <Fi>k</Fi>번째 요인포트폴리오: {E9(R9("Fk"))} = {L9(0)} + 0 × {L9(1)} + 0 × {L9(2)} + ⋯ + {c9(F_BL, <>1 × {L9("k")}</>)} = {L9(0)} + {L9("k")}
+          </div>
+          <div style={F_P}>③ 각 공통요인에 대한 체계적위험 1단위당 위험프리미엄</div>
+          <div style={F_EQ}>
+            • 공통요인1: {L9(1)} = {E9(R9("F1"))} − {L9(0)} = {E9(R9("F1"))} − {Rf9}
+            <br />• 공통요인2: {L9(2)} = {E9(R9("F2"))} − {L9(0)} = {E9(R9("F2"))} − {Rf9}
+            <br />• 공통요인<Fi>k</Fi>: {L9("k")} = {E9(R9("Fk"))} − {L9(0)} = {E9(R9("Fk"))} − {Rf9}
+          </div>
+          <div style={F_P}>④ 자산의 단위당 요인프리미엄이 모두 {L9("k")}와 동일한 경우에 차익거래가 발생하지 않는다.</div>
+          <div style={F_EQ}>
+            • <FFrac n={<>{E9(R9("i"))} − {Rf9}</>} d={b9("i1")} /> = <FFrac n={<>{E9(R9("j"))} − {Rf9}</>} d={b9("j1")} /> = {L9(1)}
+            <br />
+            &nbsp;&nbsp;➡ <FFrac n={<>{E9(R9("i"))} − {Rf9}</>} d={B9("i")} /> = <FFrac n={<>{E9(R9("j"))} − {Rf9}</>} d={B9("j")} /> = {E9(R9("m"))} − {Rf9}
+            <br />
+            &nbsp;&nbsp;➡ {E9(R9("i"))} = {Rf9} + {MRP9}
+            {B9("i")}
+          </div>
+          <div style={F_P}>
+            &nbsp;&nbsp;➡ <Fi>CAPM</Fi>은 <Fi>APT</Fi>에서 공통요인을 한 개로 가정한 특수한 형태로 볼 수 있다.
+          </div>
+          <FFig title="• 그림 04  요인모형과 APT" minWidth={600}>
+            <div style={{ ...F_P, ...F_MATH, fontStyle: "normal", textAlign: "center" }}>
+              요인모형(사후적 모형) : {R9("i")} = {E9(R9("i"))} + {b9("i1")}{F9(1)} + {b9("i2")}{F9(2)} + ⋯ + {b9("ik")}{F9("k")} + {e9()}
+            </div>
+            <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 18, margin: "8px 0" }}>
+              <div style={{ color: F_BL, fontSize: 22 }}>↓</div>
+              <div style={{ border: `1px dashed ${HL_PINK}`, borderRadius: 6, padding: "6px 12px", ...F_P, ...F_MATH, fontStyle: "normal" }}>
+                차익거래기회 없음(시장균형상태)
+                <br />① <Fi>No cost</Fi> ({sw(w9("i"))} = 0)
+                <br />② <Fi>No risk</Fi> ({sw(<>{w9("i")}{b9("ik")}</>)} = 0)
+                <br />③ <Fi>No return</Fi> ({sw(<>{w9("i")}{E9(R9("i"))}</>)} = 0)
+              </div>
+            </div>
+            <div style={{ ...F_P, ...F_MATH, fontStyle: "normal", textAlign: "center", marginBottom: 10 }}>
+              <Fi>APT</Fi>균형식(사전적 모형) : {E9(R9("i"))} = {L9(0)} + {L9(1)}{b9("i1")} + {L9(2)}{b9("i2")} + ⋯ + {L9("k")}{b9("ik")}
+            </div>
+            <table style={F_TBL}>
+              <thead>
+                <tr>
+                  <th style={F_TH}></th>
+                  <th style={F_TH}>기대수익률</th>
+                  <th style={F_TH}>=</th>
+                  <th style={F_TH}>무위험수익률</th>
+                  <th style={F_TH}>+</th>
+                  <th style={F_TH}>체계적 위험에 대한 위험보상</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style={F_LAB}>단일요인 <Fi>APT</Fi></td>
+                  <td style={F_TDC}>{E9(R9("i"))}</td>
+                  <td style={F_TDC}>=</td>
+                  <td style={F_TDC}>{L9(0)}</td>
+                  <td style={F_TDC}>+</td>
+                  <td style={F_TDC}>
+                    {L9(1)}
+                    {b9("i1")}
+                  </td>
+                </tr>
+                <tr>
+                  <td style={F_LAB}>다요인 <Fi>APT</Fi></td>
+                  <td style={F_TDC}>{E9(R9("i"))}</td>
+                  <td style={F_TDC}>=</td>
+                  <td style={F_TDC}>{L9(0)}</td>
+                  <td style={F_TDC}>+</td>
+                  <td style={F_TDC}>
+                    {L9(1)}
+                    {b9("i1")} + {L9(2)}
+                    {b9("i2")} + ⋯ + {L9("k")}
+                    {b9("ik")}
+                  </td>
+                </tr>
+                <tr>
+                  <td style={F_LAB}></td>
+                  <td style={F_TDC} colSpan={3}>
+                    {L9(0)} = {Rf9}
+                  </td>
+                  <td style={F_TDC}></td>
+                  <td style={F_TDC}>
+                    {L9("k")} = {E9(R9("Fk"))} − {Rf9}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </FFig>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin9-apt" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제3절 ~ 제5절 APT vs CAPM · 실증검증 · 우수성과 단점 ---------- */
+function Fin9VsContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const sm2 = (
+    <Fi>
+      σ<sub>m</sub>
+      <sup>2</sup>
+    </Fi>
+  );
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F9_EYE} title={F9_TITLE("제3절 ~ 제5절 APT vs CAPM · 실증검증 · 우수성과 단점")} />
+
+        <ContentBox
+          accent={ACCENT}
+          label={
+            <>
+              제3절 APT vs CAPM <span style={{ border: `1px solid ${F_RD}`, color: F_RD, borderRadius: 4, padding: "0 5px", fontSize: 11, marginLeft: 6 }}>2차</span>
+            </>
+          }
+        >
+          <div style={F_P}>
+            ① <Fi>CAPM</Fi>은 시장포트폴리오라는 공통요인1개, <Fi>APT</Fi>는 여러 개의 공통요인을 가정한 것이다.
+            <br />② <Fi>CAPM</Fi>과 <Fi>APT</Fi>가 동시에 성립한다고 가정한다면 시장의 공통요인이 여러 개 존재한다는 것이 <Fi>APT</Fi>가 성립하고 <Fi>CAPM</Fi>이 기각되는 증거가 되지 못한다.
+            <br />③ <Fi>APT</Fi>에 의한 기대수익률과 <Fi>CAPM</Fi>에 의한 기대수익률은 동일하다.
+          </div>
+          <div style={F_EQ}>
+            • <Fi>APT</Fi>: {E9(R9("i"))} = {L9(0)} + {L9(1)}{b9("i1")} + {L9(2)}{b9("i2")}
+            <br />• <Fi>CAPM</Fi>: {E9(R9("i"))} = {Rf9} + {MRP9}
+            {B9("i")}
+          </div>
+          <div style={F_P}>④ 베타의 변형: <Fi>CAPM</Fi>에서의 자산<Fi>i</Fi>에 대한 베타에 2요인모형을 대입한다.</div>
+          <div style={F_EQ}>
+            • {B9("i")} = <FFrac n={C9(R9("i"), R9("m"))} d={sm2} /> = <FFrac n={<><Fi>Cov</Fi>({E9(R9("i"))} + {b9("i1")}{F9(1)} + {b9("i2")}{F9(2)} + {e9()}, {R9("m")})</>} d={sm2} />
+            <br />
+            &nbsp;&nbsp;&nbsp;= {b9("i1")} × <FFrac n={C9(F9(1), R9("m"))} d={sm2} /> + {b9("i2")} × <FFrac n={C9(F9(2), R9("m"))} d={sm2} /> &nbsp;&nbsp;&nbsp;∵ {C9(e9(), R9("m"))} = 0
+            <br />
+            &nbsp;&nbsp;&nbsp;= {c9(F_BL, <>{b9("i1")}{B9("F1")} + {b9("i2")}{B9("F2")}</>)} &nbsp;&nbsp;&nbsp;단, {B9("F1")} = <FFrac n={C9(F9(1), R9("m"))} d={sm2} />, {B9("F2")} = <FFrac n={C9(F9(2), R9("m"))} d={sm2} />
+          </div>
+          <div style={F_P}>⑤ <Fi>CAPM</Fi>에 대입</div>
+          <div style={F_EQ}>
+            • {E9(R9("i"))} = {Rf9} + {MRP9}({c9(F_BL, <>{b9("i1")}{B9("F1")} + {b9("i2")}{B9("F2")}</>)})
+            <br />
+            &nbsp;&nbsp;&nbsp;= {Rf9} + {MRP9}
+            {b9("i1")}
+            {B9("F1")} + {MRP9}
+            {b9("i2")}
+            {B9("F2")}
+            <br />
+            &nbsp;&nbsp;&nbsp;= {Rf9} + [{c9(F_OR, <>{MRP9}{B9("F1")}</>)}]{b9("i1")} + [{c9(F_OR, <>{MRP9}{B9("F2")}</>)}]{b9("i2")}
+            <br />
+            &nbsp;&nbsp;&nbsp;= {Rf9} + {c9(F_OR, L9(1))}
+            {b9("i1")} + {c9(F_OR, L9(2))}
+            {b9("i2")}
+            <br />
+            &nbsp;&nbsp;➡ {L9(1)} = {MRP9}
+            {B9("F1")}, {L9(2)} = {MRP9}
+            {B9("F2")}
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="제4절 APT의 실증검증">
+          <div style={F_P}>
+            <Fi>Roll</Fi>과 <Fi>Ross</Fi>(1980)의 요인분석(factor analysis)은 증권가격과 관련된 공통요인의 수가 3~4개인 것을 발견하였으나 어떤 경제적의미가 있는지를 밝히지 못했다는 단점이 있다.
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="제5절 APT의 우수성과 단점">
+          <div style={F_P}>
+            <b>1. 공통요인의 수와 의미</b>
+            <br />① <Fi>APT</Fi>는 <Fi>CAPM</Fi>보다 일반적인 모형이라 할 수 있다.
+            <br />② <Fi>CAPM</Fi>에서 나타나는 시장포트폴리오의 검증문제가 나타나지 않는다.
+            <br />
+            <br />
+            <b>2. 검증가능성</b>
+            <br />① <Fi>CAPM</Fi>의 성립에 필요한 무위험자산과 시장포트폴리오의 존재에 대한 검증이 필요 없다.
+            <br />② 소규모 또는 임의의 자산집합에 대해서도 성립하므로 시장에 존재하는 모든 자산을 전부 측정하지 않아도 된다. ➡ <Fi>Roll</Fi>의 비판 해결
+            <br />
+            <br />
+            <b>3. 균형의 달성</b>
+            <br />① <Fi>CAPM</Fi>은 엄격한 가정으로 인해 시장불균형이 발생한 경우 모든 투자자가 각각의 포트폴리오를 조금씩 변화시켜 균형에 이르도록 하기에 많은 수의 투자자가 필요하다.
+            <br />② <Fi>APT</Fi>의 경우 소수의 투자자만이 불균형을 인지하게 되어도 차익거래 동기에 의해 시장균형에 도달가능하다.
+            <br />
+            <br />
+            <b>4. 가정의 차이</b>
+            <br />① <Fi>APT</Fi>는 위험회피적 투자자의 불포화성에 근거한 무위험차익거래의 가정과 다요인모형의 성립을 위한 가정이 필요하다.
+            <br />② 단일기간에 대한 가정이 없어 다기간으로 확장 가능하다.
+          </div>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin9-vs" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제6절 Fama-French(FF)의 3요인 모형 ---------- */
+const F9_FF = {
+  "β": [
+    [1.04, 1.02, 0.95, 0.91, 0.96],
+    [1.11, 1.06, 1.0, 0.97, 1.09],
+    [1.12, 1.02, 0.98, 0.97, 1.09],
+    [1.07, 1.08, 1.04, 1.05, 1.18],
+    [0.96, 1.02, 0.98, 0.99, 1.06],
+  ],
+  "βSMB": [
+    [1.46, 1.26, 1.19, 1.17, 1.23],
+    [1.0, 0.98, 0.88, 0.73, 0.89],
+    [0.76, 0.65, 0.6, 0.48, 0.66],
+    [0.37, 0.33, 0.29, 0.24, 0.41],
+    [-0.17, -0.12, -0.23, -0.17, -0.05],
+  ],
+  "βHML": [
+    [-0.29, 0.08, 0.26, 0.4, 0.62],
+    [-0.52, 0.01, 0.26, 0.46, 0.7],
+    [-0.38, -0.0, 0.32, 0.51, 0.68],
+    [-0.42, 0.04, 0.3, 0.56, 0.74],
+    [-0.46, 0.0, 0.21, 0.57, 0.76],
+  ],
+};
+function Fin9FfContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const fmt = (v) => (Object.is(v, -0) ? "−0.00" : (v < 0 ? "−" : "") + Math.abs(v).toFixed(2));
+  const tbl = (k, sub, colorRow, colorCol) => (
+    <div style={{ ...F_SCROLL, marginTop: 10 }}>
+      <table style={{ ...F_TBL, minWidth: 520 }}>
+        <thead>
+          <tr>
+            <th style={F_TH} rowSpan={2} colSpan={2}>
+              <Fi>β</Fi>
+              {sub && <sub style={F_MATH}>{sub}</sub>}
+            </th>
+            <th style={F_TH} colSpan={5}>
+              장부가(<Fi>B</Fi>)/시장가(<Fi>M</Fi>) 5분위
+            </th>
+          </tr>
+          <tr>
+            {["1(Low)", "2", "3", "4", "5(High)"].map((h) => (
+              <th key={h} style={F_TH}>
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {F9_FF[k].map((row, r) => (
+            <tr key={r}>
+              {r === 0 && (
+                <td style={F_LAB} rowSpan={5}>
+                  기업
+                  <br />
+                  규모
+                  <br />
+                  5분위
+                </td>
+              )}
+              <td style={F_TDC}>{["1(Small)", "2", "3", "4", "5(Big)"][r]}</td>
+              {row.map((v, c) => (
+                <td key={c} style={{ ...F_TDC, color: r === colorRow ? F_GR : c === colorCol ? F_BL : F_TDC.color }}>
+                  {fmt(v)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F9_EYE} title={F9_TITLE("제6절 Fama-French(FF)의 3요인 모형")} />
+
+        <ContentBox accent={ACCENT} label="1. 3요인모형">
+          <div style={F_P}>
+            ① 실증적 기반 하에서 체계적위험에 대한 노출의 대용치(proxy)로 보이는 기업특성을 사용한 방법으로 기대수익률과 체계적위험 간의 관계를 표현하였다. ➡ 시장지수로 거시경제적요인에 의한 체계적위험을 고려하며, 기업의 규모와 장부가 대 시장가 비율이라는 기업의 특성변수가 시장지수 이외의 알려지지 않은 거시경제 위험요인을 대리하여 나타낸다고 예측한다.
+          </div>
+          <div style={F_EQ}>
+            • {c9(F_RD, <>{R9("it")} = <Fi>α<sub>i</sub></Fi> + {B9("iM")}{R9("Mt")} + {B9("iSMB")}<Fi>SMB<sub>t</sub></Fi> + {B9("iHML")}<Fi>HML<sub>t</sub></Fi> + {e9("it")}</>)}
+          </div>
+          <div style={{ ...F_P, ...F_IND }}>
+            단, {R9("it")} = 주식<Fi>i</Fi>의 초과수익률
+            <br />
+            {R9("Mt")} = 시장포트폴리오의 초과수익률
+            <br />
+            <Fi>SMB</Fi> = 소형주 포트폴리오의 수익률(<Fi>Small</Fi>) − 대형주 포트폴리오의 수익률(<Fi>Big</Fi>)
+            <br />
+            <Fi>HML</Fi> = 장부가 대 시장가 비율이 높은 주식 포트폴리오의 수익률(<Fi>HBM</Fi>) − 장부가 대 시장가 비율이 낮은 주식 포트폴리오의 수익률(<Fi>LBM</Fi>)
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 시장가 대 장부가 비율이 낮은 주식 포트폴리오의 수익률(저<Fi>PBR</Fi>) − 시장가 대 장부가 비율이 높은 주식 포트폴리오의 수익률(고<Fi>PBR</Fi>)
+          </div>
+          <div style={F_P}>
+            ② 기업규모요인(<Fi>SMB</Fi>): 소형주가 대형주에 보다 더 위험하다. ➡ {B9("SMB")}가 큼
+            <br />③ 가치주요인(<Fi>HML</Fi>): 장부가 대 시장가 비율(<Fi>BMR</Fi> = <FFrac n={<Fi>BV</Fi>} d={<Fi>MV</Fi>} />)이 클수록 더 위험하다. ➡ {B9("HML")}가 큼
+            <br />④ 회귀분석결과
+          </div>
+          {tbl("β", "")}
+          {tbl("βSMB", "SMB", 2)}
+          {tbl("βHML", "HML", -1, 2)}
+          <div style={{ ...F_NOTE, marginTop: 6 }}>※ 색 숫자는 교재 인쇄 그대로 ({B9("SMB")} 기업규모 3분위 행 · {B9("HML")} B/M 3분위 열)</div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="2. 모멘텀요인">
+          <div style={F_P}>
+            ① 3요인 모형 이후 네번째 요인으로 모멘텀(momentum)요인을 추가하였다.
+            <br />② 모멘텀 효과: 특정시점의 주식수익률과 그 이후의 주식수익률 간의 상관성을 의미한다.
+            <br />③ 모멘텀 효과가 양(+)일 경우 과거에 수익률이 높은 주식(승자포트폴리오)이 미래에도 계속 높은 수익률을 보인다. ➡ 과거 수익률이 높은 주식을 매입하고 낮은 주식을 매도하는 모멘텀투자전략(momentum investment strategy)을 사용해야 한다.
+            <br />④ 모멘텀 효과가 음(−)일 경우 수익률 반전현상이 존재하므로 과거에 수익률이 낮은 주식(패자포트폴리오)이 미래에는 반대로 높은 수익률을 보인다. ➡ 과거 수익률이 낮은 주식을 매입하고 높은 주식을 매도하는 역행투자전략(contrarian investment strategy)을 사용해야 한다.
+          </div>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin9-ff" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+
+/* ===================================================
+   CH.10 효율적 자본시장과 자본조달 (강의노트 10-1 ~ , 2026-12-15) — 손글씨 빨간 ★★★
+   - 손글씨(제목 위) : 「배당정책 국제재무관리 버려도 될」
+   - 형광펜(노랑)은 교재 그대로 fy, 손글씨는 FMe
+=================================================== */
+const F10_EYE = "재무관리 · CH.10 효율적 자본시장과 자본조달";
+const F10_TITLE = (t) => (
+  <>
+    <span style={{ color: CRITICAL_COLOR, fontSize: 18 }}>★★★</span> {t}
+  </>
+);
+const c10 = (col, t) => <span style={{ color: col }}>{t}</span>;
+const R10 = (s) => (
+  <Fi>
+    R<sub>{s}</sub>
+  </Fi>
+);
+const k10 = (s) => (
+  <Fi>
+    k<sub>{s}</sub>
+  </Fi>
+);
+const v10 = (s) => <Fi>{s}</Fi>;
+
+/* ---------- 제1절 효율적 시장가설 ---------- */
+function Fin10EmhContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F10_EYE} title={F10_TITLE("제1절 효율적 시장가설")} />
+        <div style={{ ...F_P, marginBottom: 12 }}>
+          <FMe>배당정책 국제재무관리 버려도 될</FMe>
+        </div>
+
+        <ContentBox accent={ACCENT} label="효율적 시장가설(EMH)">
+          <div style={F_P}>
+            ① <Fi>Fama</Fi>(1970)는 증권가격과 관련된 정보가 증권의 시장가격에 미치는 효과를 설명하기 위하여 {fy(<>효율적시장가설(<Fi>EMH</Fi>: Efficient market hypothesis)을 제시</>)}하였다.
+            <br />② {fy("정보의 효율성")}: 증권에 대한 정보가 신속하고 정확하게 가격에 반영되어 적정한 가격에 거래가 이루어지는 것
+            <br />③ 운영의 효율성: 거래비용이나 세금과 같은 시장 마찰적 요인이 존재하지 않아 원활하게 거래가 이루어지는 것
+            <br />④ 분배의 효율성: 시장자금이 적재적소에 배분되는 것
+            <br />⑤ {fy("효율적 시장가설에 따르면 증권의 시장가격은 그 증권의 진정하고 합리적인 가격을 반영하고 있으므로 시장에서는 증권이 공정한 가격에 거래된다.")}
+            <br />⑥ 합리적인 투자자는 증권의 미래 예상현금흐름의 발생시기와 위험, 현금흐름의 현재가치를 구하는데 적용할 적절한 할인율을 결정하는데 도움이 되는 모든 정보를 사용할 것이므로 시장 가격은 항상 공정가격을 유지하게 된다.
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="1. 효율적 시장가설의 구분">
+          <div style={F_P}>
+            <b>(1) {fy("약형 효율적 시장가설")}</b>
+            <br />① {fy("모든 과거 정보가 현재 증권의 가격에 반영되어 있는 시장")}
+            <br />② 과거 정보란 과거 주식가격의 변화행태나 거래량에 관한 것을 말한다.
+            <br />③ 기술적분석: 과거 주가 행태를 분석하는 것
+            <br />④ 약형 효율적 시장에 따르면 기술적분석으로는 비정상수익을 얻을 수 없다.
+            <br />
+            <br />
+            <b>(2) {fy("준강형 효율적 시장가설")}</b>
+            <br />① {fy("현재 공시되거나 공개된 모든 정보까지 현재 증권의 가격에 반영되어 있는 시장")}
+            <br />② 기본적분석: 과거 정보와 현재 공시된 정보를 분석하는 것(재무분석)
+            <br />③ 준강형 효율적 시장에 따르면 기본적분석으로는 비정상수익을 얻을 수 없다.
+            <br />④ 준강형 효율적 시장에서는 자본구조 변경의 효과는 변경 시점이 아니라 공시 시점에 주가와 기업가치에 영향을 미친다.
+            <br />⑤ 투자안의 경우에도 투자 시점이 아니라 투자안 채택을 공시하는 시점에 투자안의 순현가(<Fi>NPV</Fi>)만큼 기업가치가 변한다.
+            <br />
+            <br />
+            <b>(3) {fy("강형 효율적 시장가설")}</b>
+            <br />① {fy("현재 공시된 정보뿐만 아니라 아직 공개되지 않은 내부정보까지도 모두 현재의 증권가격에 반영되어 있는 시장")}
+            <br />② 강형 효율적 시장에 따르면 내부정보를 가진 내부자(inside trader)도 비정상수익을 얻을 수 없다.
+          </div>
+          <FFig title="• 그림 01  효율적 시장가설의 분류" minWidth={460}>
+            <div style={{ display: "flex", justifyContent: "center" }}>
+              <div style={{ background: "rgba(111,168,199,0.35)", borderRadius: "50%", padding: "14px 40px 22px", textAlign: "center", fontSize: 12.5, color: "#EDE7D9" }}>
+                강형 효율적 시장 : 모든 정보
+                <div style={{ background: "rgba(141,178,85,0.45)", borderRadius: "50%", padding: "12px 34px 18px", marginTop: 8 }}>
+                  준강형 효율적 시장 : 공시된 정보
+                  <div style={{ background: "rgba(224,160,80,0.55)", borderRadius: "50%", padding: "10px 26px", marginTop: 8 }}>약형 효율적 시장 : 과거 정보</div>
+                </div>
+              </div>
+            </div>
+          </FFig>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="2. 효율적 시장가설의 실증분석">
+          <div style={F_P}>
+            ① 효율적 시장론자는 적극적 투자전략보다는 주가지수에 투자하는 소극적 투자전략이 더 우월한 전략이라고 주장한다.
+            <br />② 효율적 시장하에서는 저평가된 주식을 찾아내려는 시도는 의미가 없으며, 이는 분산투자 효과를 감소시킨다. 따라서 적극적 포트폴리오를 관리하는 펀드매니저들은 효율적 시장가설에 대해서 부정적이다.
+            <br />③ 효율적 시장가설에 대한 논쟁
+            <br />
+            &nbsp;&nbsp;❶ 투자규모의 문제: 펀드매니저가 충분히 제 역할을 하고 있다고 하더라도 초과성과나 공헌도는 통계적으로 측정하는 것이 거의 불가능하다.
+            <br />
+            &nbsp;&nbsp;❷ 선택 편의의 문제: 우월한 투자기법은 세상에 알려지지 않기 때문에 세상에 알려진 투자기법으로 비정상수익률을 얻지 못하는 것이 효율적 시장에 대한 증거가 되지 못한다고 주장한다.
+            <br />
+            &nbsp;&nbsp;❸ 행운의 문제: 모든 주식가격이 공정하게 형성되어 있는 효율적 시장하에서도 주식 투자수익률이 높은 투자자가 존재할 수 있으며, 이에 대해서 효율적 시장론자들은 이러한 결과가 단순히 행운에 의한 것이라고 주장한다.
+            <br />
+            <br />
+            <b>(1) 약형 효율적 시장가설의 실증분석</b>
+            <br />① 약형 효율적 시장가설은 증권가격의 변동에 일정한 패턴이나 추세가 없음을 의미한다.
+            <br />② 증권가격이 무작위의 형태(random walk)로 변동한다면 각각의 시계열자료들이 독립적이어서 약형 효율적시장이 성립한다고 할 수 있다.
+            <br />③ 시계열 상관분석: 주가가 시계열 상관관계를 가진다는 것은 과거 주가의 가격변동 추세를 이용하여 비정상 수익을 얻을 수 있다는 의미가 된다. ➡ 주가 패턴 연구결과 패턴은 존재하지 않는 것으로 밝혀짐에 따라 약형 효율적 시장가설이 성립한다고 할 수 있다.
+            <br />④ 필터기법: 과거 주가의 변동에 따라 주식을 매매하는 방법으로 주가 변동에 일정한 추세가 있는 경우 매매에 따른 이득을 얻을 수 있는 전략이다. ➡ 우수한 성과를 얻지 못하는 것으로 확인되어 약형 효율적 시장가설이 성립하는 것을 지지하게 되었다.
+            <br />⑤ 연의 검정: 주가 상승과 주가 하락을 부호로 표시하여 현실시장에서 관찰된 부호와 무작위성을 가정한 이론적 부호의 패턴을 비교하여 통계적 유의성을 관찰하였다. ➡ 유의성이 없어 약형 효율적 시장가설이 성립하는 것을 확인하였다.
+            <br />
+            <br />
+            <b>(2) 준강형 효율적 시장가설의 실증분석</b>
+            <br />① 준강형 효율적 시장가설은 공개된 모든 정보가 즉각적으로 증권가격에 반영되므로, 주가변동, 거래량과 같은 시장관련자료, 재무제표와 같은 기업관련 자료, 정부의 금융정책과 같은 거시경제관련 자료들이 공표되었을 때 이러한 새로운 자료들에 대한 주가의 반응을 살펴보는 것을 통해서 실증분석을 할 수 있다.
+            <br />② 사건연구(event study): 특정 사건이 특정 기업의 주가에 미치는 영향을 측정하기 위한 연구기법을 말하는 것으로 이를 잔차분석(residual analysis)라고도 한다.
+            <br />
+            <br />
+            <b>(3) 강형 효율적 시장가설의 실증분석</b>
+            <br />① 공표되지 않은 정보를 가진 내부자가 비정상수익을 얻고 있는지를 파악하기란 쉽지 않기에 강형 효율적 시장가설의 실증분석은 어려움이 뒤따른다.
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="3. 시장이상현상">
+          <div style={F_P}>
+            ① 시장이상현상(market anomaly): 효율적 시장에서 얻으리라 예상되는 정상수익률보다 높은 수익률을 계속적으로 얻는 현상 <FMe>⟶ 젠센의 α가 존재하는 상황</FMe>
+            <br />② 시장이상현상의 두가지 관점
+            <br />
+            &nbsp;&nbsp;❶ 실제수익률과 비교하게 되는 <Fi>CAPM</Fi>에 따른 정상수익률이 잘못 산출되었다면 시장은 효율적이어서 비정상수익을 얻지 못하고 있음에도 불구하고 마치 비정상수익을 얻는 것과 같은 결과가 도출된다.
+            <br />
+            &nbsp;&nbsp;❷ 특정 사건에 관한 정보가 주가에 신속하고 정확하게 반영되지 않는 비효율적 시장이기에 비정상수익을 계속적으로 얻을 수 있게 된다.
+            <br />
+            <br />
+            <b>(1) 주가수익비율 효과(PER effect)</b>{" "}
+            <FMe>
+              <Fi>PER</Fi> = <FFrac n={<Fi>P<sub>0</sub></Fi>} d={<Fi>EPS</Fi>} /> = <FFrac n={<>1 − <Fi>b</Fi></>} d={<>{k10("e")} − <Fi>g</Fi></>} />
+            </FMe>
+            <br />① 주가수익비율(<Fi>PER</Fi>; price earning ratio)이 낮은 주식의 수익률이 주가수익비율이 높은 주식의 수익률보다 체계적으로 높게 나타난다는 주장을 하였다.
+            <br />② 효율적 시장론을 부정: 공시정보의 분석을 통해 <Fi>PER</Fi>이 낮은 주식을 선별할 수 있으며, 선별된 주식에 투자하여 체계적으로 높은 수익을 얻을 수 있음을 암시하므로 시장의 효율성을 부정하는 증거가 된다고 주장하였다.
+            <br />③ 효율적 시장론자: 저<Fi>PER</Fi>주식은 잠재적인 이익성장률이 낮거나 위험이 높아 주가가 낮게 형성된 것이지 과소평가된 것이 아님을 의미하며, <Fi>CAPM</Fi>에 의한 위험프리미엄 외에 다른 추가적인 위험프리미엄의 설명요인이 존재할 수 있다고 주장하였다.
+            <br />
+            <br />
+            <b>(2) 규모효과(Size effect)</b>
+            <br />① 소규모 기업의 주식수익률이 대규모 기업의 주식수익률보다 지속적으로 높게 나타나는 효과를 말하며, 이는 소규모 주식을 보유할 때 부담하는 체계적위험에 대한 위험프리미엄보다 더 높은 수익을 얻어 소규모 주식에 투자하는 경우 비정상수익을 얻을 수 있다는 뜻이 된다.
+            <br />② 효율적 시장론을 부정: 기업규모와 비정상수익률이 높은 상관관계가 있어 소규모 주식에 투자하는 경우 높은 수익을 얻을 수 있어 효율적 시장이 성립하지 않는다고 주장하였다.
+            <br />③ 효율적 시장론자: <Fi>CAPM</Fi>에 기업규모에 대한 효과를 반영해야 한다고 주장하였다.
+            <br />
+            <br />
+            <b>(3) 장부가치 대 시장가치 비율(book to market ratio)</b>
+            <br />① 장부가치대 시장가치 비율이 높은 주식(저<Fi>PBR</Fi>주 또는 가치주)은 상대적으로 저평가되어 있거나 기대수익률에 영향을 주는 위험요인이 큰 주식임을 의미한다.
+            <br />② 장부가치대 시장가치 비율이 낮은 주식(고<Fi>PBR</Fi>주 또는 성장주)은 상대적으로 고평가되어 있거나 위험요인이 작은 주식임을 의미한다.
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="4. 행동재무학(behavioral finance)">
+          <div style={F_P}>
+            <b>(1) 정보처리의 오류</b>
+            <br />① 투자자는 미래 발생가능한 사건이나 이와 관련된 수익률의 확률분포를 잘못 평가할 수 있다.
+            <br />② {fy("예측오류")}(forecasting error): 사람들이 의사결정시 사전적인 믿음에 비해 최근의 경험에 높은 가중치를 두어 정보가 내포하고 있는 불확실성의 수준에 비해 지나치게 극단적인 예측을 하는 경향
+            <br />③ {fy("과신")}(overconfidence): 자신의 믿음이나 예측의 부정확성을 과소평가하며, 자신의 능력을 과대평가하는 경향
+            <br />④ {fy("보수주의 편의")}(conservative bias): 최근의 새로운 증거에 대해 자신의 신념을 새롭게 바꾸는 데 지나치게 느린 것을 의미
+            <br />⑤ {fy("대표성")}(representative): 표본의 크기를 고려하지 않은 것으로 작은 규모의 표본으로 큰 표본과 동일하게 모집단에 대한 대표성을 가진다고 추론하는 것
+            <br />
+            <br />
+            <b>(2) 행동학적 편의</b>
+            <br />① 투자자는 제대로 된 정보를 가지고도 이를 활용하여 합리적인 의사결정을 하지 않을 수 있다.
+            <br />② {fy("액자편향")}(framing): 투자안에 대한 설명방식에 따라 동일한 투자안에 대한 의사결정이 달라지는 것
+            <br />③ {fy("고정관념")}(anchoring): 불확실한 결과를 예측할 때 초기 기준점에 집착하여 적절히 수정하지 못하는 오류
+            <br />④ {fy("심리회계")}(mental accounting): 의사결정시 관련된 것을 통합하지 않고 분리하여 건별로 의사결정하는 것
+            <br />⑤ {fy("후회기피")}: 좋지 않은 결과가 나타났을 때 그 결정이 관행을 벗어난 것일수록 더 많이 후회하는 현상
+            <br />⑥ {fy("군중심리")}(herd behavior): 다수의 의견이 틀리지 않을 것이라는 믿음하에 대중적인 정보를 신뢰하고 개별적으로 수집한 정보를 무시하는 행동
+            <br />⑦ {fy("전망이론")}(prospect theory): 현재 부의 수준에서 부가 증가하는 것인지(이득), 부가 감소하는 것인지(손실)에 따라 위험에 대한 태도가 달라지는 것
+            <br />
+            <br />
+            <b>(3) 전망이론(prospect theory)</b>
+            <br />① 확실성효과(certainty effect): 확실한 결과에 이례적으로 높은 가중치를 부여하는 현상
+            <br />② 반사효과(reflection effect): 절대적인 금액은 동일한데 단지 이득인지 손실인지에 따라 사람들의 선택행위가 정반대로 나타나는 현상 ➡ 이득의 영역에서는 확실한 이익을 더 선호하는 위험회피적 성향을 보이는 반면에 손실의 영역에서는 확실한 손실을 더 기피하는 위험선호적 성향을 보인다. ➡ 손실회피현상(loss aversion)
+            <br />③ 확률의 크기에 따라 위험에 대한 태도가 달라지는 효과
+          </div>
+          <div style={{ ...F_SCROLL, margin: "6px 0" }}>
+            <table style={{ ...F_TBL, minWidth: 380 }}>
+              <thead>
+                <tr>
+                  <th style={F_TH}></th>
+                  <th style={F_TH}>낮은 확률</th>
+                  <th style={F_TH}>중간 또는 높은 확률</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style={F_LAB}>이득</td>
+                  <td style={F_TDC}>위험선호적</td>
+                  <td style={F_TDC}>위험회피적</td>
+                </tr>
+                <tr>
+                  <td style={F_LAB}>손실</td>
+                  <td style={F_TDC}>위험회피적</td>
+                  <td style={F_TDC}>위험선호적</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div style={F_P}>④ 고립효과(isolation effect): 두 가지 중 하나를 선택하는 문제에 있어서 사람들은 두 문제의 공통적인 부분을 무시하고, 두 문제가 서로 다른 부분에만 초점을 맞추어 의사결정을 하는 것</div>
+          <FFig title="• 그림 02  전통적인 효용함수와 전망이론의 효용함수" minWidth={540}>
+            <FGRow>
+              <FG title="(a) 전통적인 효용함수" w={250} h={180} xl="W" yl="U" ox={false} items={[{ t: "fn", f: (x) => 8.2 * (1 - Math.exp(-0.45 * x)), from: 0, to: 9.5, c: F_BL, w: 2 }, { t: "txt", x: 5.6, y: 8.9, s: "위험회피", c: F_BL, size: 10 }]} />
+              <FG
+                title="(b) 전망이론의 효용함수"
+                w={250}
+                h={180}
+                xMin={-5}
+                xM={5}
+                yM={10}
+                xl="ΔW"
+                yl=""
+                ox={false}
+                items={[
+                  { t: "line", pts: [[-5, 5], [5, 5]], c: "#5B6470" },
+                  { t: "line", pts: [[0, 0.3], [0, 9.8]], c: "#5B6470" },
+                  { t: "fn", f: (x) => (x >= 0 ? 5 + 4 * (1 - Math.exp(-1.1 * x)) : 5 - 4.4 * (1 - Math.exp(0.9 * x))), from: -4.5, to: 4.8, c: F_RD, w: 2 },
+                  { t: "txt", x: 1.6, y: 9.6, s: "위험회피", c: F_RD, size: 10 },
+                  { t: "txt", x: -4.6, y: 1.6, s: "위험선호", c: F_RD, size: 10 },
+                  { t: "txt", x: 0.3, y: 9.6, s: "U", c: "#C7C2B4", size: 10 },
+                ]}
+              />
+            </FGRow>
+          </FFig>
+          <div style={{ ...F_P, marginTop: 10 }}>
+            <b>(4) 차익거래의 현실적 제한사항들</b>
+            <br />① 기본적위험(fundamental risk): 차익거래로 인해 시장가격이 즉각적으로 반응이 이루어지지 않아 자신의 투자기한 내에 시장가격이 내재가치 수준으로 올라가지 않는다면 차익거래를 통해 손실을 볼 수도 있다.
+            <br />② 집행비용: 매도수수료나 공매 등의 거래비용이 위험으로 작용할 수 있다.
+            <br />③ 모형위험: 평가모형에서 계산된 주가가 실제 적정한 수준이 아닐 가능성이 존재한다.
+          </div>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin10-emh" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제2절 주식의 가치평가 ---------- */
+const F10_BOX = { border: `2px solid ${HL_YELLOW}`, borderRadius: 4, display: "inline-block", padding: "2px 10px", margin: "2px 0" };
+function Fin10StockContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const ke = k10("e");
+  const d = (s) => (
+    <Fi>
+      d<sub>{s}</sub>
+    </Fi>
+  );
+  const EPS = (s) => (
+    <Fi>
+      EPS<sub>{s}</sub>
+    </Fi>
+  );
+  const P = (s) => (
+    <Fi>
+      P<sub>{s}</sub>
+    </Fi>
+  );
+  const pw = (n) => (
+    <>
+      (1 + {ke})<sup>{n}</sup>
+    </>
+  );
+  const g = <Fi>g</Fi>;
+  const b = <Fi>b</Fi>;
+  const ROE = <Fi>ROE</Fi>;
+  const NPVGO = <Fi>NPVGO</Fi>;
+  const tl = { textAlign: "center", fontSize: 12, padding: "4px 6px", ...F_MATH, fontStyle: "normal", whiteSpace: "nowrap" };
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F10_EYE} title={F10_TITLE("제2절 주식의 가치평가")} />
+
+        <ContentBox accent={ACCENT} label="1. 배당평가모형">
+          <div style={F_P}>
+            ① 주식의 내재가치는 주식에서 발생하는 미래 현금유입액인 배당금과 주식 처분가격의 현재가치이다.
+            <br />② {fy("배당평가모형")}: 주식 매수자의 보유기간과는 무관하게 주식을 계속 보유하여 지속적으로 배당만을 받는다는 가정하에 주식의 가치를 구하는 모형
+            <br />③ 배당금은 주주에게 귀속되는 현금흐름이므로 현재가치를 구할 때 적용할 적절한 할인율은 {fy(<>주주의 요구수익률인 자기자본비용({ke})이 된다</>)}.
+            <br />④ <Fi>n</Fi>시점에 처분시 주가
+          </div>
+          <div style={F_EQ}>
+            • {P(0)} = <FFrac n={d(1)} d={pw(1)} /> + <FFrac n={d(2)} d={pw(2)} /> + ⋯ + <FFrac n={d("n")} d={pw(<Fi>n</Fi>)} /> + <FFrac n={P("n")} d={pw(<Fi>n</Fi>)} />
+          </div>
+          <div style={F_P}>⑤ 계속 보유시 주가</div>
+          <div style={F_EQ}>
+            • {P(0)} = <FFrac n={d(1)} d={pw(1)} /> + <FFrac n={d(2)} d={pw(2)} /> + ⋯ + <FFrac n={d("n")} d={pw(<Fi>n</Fi>)} /> + <FFrac n={d("n+1")} d={pw(<><Fi>n</Fi>+1</>)} /> + ⋯
+          </div>
+          <div style={F_P}>
+            <b>(1) 무성장모형(zero growth model)</b>
+            <br />① 매년 동일한 순이익이 발생할 때 이 순이익을 전액 배당하게 되면 기업은 새로운 투자활동을 위한 투자를 할 수 없으므로 성장할 수 없게 된다.
+            <br />② 성장이 없는 경우 주식의 내재가치
+          </div>
+          <div style={F_EQ}>
+            •{" "}
+            <span style={F10_BOX}>
+              {c10(F_RD, <>{P(0)} = <FFrac n={EPS(1)} d={ke} /> = <FFrac n={d(1)} d={ke} /></>)}
+            </span>{" "}
+            &nbsp;&nbsp;단, {EPS(1)} = {d(1)}, {ke} = <Fi>E</Fi>({R10("i")}) = {R10("f")} + {"{"}
+            <Fi>E</Fi>({R10("m")}) − {R10("f")}
+            {"}"}
+            <Fi>β<sub>i</sub></Fi>
+          </div>
+          <div style={F_P}>③ 무성장 주식의 경우 <Fi>PER</Fi>는 회수기간의 의미가 있으며, {fy(<>할인율의 역수가 <Fi>PER</Fi>가 된다</>)}.</div>
+          <div style={F_EQ}>
+            •{" "}
+            <span style={F10_BOX}>
+              <FFrac n="1" d={ke} /> = <FFrac n={P(0)} d={EPS(1)} /> = <Fi>PER</Fi> = 회수기간
+            </span>
+          </div>
+          <FFig title="• 그림 03  무성장 배당평가모형" minWidth={620}>
+            <table style={{ ...F_TBL, tableLayout: "fixed" }}>
+              <tbody>
+                <tr>
+                  {["0", "1", "2", "3", "4", ""].map((t, i) => (
+                    <td key={i} style={{ ...tl, borderBottom: "1px solid #8A8F98" }}>
+                      {t}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td style={tl}></td>
+                  {[1, 2, 3, 4].map((n) => (
+                    <td key={n} style={tl}>
+                      <Fi>
+                        NI<sub>{n}</sub>
+                      </Fi>
+                      <div style={{ color: F_OR }}>↓</div>
+                      <Fi>
+                        D<sub>{n}</sub>
+                      </Fi>
+                    </td>
+                  ))}
+                  <td style={tl}>
+                    <Fi>
+                      NI<sub>t</sub>/n = EPS<sub>t</sub>
+                    </Fi>
+                    <div style={{ color: F_OR, fontSize: 11 }}>➡ 유보없이 전액배당</div>
+                    <Fi>
+                      D<sub>t</sub>/n = d<sub>t</sub>
+                    </Fi>
+                  </td>
+                </tr>
+                <tr>
+                  <td style={tl}>{P(0)} =</td>
+                  {[1, 2, 3, 4].map((n) => (
+                    <td key={n} style={tl}>
+                      + <FFrac n={d(n)} d={pw(n)} />
+                    </td>
+                  ))}
+                  <td style={tl}>+ ⋯</td>
+                </tr>
+              </tbody>
+            </table>
+            <div style={{ ...F_P, ...F_MATH, fontStyle: "normal", marginTop: 6 }}>
+              {c10(F_RD, <>{P(0)} = <FFrac n={EPS(1)} d={ke} /> = <FFrac n={d(1)} d={ke} /></>)} &nbsp;&nbsp;단, {EPS(1)} = {d(1)}
+            </div>
+          </FFig>
+          <div style={{ ...F_P, marginTop: 10 }}>
+            <b>(2) 고정성장률모형(constant growth model)</b>
+            <br />① {fy("매년 동일한 순이익이 발생할 때 이 순이익의 일부를 유보하여 재투자")}하게 되면 추가투자수익을 얻을 수 있게 되어 기업은 성장할 수 있다.
+            <br />② 매년 일정한 유보비율({b})로 순이익을 유보하여 동일한 재투자수익률({ROE}; return on equity)을 가지는 투자안에 재투자한다면 매년 순이익과 배당금이 성장하여 주식가치가 성장하게 된다.
+            <br />③ 성장이 있는 경우 주식의 내재가치
+          </div>
+          <div style={F_EQ}>
+            •{" "}
+            <span style={F10_BOX}>
+              {c10(F_RD, <>{P(0)} = <FFrac n={d(1)} d={<>{ke} − {g}</>} /></>)}
+            </span>{" "}
+            &nbsp;&nbsp;단, {d(1)} = {EPS(1)}(1 − {b}) = {d(0)}(1 + {g})
+            <br />• {fy(<>순이익성장률 = 배당성장률({g}) = 유보비율({b}) × 재투자수익률({ROE})</>)}
+          </div>
+          <div style={F_P}>④ 일정한 성장률이 유지되는 주식의 경우 주가의 성장률은 배당성장률과 동일하여 주가상승으로 인한 자본이득률은 배당성장률과 동일하다.</div>
+          <div style={F_EQ}>• 주식의 연간 보유수익률({ke}) = 자본이득률({g}) + 배당수익률</div>
+          <FFig title="• 그림 04  고정성장 배당평가모형" minWidth={700}>
+            <table style={{ ...F_TBL, tableLayout: "fixed" }}>
+              <thead>
+                <tr>
+                  <th style={{ ...tl, width: 90 }}></th>
+                  <th style={tl}><Fi>t</Fi> = 1</th>
+                  <th style={tl}><Fi>t</Fi> = 2</th>
+                  <th style={tl}><Fi>t</Fi> = 3</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style={tl}>현재투자안</td>
+                  <td style={{ ...tl, background: "rgba(230,200,70,0.18)" }}>{EPS(1)}</td>
+                  <td style={{ ...tl, background: "rgba(230,200,70,0.18)" }}>{EPS(1)}</td>
+                  <td style={{ ...tl, background: "rgba(230,200,70,0.18)" }}>{EPS(1)}</td>
+                </tr>
+                <tr>
+                  <td style={tl}></td>
+                  <td style={{ ...tl, color: F_BL }}>↓ × {b}</td>
+                  <td style={{ ...tl, color: F_OR }}>× ({b} × {ROE}) = {g}</td>
+                  <td style={tl}></td>
+                </tr>
+                <tr>
+                  <td style={tl}>1기 투자안</td>
+                  <td style={{ ...tl, color: F_BL }}>
+                    −{EPS(1)} × {b} <span style={{ color: F_GR }}>── × {ROE} ⟶</span>
+                  </td>
+                  <td style={{ ...tl, color: F_GR, background: "rgba(230,200,70,0.18)" }}>
+                    {EPS(1)} × {b} × {ROE}
+                  </td>
+                  <td style={{ ...tl, color: F_GR, background: "rgba(230,200,70,0.18)" }}>
+                    {EPS(1)} × {b} × {ROE}
+                  </td>
+                </tr>
+                <tr>
+                  <td style={tl}></td>
+                  <td style={tl}></td>
+                  <td style={{ ...tl, color: F_BL }}>↓ × {b}</td>
+                  <td style={{ ...tl, color: F_OR }}>× ({b} × {ROE}) = {g}</td>
+                </tr>
+                <tr>
+                  <td style={tl}>2기 투자안</td>
+                  <td style={tl}></td>
+                  <td style={{ ...tl, color: F_BL }}>
+                    −{"{"}
+                    {EPS(1)} × (1 + {g}){"}"} × {b} <span style={{ color: F_GR }}>── × {ROE} ⟶</span>
+                  </td>
+                  <td style={{ ...tl, color: F_GR, background: "rgba(230,200,70,0.18)" }}>
+                    {"{"}
+                    {EPS(1)} × (1 + {g}){"}"} × {b} × {ROE}
+                  </td>
+                </tr>
+                <tr>
+                  <td style={tl}></td>
+                  <td style={tl}></td>
+                  <td style={tl}></td>
+                  <td style={{ ...tl, color: F_BL }}>↓ × {b}</td>
+                </tr>
+                <tr>
+                  <td style={tl}>3기 투자안</td>
+                  <td style={tl}></td>
+                  <td style={tl}></td>
+                  <td style={{ ...tl, color: F_BL }}>
+                    −{"{"}
+                    {EPS(1)} × (1 + {g})<sup>2</sup>
+                    {"}"} × {b}
+                  </td>
+                </tr>
+                <tr>
+                  <td style={{ ...tl, borderTop: "1px solid #8A8F98" }}>배 당 금</td>
+                  <td style={{ ...tl, borderTop: "1px solid #8A8F98" }}>
+                    {EPS(1)} × (1 − {b})
+                  </td>
+                  <td style={{ ...tl, borderTop: "1px solid #8A8F98" }}>
+                    {"{"}
+                    {EPS(1)} × (1 + {g}){"}"} × (1 − {b})
+                  </td>
+                  <td style={{ ...tl, borderTop: "1px solid #8A8F98" }}>
+                    {"{"}
+                    {EPS(1)} × (1 + {g})<sup>2</sup>
+                    {"}"} × (1 − {b})
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </FFig>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="2. 성장기회평가모형">
+          <div style={F_P}>
+            ① {fy(<>성장기회의 순현재가치({NPVGO}: net present value of growth opportunity): 지금 투자된 것은 아니나 미래에 투자할 투자안에서 발생할 <Fi>NPV</Fi>의 현재가치의 합</>)}
+            <br />② 주식의 내재가치는 미래성장기회가 없다고 가정할 때의 주가(무성장주가)에 성장기회의 순현재가치를 합한 것이다.
+          </div>
+          <div style={F_EQ}>• 주식의 내재가치 = 무성장주가 + {NPVGO}</div>
+          <div style={F_EQ}>
+            ③ {NPVGO} = Σ <Fi>PV</Fi>(주당<Fi>NPV<sub>t</sub></Fi>)
+            <br />④ {NPVGO} = 주식가치 − 무성장주식가치
+            <br />
+            &nbsp;&nbsp;&nbsp;{c10(F_RD, <>{NPVGO} = <FFrac n={d(1)} d={<>{ke} − {g}</>} /> − <FFrac n={EPS(1)} d={ke} /></>)}
+          </div>
+          <div style={F_EQ}>
+            ⑤ {ROE} &gt; {ke} ➡ {NPVGO} &gt; 0 ➡ 현재 주식의 내재가치 &gt; 무성장 주가
+            <br />
+            &nbsp;&nbsp;&nbsp;{ROE} = {ke} ➡ {NPVGO} = 0 ➡ 현재 주식의 내재가치 = 무성장 주가
+            <br />
+            &nbsp;&nbsp;&nbsp;{ROE} &lt; {ke} ➡ {NPVGO} &lt; 0 ➡ 현재 주식의 내재가치 &lt; 무성장 주가
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="3. PER와 PBR분석">
+          <div style={F_P}>① 배당평가모형에 의한 현재주가를 이용하여 <Fi>PER</Fi>를 정리할 수 있다.</div>
+          <div style={F_EQ}>
+            •{" "}
+            <span style={F10_BOX}>
+              <Fi>PER</Fi> = <FFrac n={P(0)} d={EPS(1)} /> = <FFrac n={<FFrac n={<>{EPS(1)}(1 − {b})</>} d={<>{ke} − {g}</>} />} d={EPS(1)} /> = <FFrac n={<>1 − {b}</>} d={<>{ke} − {g}</>} />
+            </span>
+            <br />
+            &nbsp;&nbsp;&nbsp;= <FFrac n={<><FFrac n={EPS(1)} d={ke} /> + {NPVGO}</>} d={EPS(1)} /> = <FFrac n="1" d={ke} /> + <FFrac n={NPVGO} d={EPS(1)} />
+          </div>
+          <div style={F_P}>
+            &nbsp;&nbsp;➡ {fy(<>자기자본비용이 작을수록, 성장률이 클수록 <Fi>PER</Fi>가 상승한다. 그러나 유보율이 커진다고 하여 반드시 <Fi>PER</Fi>가 상승한다고는 할 수 없다.</>)}
+            <br />② 배당평가모형에 의한 현재주가를 이용하여 <Fi>PBR</Fi>을 정리할 수 있다.
+          </div>
+          <div style={F_EQ}>
+            •{" "}
+            <span style={F10_BOX}>
+              <Fi>PBR</Fi> = <FFrac n={P(0)} d={<Fi>BPS<sub>0</sub></Fi>} /> = <FFrac n={<FFrac n={<>{EPS(1)}(1 − {b})</>} d={<>{ke} − {g}</>} />} d={<FFrac n={EPS(1)} d={ROE} />} /> = <FFrac n={<>{ROE}(1 − {b})</>} d={<>{ke} − {g}</>} /> = <FFrac n={<>{ROE} − {ROE} × {b}</>} d={<>{ke} − {g}</>} /> = <FFrac n={<>{ROE} − {g}</>} d={<>{ke} − {g}</>} />
+            </span>
+            <br />
+            &nbsp;&nbsp;∵ {ROE} = <FFrac n={<Fi>NI</Fi>} d={<Fi>S<sub>book</sub></Fi>} /> ➡ <FFrac n={<><Fi>NI</Fi> ÷ 주식수</>} d={<><Fi>S<sub>book</sub></Fi> ÷ 주식수</>} /> = <FFrac n={EPS(1)} d={<Fi>BPS<sub>0</sub></Fi>} /> = {ROE} ➡ <Fi>BPS<sub>0</sub></Fi> = <FFrac n={EPS(1)} d={ROE} />
+            <br />• {fy(<><Fi>PBR</Fi> = {ROE} × <Fi>PER</Fi></>)}
+          </div>
+          <div style={F_EQ}>
+            ③ {ROE} &gt; {ke} ➡ <Fi>PBR</Fi> &gt; 1 ➡ 현재주가 &gt; 주당순자산장부가
+            <br />
+            &nbsp;&nbsp;&nbsp;{ROE} = {ke} ➡ <Fi>PBR</Fi> = 1 ➡ 현재주가 = 주당순자산장부가
+            <br />
+            &nbsp;&nbsp;&nbsp;{ROE} &lt; {ke} ➡ <Fi>PBR</Fi> &lt; 1 ➡ 현재주가 &lt; 주당순자산장부가
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="4. 신주인수권">
+          <div style={F_P}>
+            ① 신주인수권(stockholder's subscription right): 회사가 신주를 발행할 때 증자에 우선적으로 참여할 수 있는 권리. {fy("기존주주들이 주식취득시 당연히 가지는 권리로 자신의 지분비율에 비례하여 신주를 인수할 수 있는 권리")}
+            <br />② {fy("권리부주가")}(right−on price): 신주인수권 행사직전 주가
+            <br />③ {fy("권리락주가")}(ex−right price): 행사직후의 주가
+          </div>
+          <div style={F_EQ}>
+            •{" "}
+            <span style={F10_BOX}>
+              권리락주가 = <FFrac n="증자 후 자기자본가치" d="증자 후 주식수" />
+            </span>
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= <FFrac n="증자 전 자기자본가치 + 주당발행가격 × 증자주식수" d="증자 전 주식수 + 증자주식수" />
+          </div>
+          <div style={F_P}>④ 신주인수권의 가치 = 권리부주가 − 권리락주가</div>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin10-stock" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제3절 채권 가치평가의 기초 ---------- */
+function Fin10BondContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const B = (s) => (
+    <Fi>
+      B<sub>{s}</sub>
+    </Fi>
+  );
+  const F = <Fi>F</Fi>;
+  const R = <Fi>R</Fi>;
+  const c = <Fi>c</Fi>;
+  const T = <Fi>T</Fi>;
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F10_EYE} title={F10_TITLE(<>제3절 채권 가치평가의 기초 <FMe>ch.20</FMe></>)} />
+
+        <ContentBox accent={ACCENT} label="1. 채권의 종류">
+          <div style={F_P}>① 순수할인채권(무이표채): 이자의 지급 없이 만기에 액면금액만을 지급하는 채권</div>
+          <div style={F_EQ}>
+            • {B(0)} = <FFrac n={F} d={<>(1 + {R})<sup>{T}</sup></>} />
+          </div>
+          <div style={F_P}>
+            ② 이자부채권(이표채): 만기 이전 일정한 기간동안의 액면이자({c}; coupon)를 지급하며, 만기에는 액면금액을 지급하는 일반적인 형태의 채권
+            <br />
+            &nbsp;&nbsp;❶ 고정금리채권: 매년 이자지급액이 이자율에 따라 변하지 않고 일정한 금액으로 정해진 채권
+            <br />
+            &nbsp;&nbsp;❷ 변동금리채권: 이자율에 따라 매년 이자지급액이 달라지는 채권
+          </div>
+          <div style={F_EQ}>
+            ❸ {B(0)} = Σ<sub>t=1</sub>
+            <sup>T</sup> <FFrac n={<Fi>c<sub>t</sub></Fi>} d={<>(1 + {R})<sup>t</sup></>} /> + <FFrac n={F} d={<>(1 + {R})<sup>{T}</sup></>} />
+          </div>
+          <div style={F_P}>
+            &nbsp;&nbsp;❹ 할인발행채권: 시장이자율 &gt; 액면이자율 ➡ 채권가격 &lt; 액면금액
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;액면발행채권: 시장이자율 = 액면이자율 ➡ 채권가격 = 액면금액
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;할증발행채권: 시장이자율 &lt; 액면이자율 ➡ 채권가격 &gt; 액면금액
+            <br />
+            &nbsp;&nbsp;❺ 시장이자율의 변화가 없는 경우 만기에 가까워질수록 채권가격과 액면금액의 차이인 할증폭과 할인폭은 작아지며, 채권의 가치는 액면금액에 수렴한다.
+            <br />
+            &nbsp;&nbsp;❻ 액면금액으로 수렴할 때 채권의 가격변화율은 커진다.
+            <br />③ 영구채권: 만기가 존재하지 않아 영구히 액면이자만을 지급하는 채권
+          </div>
+          <div style={F_EQ}>
+            • {B(0)} = <FFrac n={c} d={R} /> &nbsp;&nbsp;&nbsp;단, {c} = 액면금액 × 액면이자율
+          </div>
+          <FFig title="• 그림 05  액면금액 수렴현상" minWidth={420}>
+            <div style={{ display: "flex", justifyContent: "center" }}>
+              <FG
+                w={360}
+                h={200}
+                xl="만기(T)"
+                yl=""
+                xM={10}
+                yM={10}
+                ox={false}
+                items={[
+                  { t: "fn", f: (x) => 5 + 4 * Math.sqrt(Math.max(0, 1 - x / 8.6)), from: 0, to: 8.6, c: F_BL, w: 2 },
+                  { t: "fn", f: (x) => 5 - 3.8 * Math.sqrt(Math.max(0, 1 - x / 8.6)), from: 0, to: 8.6, c: F_GR, w: 2 },
+                  { t: "line", pts: [[0, 5], [8.6, 5]], c: F_RD, w: 2 },
+                  { t: "txt", x: 0.3, y: 9.5, s: "할증발행채권", c: F_BL, size: 10 },
+                  { t: "txt", x: 0.3, y: 5.5, s: "액면발행채권", c: F_RD, size: 10 },
+                  { t: "txt", x: 0.3, y: 0.4, s: "할인발행채권", c: F_GR, size: 10 },
+                  { t: "txt", x: 8.7, y: 5.5, s: "액면금액", c: "#C7C2B4", size: 10 },
+                ]}
+              />
+            </div>
+          </FFig>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="2. 이자지급기간 사이의 채권가격">
+          <div style={F_P}>
+            ① 순수채권가격(clean price): 특정 시점의 채권자체의 가치
+            <br />② 현금가격(cash price 또는 dirty price): 실제 채권 매입시 지급해야 하는 가격
+            <br />③ 발생이자(<Fi>AI</Fi>; accrual interest): 직전 이자지급시점에서부터 현재시점까지 발생한 이자
+            <br />④ 현금가격 = 순수채권가격 + 발생이자 ➡ 순수채권가격 = 현금가격 − 발생이자
+          </div>
+          <div style={F_EQ}>
+            • 현금가격 = <FFrac n={<>{c} + {B(1)}</>} d={<>(1 + {R} × <FFrac n={<Fi>n</Fi>} d="12" />)</>} /> = <FFrac n={<>{c} + <FFrac n={c} d={<>(1 + {R})</>} /> + <FFrac n={<>{c} + {F}</>} d={<>(1 + {R})<sup>2</sup></>} /></>} d={<>(1 + {R} × <FFrac n={<Fi>n</Fi>} d="12" />)</>} />
+            <br />• 발생이자 = {c} × <FFrac n={<Fi>n</Fi>} d="12" />
+          </div>
+          <FFig title="• 그림 06  이자지급기간 사이의 채권가격" minWidth={520}>
+            <div style={{ ...F_P, ...F_MATH, fontStyle: "normal", lineHeight: 2 }}>
+              0 ── <span style={{ color: F_OR }}>←── <Fi>n</Fi> ──</span> 1 ──────── 2 ──────── 3
+              <br />
+              시점 1 : <span style={{ border: `1px solid ${F_GR}`, borderRadius: 6, padding: "0 6px" }}>{c} + {B(1)}</span> &nbsp;&nbsp;← <span style={{ border: `1px solid ${F_BL}`, borderRadius: 6, padding: "0 6px" }}>시점 2 : {c}, 시점 3 : {c} + {F}</span> 를 시점 1로 할인
+              <br />
+              <span style={{ color: F_BL }}>
+                {B(1)} = <FFrac n={c} d={<>(1 + {R})<sup>1</sup></>} /> + <FFrac n={<>{c} + {F}</>} d={<>(1 + {R})<sup>2</sup></>} />
+              </span>
+              <br />
+              <span style={{ color: F_GR }}>
+                현금가격 = <FFrac n={<>{c} + {B(1)}</>} d={<>(1 + {R} × <FFrac n={<Fi>n</Fi>} d="12" />)</>} />
+              </span>
+            </div>
+          </FFig>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="3. 만기수익률과 기대수익률">
+          <div style={F_P}>① 만기수익률(<Fi>YTM</Fi>; yield to maturity): 채권현금흐름의 현재가치를 채권가격과 일치시켜주는 이자율. 현재 채권을 매입하여 만기({T})까지 보유할 때 얻을 수 있는 평균수익률. 채권투자에 대한 내부수익률(<Fi>IRR</Fi>).</div>
+          <div style={F_EQ}>
+            • {B(0)} = Σ<sub>t=1</sub>
+            <sup>T</sup> <FFrac n={<Fi>c<sub>t</sub></Fi>} d={<>(1 + <Fi>YTM</Fi>)<sup>t</sup></>} /> + <FFrac n={F} d={<>(1 + <Fi>YTM</Fi>)<sup>t</sup></>} />
+          </div>
+          <div style={F_P}>
+            ② 만기수익률의 가정
+            <br />
+            &nbsp;&nbsp;❶ 채권을 만기까지 보유함
+            <br />
+            &nbsp;&nbsp;❷ 중도 이자수취액을 만기수익률로 재투자함
+            <br />
+            &nbsp;&nbsp;❸ 채무불이행이 발생하지 않음
+            <br />③ 기대수익률: 채무불이행을 고려한 채권의 기대현금흐름을 할인할 할인율
+          </div>
+          <div style={F_EQ}>
+            • {B(0)} = Σ<sub>t=1</sub>
+            <sup>T</sup> <FFrac n={<><Fi>E</Fi>(<Fi>CF<sub>t</sub></Fi>)</>} d={<>{"{"}1 + <Fi>E</Fi>({R}){"}"}<sup>t</sup></>} />
+          </div>
+          <div style={F_P}>
+            ④ 만기수익률을 이용하여 구한 채권의 현재가치와 기대수익률을 이용하여 구한 채권의 현재가치는 같다.
+            <br />⑤ 만기수익률과 기대수익률은 채무불이행 위험프리미엄만큼 차이가 난다.
+          </div>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin10-bond" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제4절 자본비용의 추정 ---------- */
+function Fin10CostContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const kd = k10("d");
+  const ke = k10("e");
+  const kp = k10("p");
+  const d = (s) => (
+    <Fi>
+      d<sub>{s}</sub>
+    </Fi>
+  );
+  const P0 = (
+    <Fi>
+      P<sub>0</sub>
+    </Fi>
+  );
+  const g = <Fi>g</Fi>;
+  const f = <Fi>f</Fi>;
+  const wv = { textDecoration: "underline wavy", textDecorationColor: CONNECTOR_COLOR };
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F10_EYE} title={F10_TITLE("제4절 자본비용의 추정")} />
+        <div style={{ ...F_P, marginBottom: 10 }}>
+          <FMe>
+            B/S &nbsp;
+            <span style={{ display: "inline-grid", gridTemplateColumns: "auto auto", border: "0", verticalAlign: "middle" }}>
+              <span style={{ borderRight: `1px solid ${CONNECTOR_COLOR}`, borderTop: `1px solid ${CONNECTOR_COLOR}`, padding: "2px 10px" }}>
+                <Fi>V<sub>L</sub></Fi> &nbsp;<Fi>k<sub>0</sub><sup>L</sup></Fi>
+              </span>
+              <span style={{ borderTop: `1px solid ${CONNECTOR_COLOR}`, padding: "2px 10px" }}>
+                <Fi>B</Fi> &nbsp;<Fi>k<sub>d</sub></Fi>
+                <br />
+                <Fi>S<sub>L</sub></Fi> &nbsp;<Fi>k<sub>e</sub><sup>L</sup></Fi>
+              </span>
+            </span>
+          </FMe>
+        </div>
+
+        <ContentBox accent={ACCENT} label="자본비용(cost of capital)">
+          <div style={F_P}>
+            {fy("자본비용(cost of capital): 투자자의 입장에서 보면 투자자금에 대해 최소한으로 요구하는 요구수익률(minimum required rate of return)")}이자 투자자들의 기회비용이 되며, 기업입장에서 보면 투자를 채택하기 위한 최저필수수익률이자 장애율(hurdle rate) 또는 절사율(cut−off rate)이 된다. 따라서 {fy("자본비용은 기업이나 투자안으로부터 발생할 미래 기대현금흐름을 할인할 할인율로 사용")}된다.
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label={<>1. 타인자본비용 <FMe>= 채권자요구수익률</FMe></>}>
+          <div style={F_P}>
+            ① {fy(<>타인자본비용 또는 부채비용({kd}; cost of debt): 부채로 조달된 자금에 대한 사용대가로 채권의 기대수익률</>)}
+            <br />② 기업의 채무불이행 가능성이 거의 없다면 채권의 기대수익률과 만기수익률은 큰 차이가 없으므로 {fy("계속기업가정하에서 기업의 가치를 평가할 때 채권의 만기수익률을 타인자본비용으로 사용한다")}.
+            <br />③ 무성장 부채사용기업의 영구부채 자금조달에 따른 세전 타인자본비용
+          </div>
+          <div style={F_EQ}>
+            •{" "}
+            <span style={F10_BOX}>
+              <Fi>B<sub>0</sub></Fi> = <FFrac n={<Fi>I</Fi>} d={<Fi>YTM</Fi>} /> ➡ <Fi>YTM</Fi> = <FFrac n={<Fi>I</Fi>} d={<Fi>B<sub>0</sub></Fi>} /> ➡ {kd} = <Fi>YTM</Fi>
+            </span>{" "}
+            <FMe>└→ 만기수익률</FMe>
+          </div>
+          <div style={F_P}>④ 이자비용의 법인세 감소효과를 고려한 기업입장의 세후 타인자본비용</div>
+          <div style={F_EQ}>• {fy(<>{kd}(1 − <Fi>t</Fi>)</>)}</div>
+          <div style={F_P}>⑤ 타인자본비용은 액면이자율(coupon rate)이 아니라 만기수익률(시장이자율)이므로, 시장상황에 따라 채권가격이 변하면 타인자본비용도 변하게 된다.</div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="2. 우선주자본비용">
+          <div style={F_P}>① 우선주자본비용({kp}; cost of preferred stock): 매년 고정적인 배당을 지급하는 우선주로 조달된 자금에 대한 사용대가</div>
+          <div style={F_EQ}>
+            • {kp} = <FFrac n={d("p")} d={<Fi>P<sub>p</sub></Fi>} /> = <FFrac n="우선주배당금" d="우선주발행가" />
+          </div>
+          <div style={F_P}>② 우선주 배당금은 순이익이 발생하면 보통주 배당보다 먼저 지급되고 고정적인 금액이라는 점에서 부채의 이자와 성격이 동일하나, 이자비용과 달리 비용처리가 되지 않아 절세효과는 발생하지 않는다.</div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label={<>3. 자기자본비용 <FMe>= 주주요구수익률</FMe></>}>
+          <div style={F_P}>
+            ① {fy(<>자기자본비용({ke}; cost of equity): 기업의 보통주주가 자금투자에 따른 대가로 요구하는 비용</>)}
+            <br />
+            <br />
+            <b>(1) {fy("배당평가모형을 이용한 방법")}</b>
+            <br />① {fy("배당평가모형하에 균형주가를 이용하여 균형자기자본비용을 계산할 수 있다")}.
+          </div>
+          <div style={F_EQ}>
+            ❶ 무성장모형: {P0} = <FFrac n={d(1)} d={ke} /> ➡ {ke} = <FFrac n={d(1)} d={<span style={wv}>{P0}</span>} /> &nbsp;&nbsp;&nbsp;<FMe>{P0}이 균형주가라는 가정이 있어야 함.</FMe>
+            <br />❷ 고정성장률모형: {P0} = <FFrac n={d(1)} d={<>{ke} − {g}</>} /> ➡ {ke} = <FFrac n={d(1)} d={<span style={wv}>{P0}</span>} /> + {g}
+          </div>
+          <div style={F_P}>
+            ② {fy("기업에 남아있는 유보액 또한 주주의 재투자이기 때문에 유보액에 대한 자본비용 역시 자기자본비용과 동일하다")}.
+            <br />③ 신주발행경비({f}; flotation cost)가 발생하는 경우
+          </div>
+          <div style={F_EQ}>
+            ❶ 무성장모형: {P0} − {f} = <FFrac n={d(1)} d={ke} /> ➡ {ke} = <FFrac n={d(1)} d={<>{P0} − {f}</>} />
+            <br />❷ 고정성장률모형: {P0} − {f} = <FFrac n={d(1)} d={<>{ke} − {g}</>} /> ➡ {ke} = <FFrac n={d(1)} d={<>{P0} − {f}</>} /> + {g}
+          </div>
+          <div style={F_P}>
+            ④ 유보이익을 사용하는 경우 발행비용이 발생하지 않으므로, 유보이익에 대한 자본비용은 발행비용이 없는 경우의 자기자본비용이 된다.
+            <br />
+            <br />
+            <b>(2) {fy(<><Fi>CAPM</Fi>을 이용한 방법</>)}</b>
+            <br />① <Fi>CAPM</Fi>에 의한 주식의 기대수익률은 시장균형하에서 주주들의 투자에 대한 요구수익률이 되므로 기업의 입장에서는 자기자본조달에 따른 자기자본비용이 된다.
+          </div>
+          <div style={F_EQ}>
+            • {fy(<>{ke} = <Fi>E</Fi>({R10("i")}) = {R10("f")} + {"{"}<Fi>E</Fi>({R10("m")}) − {R10("f")}{"}"}<Fi>β<sub>i</sub></Fi></>)}
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label={<>4. 가중평균자본비용 <FMe>= 투자자요구수익률</FMe></>}>
+          <div style={F_P}>① {fy(<>가중평균자본비용({k10("0")}; weighted average cost of capital): 기업이 조달한 총조달자금에 대한 자본비용</>)}. 자본조달방법에 의한 자본비용을 각각의 원천별 자본조달액이 차지하는 비율에 따라 가중평균한 값</div>
+          <div style={F_EQ}>
+            • <span style={{ color: CRITICAL_COLOR }}>★</span>
+            <span style={F10_BOX}>
+              {c10(
+                F_RD,
+                <>
+                  <Fi>WACC</Fi> = <span style={{ border: `1px solid ${CRITICAL_COLOR}`, borderRadius: "50%", padding: "0 4px" }}>{k10("0")}</span> = {ke}<FFrac n={<Fi>S<sub>L</sub></Fi>} d={<Fi>V<sub>L</sub></Fi>} /> + <span style={{ textDecoration: "line-through", textDecorationColor: CRITICAL_COLOR, textDecorationThickness: 3, opacity: 0.55 }}>{kp}<FFrac n={<Fi>P</Fi>} d={<Fi>V<sub>L</sub></Fi>} /> +</span> {kd}(1 − <Fi>t</Fi>)<FFrac n={<Fi>B</Fi>} d={<Fi>V<sub>L</sub></Fi>} />
+                </>
+              )}
+            </span>
+            <span style={{ color: CRITICAL_COLOR }}>★</span> &nbsp;&nbsp;단, <Fi>V<sub>L</sub></Fi> = <Fi>S<sub>L</sub></Fi> + <Fi>P</Fi> + <Fi>B</Fi>
+            <div style={{ ...F_NOTE, fontStyle: "normal", whiteSpace: "normal" }}>※ 우선주 항({kp}·P/V<sub>L</sub>)은 손글씨로 빨갛게 지워져 있음 (교재 그대로 표시)</div>
+          </div>
+          <div style={F_P}>
+            ② 가중평균자본비용 산출시 사용해야 하는 가중치 기준
+            <br />
+            &nbsp;&nbsp;❶ 시장가치 기준: 기업가치는 장부가치가 아닌 시장가치를 의미하므로 기업가치의 극대화라는 목표에 부합하기 위해서는 시장가치 기준의 가중치를 사용하는 것이 이론적으로 타당하다.
+            <br />
+            &nbsp;&nbsp;❷ 목표자본구조 기준: 현재의 기업가치를 구하기 위해서 미래 현금흐름을 할인하기 위한 가중평균자본비용을 계산할 때 현재의 시장가치보다는 미래에 장기적으로 유지할 시장가치비율을 이용하는 것이 이론적으로 타당하다.
+            <br />
+            &nbsp;&nbsp;❸ 장부가치 기준: 장부가치는 과거 역사적 가치일 뿐 현재의 실질적인 가치를 반영하지 못하므로 장부가치를 가중치로 사용하는 것은 이론적으로 타당하지 않으나 장부가치와 시장가치의 차이가 크지 않을 것으로 예상되는 경우 사용할 수도 있다.
+            <br />③ {fy("가중평균자본비용 계산시 이론적으로는 목표자본구조, 시장가치, 장부가치 순으로 가중치를 사용하는 것이 타당하다")}.
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="5. 한계자본비용">
+          <div style={F_P}>
+            ① 한계자본비용(marginal cost of capital): 투자의사결정은 증분기준에 따르므로 자본비용 역시 이미 조달된 자본에 대한 비용이 아니라 신규 투자를 위해 새롭게 조달되는 자본의 자본비용을 할인율로 이용한다. 이를 증분기준의 자본비용이라 한다.
+            <br />② 기업이 조달 규모와 관계없이 항상 동일한 비용으로 자금조달이 가능하다면 추가로 조달되는 자본의 자본비용도 기존 기업의 자본비용과 동일할 것이나, 현실적으로 자금조달 규모가 커질수록 자금조달에 따른 비용인 자본비용은 증가한다.
+            <br />③ 최적 투자규모는 투자수익률이 한계자본비용과 같아지는 수준이 된다.
+          </div>
+          <FFig title="• 그림 07  최적투자규모의 결정" minWidth={420}>
+            <div style={{ display: "flex", justifyContent: "center" }}>
+              <FG
+                w={360}
+                h={200}
+                xl="투자규모"
+                yl="%"
+                ox={false}
+                items={[
+                  { t: "fn", f: (x) => 2.2 + 0.09 * x * x, from: 0.8, to: 9.5, c: F_BL, w: 2 },
+                  { t: "fn", f: (x) => 2.2 + 7.2 * Math.exp(-0.32 * (x - 0.8)), from: 0.8, to: 9.5, c: F_GR, w: 2 },
+                  { t: "line", pts: [[4.9, 0], [4.9, 4.4]], c: F_RD, dash: true },
+                  { t: "txt", x: 6.4, y: 9.6, s: "한계자본비용", c: F_BL, size: 10 },
+                  { t: "txt", x: 7.2, y: 1.7, s: "투자수익률", c: F_GR, size: 10 },
+                  { t: "txt", x: 3.6, y: 0.4, s: "최적투자규모", c: F_RD, size: 10 },
+                ]}
+              />
+            </div>
+          </FFig>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin10-cost" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+
+/* ===================================================
    재무관리 CH.00 공식 모음 (2026-12-01 사용자 지시)
    - 강의노트 챕터마다 블록 하나. 공식 · 쓰이는 곳 · 의미 · 기호
    - 넣는 기준 (사용자 지시 2026-12-01) : 강의노트에서 형광펜(공식 또는 그 정의 문장) · ★ 표시된 공식만
    - 새 강의노트 챕터를 넣을 때마다 여기에도 블록을 추가한다
+   - 예외 (사용자 지시 2026-12-15) : CH.09 는 필기를 안 해서 중요 공식을 직접 골라 넣음 → pick 태그 「추가 · 필기 없음」
    - ⚠ 검수 대기 (사용자 지시 2026-12-01) : 뒤 챕터 내용을 미리 끌어다 쓴 설명 — 해당 챕터가 들어오면 맞는지 검수하고 고칠 것
        · CH.04 FCFF 「쓰이는 곳 : FCFF를 WACC로 할인」 → 교재 Ch.8 기업가치평가
        · (2026-12-03 CH.08 제5~7절 입력 후 검수 완료 : CH.08 CML 「(→ SML)」 · 젠센지수 「성과평가 · 과소/과대평가 판단 (SML과 비교)」 — 강의노트 8-16 ~ 8-19와 일치)
        · (2026-12-01 CH.08 CAPM 제1~4절 입력 후 검수 완료 : CH.07 공분산 「베타」 · n개 자산 분산 「체계적위험」 — 강의노트 8장과 일치)
 =================================================== */
 const F0_TAG = { fontSize: 10.5, color: "#12181F", background: "rgba(230,200,70,0.85)", borderRadius: 3, padding: "1px 6px", marginLeft: 8, fontWeight: 700, verticalAlign: "middle" };
-function F0({ name, eq, hl, star, where, mean, sym }) {
+function F0({ name, eq, hl, star, pick, where, mean, sym }) {
   return (
     <div style={{ borderTop: "1px solid #22282F", padding: "12px 0 10px" }}>
       <div style={{ fontSize: 13.5, fontWeight: 700, color: "#EDE7D9" }}>
         {star && <span style={{ color: CRITICAL_COLOR, marginRight: 4 }}>{star}</span>}
         {name}
         {hl && <span style={F0_TAG}>형광펜</span>}
+        {pick && <span style={{ ...F0_TAG, background: "rgba(111,168,199,0.85)" }}>추가 · 필기 없음</span>}
       </div>
       <div style={{ ...F_EQ, border: hl ? `2px solid ${HL_YELLOW}` : F_EQ.border, color: "#EDE7D9" }}>{eq}</div>
       <div style={{ ...F_P, display: "grid", gridTemplateColumns: "64px 1fr", columnGap: 8, rowGap: 2 }}>
@@ -7383,7 +9027,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
     <div style={pageWrap}>
       <div style={inner}>
         <Breadcrumb items={crumbItems} />
-        <FrameHeader eyebrow="재무관리 · CH.00 공식 모음" title={title} sub="강의노트에서 형광펜 · ★ 표시된 공식만 — 새 챕터가 들어올 때마다 추가" />
+        <FrameHeader eyebrow="재무관리 · CH.00 공식 모음" title={title} sub="강의노트에서 형광펜 · ★ 표시된 공식만 — 새 챕터가 들어올 때마다 추가 (필기 없는 CH.09는 중요 공식을 골라 「추가」 표시)" />
 
         {show("CH.04") && (
         <ContentBox accent={ACCENT} label="CH.04 확실성하 자산의 가치평가 (교재 Chapter 2)">
@@ -7955,6 +9599,249 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
         </ContentBox>
         )}
+        {show("CH.09") && (
+        <ContentBox accent={ACCENT} label="CH.09 차익거래가격결정모형(APT) (교재 Chapter 5)">
+          {P("CH.09는 필기가 없어 형광펜 공식 + 시험에 자주 쓰는 공식을 골라 넣음 (「추가 · 필기 없음」 표시)")}
+          <F0
+            name="단일요인모형 (요인모형)"
+            hl
+            eq={
+              <>
+                {R9("i")} − {E9(R9("i"))} = {b9("i")}<Fi>F</Fi> + {e9()} &nbsp;➡&nbsp; {R9("i")} = {E9(R9("i"))} + {b9("i")}<Fi>F</Fi> + {e9()}
+              </>
+            }
+            where="개별자산 수익률 분해 · 분산/공분산 계산 · APT 도출의 출발점"
+            mean="실제수익률 = 기대수익률 + 공통요인의 예측오차(F = f − E(f))에 의한 변동 + 기업특성 변동. 가정 E(F) = 0, E(e) = 0, Cov(F, e) = 0, Cov(ei, ej) = 0"
+            sym={[
+              ["bi", "공통요인 민감도"],
+              ["F", "공통요인 예측오차"],
+              ["ei", "기업특성 변동"],
+            ]}
+          />
+          <F0
+            name="요인모형의 분산 · 공분산"
+            hl
+            eq={
+              <>
+                {V9(R9("i"))} = {b9("i", 2)}{V9(<Fi>F</Fi>)} + {V9(e9())} &nbsp;&nbsp;&nbsp; {C9(R9("i"), R9("j"))} = {b9("i")}{b9("j")}{V9(<Fi>F</Fi>)}
+              </>
+            }
+            where="총위험 = 체계적위험 + 비체계적위험 분해 · 두 자산 공분산"
+            mean="시장모형과 같은 구조 (βi 대신 bi, Var(Rm) 대신 Var(F)). 공분산은 공통요인을 통해서만 생김"
+          />
+          <F0
+            name="다요인모형"
+            pick
+            eq={<>{R9("i")} = {E9(R9("i"))} + {b9("i1")}{F9(1)} + {b9("i2")}{F9(2)} + ⋯ + {b9("ik")}{F9("k")} + {e9()}</>}
+            where="2요인 · 3요인 문제의 수익률 · 분산 계산 (요인간 공분산 0 가정)"
+            mean="공통요인이 k개. 2요인이면 Var(Ri) = bi1²Var(F1) + bi2²Var(F2) + Var(ei)"
+          />
+          <F0
+            name="APT 균형식"
+            pick
+            eq={<>{E9(R9("i"))} = {L9(0)} + {L9(1)}{b9("i1")} + {L9(2)}{b9("i2")} + ⋯ + {L9("k")}{b9("ik")}</>}
+            where="균형기대수익률 계산 · 과대/과소평가 판단 · λ 연립방정식 풀이"
+            mean="차익거래기회가 없는 시장균형에서 기대수익률은 각 요인민감도에 비례 (λ = 요인 1단위당 위험프리미엄)"
+            sym={[
+              ["λ0", "모든 민감도 0인 자산 수익률 = Rf"],
+              ["λk", "k요인 위험프리미엄"],
+            ]}
+          />
+          <F0
+            name="λ0 · 요인위험프리미엄 (요인포트폴리오)"
+            pick
+            eq={
+              <>
+                {L9(0)} = {Rf9} &nbsp;&nbsp;&nbsp; {L9("k")} = {E9(R9("Fk"))} − {Rf9}
+              </>
+            }
+            where="요인포트폴리오 기대수익률이 주어질 때 λ 구하기"
+            mean="요인포트폴리오 = k요인 민감도만 1, 나머지 0 → E(RFk) = λ0 + λk"
+            sym={[["E(RFk)", "k번째 요인포트폴리오 기대수익률"]]}
+          />
+          <F0
+            name="차익거래 포트폴리오 (복제포트폴리오) 조건"
+            pick
+            eq={
+              <>
+                Σ{w9("i")} = 1(= {w9("T")}) &nbsp;·&nbsp; Σ{w9("i")}{b9("ik")} = {b9("Tk")} &nbsp;·&nbsp; Σ{w9("i")}{E9(R9("i"))} = {E9(R9("T"))}
+              </>
+            }
+            where="차익거래 가능 여부 판단 · 차익거래 전략(복제포트폴리오 매수/매도) 구성"
+            mean="동일한 자금 · 동일한 위험(민감도) · 동일한 수익률 → 셋 다 만족하면 차익거래기회 없음(균형)"
+          />
+          <F0
+            name="단위당 요인프리미엄 균형"
+            pick
+            eq={
+              <>
+                <FFrac n={<>{E9(R9("i"))} − {Rf9}</>} d={b9("i1")} /> = <FFrac n={<>{E9(R9("j"))} − {Rf9}</>} d={b9("j1")} /> = {L9(1)}
+              </>
+            }
+            where="단일요인 APT 문제 — 두 자산 비교로 차익거래 여부 · λ 계산"
+            mean="민감도 1단위당 위험프리미엄이 모든 자산에서 같아야 균형 (공통요인 = 시장포트폴리오면 CAPM의 SML)"
+          />
+          <F0
+            name="CAPM과 APT의 연결"
+            pick
+            eq={
+              <>
+                {B9("i")} = {b9("i1")}{B9("F1")} + {b9("i2")}{B9("F2")} &nbsp;&nbsp;&nbsp; {L9("k")} = {MRP9}
+                {B9("Fk")}
+              </>
+            }
+            where="CAPM · APT 동시 성립 가정 문제 (λ와 요인베타 관계)"
+            mean="요인위험프리미엄 = 시장위험프리미엄 × 요인의 베타(βFk = Cov(Fk, Rm)/σm²)"
+          />
+          <F0
+            name="Fama-French 3요인모형"
+            pick
+            eq={
+              <>
+                {R9("it")} = <Fi>α<sub>i</sub></Fi> + {B9("iM")}{R9("Mt")} + {B9("iSMB")}<Fi>SMB<sub>t</sub></Fi> + {B9("iHML")}<Fi>HML<sub>t</sub></Fi> + {e9("it")}
+              </>
+            }
+            where="FF 3요인 기대(초과)수익률 계산 · 요인 해석 문제"
+            mean="시장요인 + 규모(SMB: 소형 − 대형) + 가치(HML: 고B/M − 저B/M). 모멘텀요인 추가 시 4요인"
+          />
+        </ContentBox>
+        )}
+        {show("CH.10") && (
+        <ContentBox accent={ACCENT} label="CH.10 효율적 자본시장과 자본조달 (교재 Chapter 6)">
+          <F0
+            name="무성장 배당평가모형"
+            hl
+            eq={
+              <>
+                <Fi>P<sub>0</sub></Fi> = <FFrac n={<Fi>EPS<sub>1</sub></Fi>} d={k10("e")} /> = <FFrac n={<Fi>d<sub>1</sub></Fi>} d={k10("e")} />
+              </>
+            }
+            where="순이익 전액 배당(유보 없음) 주식의 내재가치 · 무성장주가 (NPVGO 계산)"
+            mean="영구연금의 현재가치. 할인율 = 주주 요구수익률(자기자본비용 ke)"
+            sym={[["ke", "자기자본비용 = Rf + {E(Rm) − Rf}βi"]]}
+          />
+          <F0
+            name="무성장 주식의 PER"
+            hl
+            eq={
+              <>
+                <FFrac n="1" d={k10("e")} /> = <FFrac n={<Fi>P<sub>0</sub></Fi>} d={<Fi>EPS<sub>1</sub></Fi>} /> = <Fi>PER</Fi> = 회수기간
+              </>
+            }
+            where="PER로 자기자본비용 역산 · 무성장 PER 비교"
+            mean="할인율의 역수가 PER — 무성장 주식에서 PER는 회수기간 의미"
+          />
+          <F0
+            name="고정성장률모형 (항상성장모형)"
+            star="★"
+            hl
+            eq={
+              <>
+                <Fi>P<sub>0</sub></Fi> = <FFrac n={<Fi>d<sub>1</sub></Fi>} d={<>{k10("e")} − <Fi>g</Fi></>} /> &nbsp;&nbsp;(<Fi>d<sub>1</sub></Fi> = <Fi>EPS<sub>1</sub></Fi>(1 − <Fi>b</Fi>) = <Fi>d<sub>0</sub></Fi>(1 + <Fi>g</Fi>))
+              </>
+            }
+            where="성장주 내재가치 · 주가 · 배당 · 성장률 역산 문제 전부"
+            mean="순이익 일부(b)를 ROE로 재투자 → 배당 · 주가가 g로 성장. d1은 다음 기 배당 (d0 아님 주의)"
+            sym={[
+              ["b", "유보비율"],
+              ["g", "성장률"],
+            ]}
+          />
+          <F0
+            name="성장률 g"
+            hl
+            eq={<>순이익성장률 = 배당성장률(<Fi>g</Fi>) = 유보비율(<Fi>b</Fi>) × 재투자수익률(<Fi>ROE</Fi>)</>}
+            where="고정성장모형의 g 구하기"
+            mean="유보한 만큼 ROE로 재투자해서 늘어나는 이익의 비율"
+          />
+          <F0
+            name="주식 보유수익률 (자기자본비용)"
+            hl
+            eq={
+              <>
+                {k10("e")} = <FFrac n={<Fi>d<sub>1</sub></Fi>} d={<Fi>P<sub>0</sub></Fi>} /> + <Fi>g</Fi> &nbsp;(= 배당수익률 + 자본이득률) &nbsp;&nbsp;&nbsp; 무성장: {k10("e")} = <FFrac n={<Fi>d<sub>1</sub></Fi>} d={<Fi>P<sub>0</sub></Fi>} />
+              </>
+            }
+            where="배당평가모형으로 자기자본비용 추정 (P0는 균형주가라는 가정 필요 — 손글씨)"
+            mean="신주발행비 f가 있으면 P0 대신 P0 − f. 유보이익의 자본비용은 발행비용 없는 ke"
+          />
+          <F0
+            name="성장기회의 순현재가치 (NPVGO)"
+            hl
+            eq={
+              <>
+                <Fi>NPVGO</Fi> = <FFrac n={<Fi>d<sub>1</sub></Fi>} d={<>{k10("e")} − <Fi>g</Fi></>} /> − <FFrac n={<Fi>EPS<sub>1</sub></Fi>} d={k10("e")} /> &nbsp;(주식가치 = 무성장주가 + NPVGO)
+              </>
+            }
+            where="성장기회 가치 계산 · 성장이 주가를 올리는지 판단"
+            mean="ROE > ke ➡ NPVGO > 0, ROE = ke ➡ 0, ROE < ke ➡ NPVGO < 0 (유보할수록 주가 하락)"
+          />
+          <F0
+            name="PER"
+            hl
+            eq={
+              <>
+                <Fi>PER</Fi> = <FFrac n={<Fi>P<sub>0</sub></Fi>} d={<Fi>EPS<sub>1</sub></Fi>} /> = <FFrac n={<>1 − <Fi>b</Fi></>} d={<>{k10("e")} − <Fi>g</Fi></>} /> = <FFrac n="1" d={k10("e")} /> + <FFrac n={<Fi>NPVGO</Fi>} d={<Fi>EPS<sub>1</sub></Fi>} />
+              </>
+            }
+            where="PER 결정요인 · 적정 PER로 주가 추정 · PER 이상현상"
+            mean="ke ↓, g ↑ → PER ↑. 유보율이 커진다고 반드시 PER ↑ 아님 (ROE > ke일 때만)"
+          />
+          <F0
+            name="PBR"
+            hl
+            eq={
+              <>
+                <Fi>PBR</Fi> = <FFrac n={<Fi>P<sub>0</sub></Fi>} d={<Fi>BPS<sub>0</sub></Fi>} /> = <FFrac n={<><Fi>ROE</Fi> − <Fi>g</Fi></>} d={<>{k10("e")} − <Fi>g</Fi></>} /> &nbsp;&nbsp;&nbsp; <Fi>PBR</Fi> = <Fi>ROE</Fi> × <Fi>PER</Fi>
+              </>
+            }
+            where="PBR 결정요인 · 주가와 장부가 비교"
+            mean="ROE > ke ➡ PBR > 1 (주가 > 주당순자산), ROE = ke ➡ 1, ROE < ke ➡ PBR < 1. BPS0 = EPS1/ROE"
+          />
+          <F0
+            name="권리락주가 · 신주인수권 가치"
+            hl
+            eq={
+              <>
+                권리락주가 = <FFrac n="증자 후 자기자본가치" d="증자 후 주식수" /> = <FFrac n="증자 전 자기자본가치 + 주당발행가격 × 증자주식수" d="증자 전 주식수 + 증자주식수" />
+                <br />신주인수권의 가치 = 권리부주가 − 권리락주가
+              </>
+            }
+            where="유상증자(주주배정) 후 주가 · 신주인수권 가치 계산"
+            mean="권리부주가 = 행사 직전, 권리락주가 = 행사 직후 주가"
+          />
+          <F0
+            name="타인자본비용"
+            hl
+            eq={
+              <>
+                <Fi>B<sub>0</sub></Fi> = <FFrac n={<Fi>I</Fi>} d={<Fi>YTM</Fi>} /> ➡ {k10("d")} = <Fi>YTM</Fi> &nbsp;&nbsp;&nbsp; 세후 : {k10("d")}(1 − <Fi>t</Fi>)
+              </>
+            }
+            where="WACC의 부채비용 · 채권 시장가격으로 부채비용 추정"
+            mean="타인자본비용 = 채권자 요구수익률 = 만기수익률(시장이자율, 액면이자율 아님). 이자 절세효과 때문에 세후로 사용"
+          />
+          <F0
+            name="자기자본비용 (CAPM)"
+            hl
+            eq={<>{k10("e")} = <Fi>E</Fi>({R10("i")}) = {R10("f")} + {"{"}<Fi>E</Fi>({R10("m")}) − {R10("f")}{"}"}<Fi>β<sub>i</sub></Fi></>}
+            where="WACC의 자기자본비용 · 배당평가모형 할인율"
+            mean="자기자본비용 = 주주 요구수익률"
+          />
+          <F0
+            name="가중평균자본비용 (WACC)"
+            star="★★"
+            hl
+            eq={
+              <>
+                <Fi>WACC</Fi> = {k10("0")} = {k10("e")}<FFrac n={<Fi>S<sub>L</sub></Fi>} d={<Fi>V<sub>L</sub></Fi>} /> + {k10("d")}(1 − <Fi>t</Fi>)<FFrac n={<Fi>B</Fi>} d={<Fi>V<sub>L</sub></Fi>} /> &nbsp;&nbsp;(<Fi>V<sub>L</sub></Fi> = <Fi>S<sub>L</sub></Fi> + <Fi>B</Fi>)
+              </>
+            }
+            where="투자안 · 기업가치 할인율 (투자자 요구수익률 — 손글씨)"
+            mean="가중치는 이론적으로 목표자본구조 > 시장가치 > 장부가치 순 (우선주 항은 손글씨로 지움)"
+          />
+        </ContentBox>
+        )}
       </div>
     </div>
   );
@@ -7965,10 +9852,14 @@ const FIN0_BOOK = {
   2: { title: "Chapter 2 확실성하 자산의 가치평가와 자본예산기법", only: ["CH.04", "CH.05"] },
   3: { title: "Chapter 3 포트폴리오 선택이론", only: ["CH.06", "CH.07"] },
   4: { title: "Chapter 4 자본자산가격결정모형 (CAPM)", only: ["CH.08"] },
+  5: { title: "Chapter 5 차익거래가격결정모형 (APT)", only: ["CH.09"] },
+  6: { title: "Chapter 6 효율적 자본시장과 자본조달", only: ["CH.10"] },
 };
 const Fin0Book2Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[2]} />;
 const Fin0Book3Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[3]} />;
 const Fin0Book4Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[4]} />;
+const Fin0Book5Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[5]} />;
+const Fin0Book6Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[6]} />;
 
 /* ===================================================
    재무관리 소분류 구조
@@ -7978,6 +9869,8 @@ export const FIN_SUBSECTIONS = {
     { key: "book2", label: "Chapter 2 확실성하 자산의 가치평가와 자본예산기법", frame: "fin0-book2", frameBox: false },
     { key: "book3", label: "Chapter 3 포트폴리오 선택이론", frame: "fin0-book3", frameBox: false },
     { key: "book4", label: "Chapter 4 자본자산가격결정모형 (CAPM)", frame: "fin0-book4", frameBox: false },
+    { key: "book5", label: "Chapter 5 차익거래가격결정모형 (APT)", frame: "fin0-book5", frameBox: false },
+    { key: "book6", label: "Chapter 6 효율적 자본시장과 자본조달", frame: "fin0-book6", frameBox: false },
   ],
   "재무관리-1": [{ key: "의의", label: "재무관리의 의의", frame: "fin1-meaning", frameBox: false }],
   "재무관리-2": [
@@ -8023,6 +9916,18 @@ export const FIN_SUBSECTIONS = {
     { key: "실증", label: "제6절 CAPM의 실증검증", frame: "fin8-test", frameBox: false },
     { key: "현실화", label: "제7절 CAPM의 현실화", frame: "fin8-real", frameBox: false },
   ],
+  "재무관리-9": [
+    { key: "요인모형", label: "제1절 요인모형", frame: "fin9-factor", frameBox: false },
+    { key: "APT", label: "제2절 차익거래가격결정모형(APT)", frame: "fin9-apt", frameBox: false },
+    { key: "비교", label: "제3절 ~ 제5절 CAPM과 APT의 비교 외", frame: "fin9-vs", frameBox: false },
+    { key: "FF", label: "제6절 Fama-French 3요인모형", frame: "fin9-ff", frameBox: false },
+  ],
+  "재무관리-10": [
+    { key: "EMH", label: "제1절 효율적 시장가설", frame: "fin10-emh", frameBox: false },
+    { key: "주식", label: "제2절 주식의 가치평가", frame: "fin10-stock", frameBox: false },
+    { key: "채권", label: "제3절 채권 가치평가의 기초", frame: "fin10-bond", frameBox: false },
+    { key: "자본비용", label: "제4절 자본비용의 추정", frame: "fin10-cost", frameBox: false },
+  ],
 };
 
 export const FIN_SUBS_INTRO = {};
@@ -8032,6 +9937,8 @@ export const FIN_FRAMES = {
   "fin0-book2": Fin0Book2Content,
   "fin0-book3": Fin0Book3Content,
   "fin0-book4": Fin0Book4Content,
+  "fin0-book5": Fin0Book5Content,
+  "fin0-book6": Fin0Book6Content,
   "fin1-meaning": Fin1MeaningContent,
   "fin2-basic": Fin2BasicContent,
   "fin2-multi": Fin2MultiContent,
@@ -8064,6 +9971,14 @@ export const FIN_FRAMES = {
   "fin8-smluse": Fin8SmlUseContent,
   "fin8-test": Fin8TestContent,
   "fin8-real": Fin8RealContent,
+  "fin9-factor": Fin9FactorContent,
+  "fin9-apt": Fin9AptContent,
+  "fin9-vs": Fin9VsContent,
+  "fin9-ff": Fin9FfContent,
+  "fin10-emh": Fin10EmhContent,
+  "fin10-stock": Fin10StockContent,
+  "fin10-bond": Fin10BondContent,
+  "fin10-cost": Fin10CostContent,
 };
 
 export const FIN_START_AT = null;
