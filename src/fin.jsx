@@ -8951,8 +8951,7 @@ function Fin10CostContent({ crumbItems }) {
 
 /* ===================================================
    재무관리 CH.11 자본구조이론의 기초 (강의노트 11-1 ~ 11-13, 교재 Chapter 7)
-   + 교재 예제 01 · 02 (7A-5 · 7A-6, 사용자 사진) — 해답 + 해설
-   =================================================== */
+      =================================================== */
 const F11_EYE = "재무관리 · CH.11 자본구조이론의 기초";
 const F11_TITLE = (t) => <>{t}</>;
 const c11 = (col, t) => <span style={{ color: col }}>{t}</span>;
@@ -8965,11 +8964,6 @@ const k11 = (s, L) => (
 );
 const v11 = (s) => <Fi>{s}</Fi>;
 const D11 = (s) => <Fi>Δ{s}</Fi>;
-const F11_WAVY = (t) => <span style={{ textDecoration: "underline wavy", textDecorationColor: CONNECTOR_COLOR, textUnderlineOffset: 4 }}>{t}</span>;
-const F11_EX = { border: "1px solid rgba(139,107,181,0.45)", borderRadius: 8, padding: "10px 12px", margin: "10px 0", background: "rgba(139,107,181,0.06)" };
-const F11_EXH = { display: "inline-block", fontWeight: 700, fontSize: 12.5, color: "#EDE7D9", background: "rgba(139,107,181,0.55)", borderRadius: 4, padding: "1px 8px", marginBottom: 8 };
-const F11_ANS = { display: "inline-block", fontWeight: 700, fontSize: 12.5, color: "#12181F", background: "#E8A98F", borderRadius: 4, padding: "1px 8px", margin: "10px 0 6px" };
-const F11_TIP = { borderLeft: `3px solid ${F_BL}`, background: "rgba(111,168,199,0.10)", padding: "8px 10px", margin: "10px 0 2px", borderRadius: 4 };
 const t11 = { ...F_MATH, fontStyle: "normal", fontSize: 12.5, padding: "3px 8px", whiteSpace: "nowrap", textAlign: "center" };
 
 /* ---------- 제1절 레버리지분석 ---------- */
@@ -9065,47 +9059,6 @@ function Fin11LevContent({ crumbItems }) {
           </FFig>
         </ContentBox>
 
-        <ContentBox accent={ACCENT} label="예제 01  레버리지도 (교재 7A-5)">
-          <div style={F11_EX}>
-            <div style={F11_EXH}>예 제 01</div>
-            <div style={F_P}>
-              현재 A기업의 매출액은 <FMe>2000</FMe>만원, 영업이익은 500만원, 주당순이익(<Fi>EPS</Fi>)은 800원이다. 이 기업의 영업레버리지도(<Fi>DOL</Fi>)는 3이고, 재무레버리지도(<Fi>DFL</Fi>)는 4이다. A기업의 매출액이 <FMe>2200</FMe>만원으로 상승한 경우, 영업이익과 주당순이익은 얼마가 되는가?
-            </div>
-            <div style={F11_ANS}>해 답</div>
-            <div style={F_SCROLL}>
-              <table style={{ ...F_TBL, minWidth: 520, tableLayout: "fixed" }}>
-                <tbody>
-                  {row(["매출", <FMe>2000</FMe>, <FMe>2200</FMe>, "+ 10%"])}
-                  {row(["변동비", "− VC", "− 1.1VC", ""])}
-                  {row(["공헌이익", <><FMe>2000</FMe> − VC</>, <><FMe>2200</FMe> − 1.1VC</>, <>+ 10% {c11(F_OR, "↓ DOL = 3")}</>], { top: true })}
-                  {row(["고정비", "− FC", "− FC", ""])}
-                  {row(["영업이익", "500", "650", <>+ 30% {c11(F_RD, "↓ DFL = 4")}</>], { top: true })}
-                  {row(["이자비용", "− I", "− I", ""])}
-                  {row(["세전순이익", "500 − I", "650 − I", "+ 120%"], { top: true })}
-                  {row(["법인세", "− T", "− T", ""])}
-                  {row(["순이익", "500 − I − T", "650 − I − T", <>+ 120% {c11(F_BL, "(DCL = 12)")}</>], { top: true })}
-                  {row(["EPS", "800", "1,760", "+ 120%"], { top: true })}
-                </tbody>
-              </table>
-            </div>
-            <div style={F_P}>
-              매출액 10% 증가 ➡ 영업이익 30% 증가 ➡ 주당순이익 120% 증가
-              <br />영업이익 = 500 × (1 + 30%) = 650만원
-              <br />주당순이익 = 800 × (1 + 120%) = 1,760원
-            </div>
-            <div style={F11_TIP}>
-              <div style={{ ...F_P, margin: 0 }}>
-                <b>💡 해설</b>
-                <br />① 매출액 변동률 = (2,200 − 2,000) / 2,000 = <b>10%</b>
-                <br />② 영업이익 변동률 = <Fi>DOL</Fi> × 매출액 변동률 = 3 × 10% = <b>30%</b> → 500 × 1.3 = <b>650만원</b>
-                <br />③ <Fi>EPS</Fi> 변동률 = <Fi>DFL</Fi> × 영업이익 변동률 = 4 × 30% = <b>120%</b> (= <Fi>DCL</Fi> 12 × 10%) → 800 × 2.2 = <b>1,760원</b>
-                <br />
-                <span style={F_NOTE}>
-                  ※ 레버리지도는 「변동률의 배수」이므로 금액이 아니라 <b>변동률</b>에 곱한다 (영업이익 500 × 3 ✗, 변동률 10% × 3 ⭕).</span>
-              </div>
-            </div>
-          </div>
-        </ContentBox>
 
         <ContentBox accent={ACCENT} label="4. EBIT-EPS분석">
           <div style={F_P}>
@@ -9156,62 +9109,6 @@ function Fin11LevContent({ crumbItems }) {
           </FFig>
         </ContentBox>
 
-        <ContentBox accent={ACCENT} label="예제 02  EBIT-EPS분석 (교재 7A-6)">
-          <div style={F11_EX}>
-            <div style={F11_EXH}>예 제 02</div>
-            <div style={F_P}>
-              A기업은 100만원을 신규로 투자하여 사업을 시작하려고 한다. 자금 조달은 {F11_WAVY("주식 100주를 발행하여")} 조달하는 방법(방안1)과 {F11_WAVY("80만원을 5%에 차입하면서 주식 20주를 발행하는")} 방법(방안2)이 있다. 재무손익분기점과 자본조달분기점을 구하고, 세전 {F11_WAVY("영업이익이 6만원으로 예상되는")} 경우 어떤 자본조달방법을 선택하는 것이 유리한지 판단하라. 단, 법인세율은 30%이다.
-            </div>
-            <div style={F11_ANS}>해 답</div>
-            <div style={F_EQ}>
-              ① 재무손익분기점
-              <br />
-              &nbsp;&nbsp;<Fi>EPS<sub>1</sub></Fi> = <FFrac n={<><Fi>EBIT<sub>1</sub></Fi>(1 − 0.3)</>} d="100" /> = 0 &nbsp;➡ 재무손익분기점(<Fi>EBIT<sub>1</sub></Fi>) = 0
-              <br />
-              &nbsp;&nbsp;<Fi>EPS<sub>2</sub></Fi> = <FFrac n={<>(<Fi>EBIT<sub>2</sub></Fi> − 40,000)(1 − 0.3)</>} d="20" /> = 0 &nbsp;➡ 재무손익분기점(<Fi>EBIT<sub>2</sub></Fi>) = 40,000원
-              <br />② 자본조달분기점
-              <br />
-              &nbsp;&nbsp;<FFrac n={<><Fi>EBIT</Fi>*(1 − 0.3)</>} d="100" /> = <FFrac n={<>(<Fi>EBIT</Fi>* − 40,000)(1 − 0.3)</>} d="20" /> &nbsp;➡ 자본조달분기점(<Fi>EBIT</Fi>*) = 50,000원
-            </div>
-            <div style={F_P}>
-              ┌ 영업이익 5만원 이하 예상 : 방안 1 채택 유리
-              <br />└ 영업이익 5만원 이상 예상 : 방안 2 채택 유리
-            </div>
-            <FFig title="" minWidth={400}>
-              <div style={{ display: "flex", justifyContent: "center" }}>
-                <FG
-                  w={360}
-                  h={210}
-                  xl="EBIT"
-                  yl="EPS"
-                  xM={8.5}
-                  yM={10}
-                  ox={false}
-                  items={[
-                    { t: "line", pts: [[0, 0], [7.8, 7.6]], c: F_BL, w: 2, label: "방안1" },
-                    { t: "line", pts: [[4, 0], [6.4, 9.2]], c: F_OR, w: 2, label: "방안2" },
-                    { t: "pt", x: 5, y: 4.87 },
-                    { t: "xt", x: 4, s: "40,000" },
-                    { t: "xt", x: 5, y: 4.87, s: "50,000" },
-                  ]}
-                />
-              </div>
-            </FFig>
-            <div style={F11_TIP}>
-              <div style={{ ...F_P, margin: 0 }}>
-                <b>💡 해설</b>
-                <br />① 방안2의 이자비용 <Fi>I</Fi> = 800,000 × 5% = <b>40,000원</b>, 보통주식수 <Fi>n</Fi> : 방안1 = 100주, 방안2 = 20주
-                <br />② 재무손익분기점 = <Fi>EPS</Fi> = 0인 <Fi>EBIT</Fi> = 이자비용 → 방안1 <b>0</b>, 방안2 <b>40,000원</b>
-                <br />③ 자본조달분기점 : 두 <Fi>EPS</Fi>를 같게 놓으면 (1 − 0.3)이 약분 → <Fi>EBIT</Fi>/100 = (<Fi>EBIT</Fi> − 40,000)/20 → 20<Fi>EBIT</Fi> = 100<Fi>EBIT</Fi> − 4,000,000 → <b><Fi>EBIT</Fi>* = 50,000원</b>
-                <br />④ 예상 <Fi>EBIT</Fi> 60,000 &gt; 50,000 → 기울기(1 − <Fi>t</Fi>)/<Fi>n</Fi>가 큰 <b>방안2(부채사용)가 유리</b>
-                <br />
-                &nbsp;&nbsp;&nbsp;검산 : 방안1 <Fi>EPS</Fi> = 60,000 × 0.7 / 100 = 420원, 방안2 <Fi>EPS</Fi> = (60,000 − 40,000) × 0.7 / 20 = <b>700원</b>
-                <br />
-                <span style={F_NOTE}>※ 주식수가 적은(부채를 쓴) 방안은 기울기가 가팔라서, 자본조달분기점보다 <Fi>EBIT</Fi>가 크면 유리하고 작으면 불리하다 (그림 01과 같은 모양).</span>
-              </div>
-            </div>
-          </div>
-        </ContentBox>
         <NotesSection storageKey="notes-fin11-lev" accent={ACCENT} />
       </div>
     </div>
@@ -10607,7 +10504,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
                 <Fi>DOL</Fi> = <FFrac n="영업이익 변동률" d="매출액 변동률" /> = <FFrac n={<Fi>CM</Fi>} d={<><Fi>CM</Fi> − <Fi>FC</Fi></>} /> = <FFrac n={<Fi>CM</Fi>} d={<Fi>EBIT</Fi>} />
               </>
             }
-            where="매출액 변동 → 영업이익 변동률 계산 (예제 01)"
+            where="매출액 변동 → 영업이익 변동률 계산"
             mean="매출액 1% 변동 시 영업이익이 몇 배 변동하는지. 영업고정비(FC)가 클수록 DOL ↑"
             sym={[["CM", "공헌이익 = 매출액 − 변동비"], ["FC", "영업고정비"]]}
           />
@@ -10626,7 +10523,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
             name="결합레버리지도 (DCL)"
             hl
             eq={<><Fi>DCL</Fi> = <FFrac n="순이익 변동률" d="매출액 변동률" /> = <Fi>DOL</Fi> × <Fi>DFL</Fi> = <FFrac n={<Fi>CM</Fi>} d={<Fi>EBT</Fi>} /></>}
-            where="매출액 변동 → EPS 변동률 한 번에 (예제 01 : 3 × 4 = 12)"
+            where="매출액 변동 → EPS 변동률 한 번에"
             mean="매출액 1% 변동 시 순이익 · EPS가 몇 배 변동하는지"
           />
           <F0
@@ -10637,7 +10534,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
                 <Fi>EPS</Fi> = <FFrac n={<>(<Fi>EBIT</Fi> − <Fi>I</Fi>)(1 − <Fi>t</Fi>) − <Fi>d<sub>p</sub></Fi></>} d={<Fi>n</Fi>} /> &nbsp;&nbsp; 재무손익분기점 : <Fi>EPS</Fi> = 0 &nbsp;·&nbsp; 자본조달분기점 : <Fi>EPS<sub>1</sub></Fi> = <Fi>EPS<sub>2</sub></Fi>
               </>
             }
-            where="EBIT-EPS 분석 (예제 02)"
+            where="EBIT-EPS 분석"
             mean="재무손익분기점 = EPS를 0으로 하는 EBIT (= 이자비용) / 자본조달분기점 = 두 조달안의 EPS가 같아지는 EBIT. 예상 EBIT > 자본조달분기점이면 부채(주식수 적은 안)가 유리"
           />
           <F0
@@ -10771,7 +10668,7 @@ export const FIN_SUBSECTIONS = {
     { key: "자본비용", label: "제4절 자본비용의 추정", frame: "fin10-cost", frameBox: false },
   ],
   "재무관리-11": [
-    { key: "레버리지", label: "제1절 레버리지분석 (+ 예제 01 · 02)", frame: "fin11-lev", frameBox: false },
+    { key: "레버리지", label: "제1절 레버리지분석", frame: "fin11-lev", frameBox: false },
     { key: "위험", label: "제2절 레버리지와 위험", frame: "fin11-risk", frameBox: false },
     { key: "현금흐름", label: "제3절 현금흐름의 분석", frame: "fin11-cf", frameBox: false },
     { key: "자본구조", label: "제4절 자본구조이론의 기초", frame: "fin11-theory", frameBox: false },
