@@ -50,6 +50,7 @@ export const FIN_CATEGORIES = {
     "자본자산가격결정모형(CAPM)",
     "차익거래가격결정모형(APT)",
     "효율적 자본시장과 자본조달",
+    "자본구조이론의 기초",
   ],
 };
 
@@ -84,7 +85,7 @@ export const FIN_PARTS = [
     color: "#4F7FB0",
     chapters: [
       { no: 6, title: "효율적 자본시장과 자본조달", nums: [10] },
-      { no: 7, title: "자본구조이론", nums: [] },
+      { no: 7, title: "자본구조이론", nums: [11] },
       { no: 8, title: "자본조달을 고려한 투자의사결정과 경영성과 분석", nums: [] },
       { no: 9, title: "배당정책", nums: [] },
       { no: 10, title: "합병", nums: [] },
@@ -8949,6 +8950,760 @@ function Fin10CostContent({ crumbItems }) {
 
 
 /* ===================================================
+   재무관리 CH.11 자본구조이론의 기초 (강의노트 11-1 ~ 11-13, 교재 Chapter 7)
+   + 교재 예제 01 · 02 (7A-5 · 7A-6, 사용자 사진) — 해답 + 해설
+   =================================================== */
+const F11_EYE = "재무관리 · CH.11 자본구조이론의 기초";
+const F11_TITLE = (t) => <>{t}</>;
+const c11 = (col, t) => <span style={{ color: col }}>{t}</span>;
+const k11 = (s, L) => (
+  <Fi>
+    k
+    <sub>{s}</sub>
+    {L && <sup>{L}</sup>}
+  </Fi>
+);
+const v11 = (s) => <Fi>{s}</Fi>;
+const D11 = (s) => <Fi>Δ{s}</Fi>;
+const F11_WAVY = (t) => <span style={{ textDecoration: "underline wavy", textDecorationColor: CONNECTOR_COLOR, textUnderlineOffset: 4 }}>{t}</span>;
+const F11_EX = { border: "1px solid rgba(139,107,181,0.45)", borderRadius: 8, padding: "10px 12px", margin: "10px 0", background: "rgba(139,107,181,0.06)" };
+const F11_EXH = { display: "inline-block", fontWeight: 700, fontSize: 12.5, color: "#EDE7D9", background: "rgba(139,107,181,0.55)", borderRadius: 4, padding: "1px 8px", marginBottom: 8 };
+const F11_ANS = { display: "inline-block", fontWeight: 700, fontSize: 12.5, color: "#12181F", background: "#E8A98F", borderRadius: 4, padding: "1px 8px", margin: "10px 0 6px" };
+const F11_TIP = { borderLeft: `3px solid ${F_BL}`, background: "rgba(111,168,199,0.10)", padding: "8px 10px", margin: "10px 0 2px", borderRadius: 4 };
+const t11 = { ...F_MATH, fontStyle: "normal", fontSize: 12.5, padding: "3px 8px", whiteSpace: "nowrap", textAlign: "center" };
+
+/* ---------- 제1절 레버리지분석 ---------- */
+function Fin11LevContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const EBIT = v11("EBIT");
+  const EPS = v11("EPS");
+  const NI = v11("NI");
+  const dp = (
+    <Fi>
+      d<sub>p</sub>
+    </Fi>
+  );
+  const row = (cells, opts = {}) => (
+    <tr>
+      {cells.map((c, i) => (
+        <td key={i} style={{ ...t11, ...(opts.top ? { borderTop: "1px solid #5B6470" } : {}), ...(opts.st?.[i] || {}) }}>
+          {c}
+        </td>
+      ))}
+    </tr>
+  );
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F11_EYE} title={F11_TITLE("제1절 레버리지분석")} />
+        <div style={{ ...F_P, marginBottom: 10 }}>
+          동일한 사업을 영위하는 기업이라고 하더라도 영업이익이나 순이익의 변동성은 고정비용의 수준에 따라 달라지므로 {fy(<>고정비용에 의한 이익의 변동성 크기를 측정할 때 레버리지도(degree of leverage)를 사용한다</>)}.
+        </div>
+
+        <ContentBox accent={ACCENT} label="1. 영업레버리지도">
+          <div style={F_P}>① {fy(<>영업레버리지도(<Fi>DOL</Fi>; degree of operating leverage): 매출액이 1% 변동할 때 영업이익이 몇 배나 크게 변동하는지를 측정하는 측정치</>)}</div>
+          <div style={F_EQ}>
+            ② <Fi>DOL</Fi> = <FFrac n={c11(F_BL, "영업이익 변동률")} d={c11(F_BL, "매출액 변동률")} /> = <FFrac n={<>{D11("EBIT")}/{EBIT}</>} d={<>{D11("R")}/<Fi>R</Fi></>} />
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= <FFrac n={c11(F_BL, <><Fi>R</Fi> − <Fi>VC</Fi></>)} d={c11(F_BL, <><Fi>R</Fi> − <Fi>VC</Fi> − <Fi>FC</Fi></>)} /> = <FFrac n={<Fi>CM</Fi>} d={<><Fi>CM</Fi> − <Fi>FC</Fi></>} /> = <FFrac n={c11(F_RD, <Fi>CM</Fi>)} d={c11(F_RD, EBIT)} />
+          </div>
+          <div style={F_P}>③ 영업고정비가 커질수록 <Fi>DOL</Fi>도 커져서 영업이익이 더 크게 변동한다.</div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label={<>2. {fy("재무레버리지도")}</>}>
+          <div style={F_P}>① {fy(<>재무레버리지도(<Fi>DFL</Fi>; degree of financial leverage): 영업이익이 1% 변동할 때 순이익 또는 주당순이익이 몇 배나 크게 변동하는지를 측정하는 측정치</>)}</div>
+          <div style={F_EQ}>
+            ② <Fi>DFL</Fi> = <FFrac n={c11(F_BL, "순이익 변동률")} d={c11(F_BL, "영업이익 변동률")} /> = <FFrac n={<>{D11("NI")}/{NI}</>} d={<>{D11("EBIT")}/{EBIT}</>} /> = <FFrac n={<>{D11("EPS")}/{EPS}</>} d={<>{D11("EBIT")}/{EBIT}</>} />
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= <FFrac n={EBIT} d={<>{EBIT} − <Fi>I</Fi></>} /> = <FFrac n={c11(F_RD, EBIT)} d={c11(F_RD, v11("EBT"))} />
+          </div>
+          <div style={F_P}>
+            ③ 재무고정비인 이자비용이 커질수록 <Fi>DFL</Fi>도 커져서 순이익 또는 주당순이익도 더 크게 변동한다.
+            <br />④ {fy(<>우선주 배당금({dp})이 존재하는 경우</>)} 이자비용과 더불어 우선주 배당금 또한 재무고정비용이 되므로 {fy("재무레버리지도는 좀더 크게 계산된다")}. 우선주 배당금을 고려하는 경우 세전 우선주 배당금을 이용하여 재무레버리지도를 계산해야 한다.
+          </div>
+          <div style={F_EQ}>
+            • <Fi>DFL</Fi> = <FFrac n={EBIT} d={<>{EBIT} − <Fi>I</Fi> − <FFrac n={dp} d={<>(1 − <Fi>t</Fi>)</>} /></>} />
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="3. 결합레버리지도">
+          <div style={F_P}>① {fy(<>결합레버리지도(<Fi>DCL</Fi>; degree of combined leverage): 매출액이 1% 변동할 때 순이익 또는 주당순이익이 몇 배나 크게 변동하는지를 측정하는 측정치</>)}</div>
+          <div style={F_EQ}>
+            ② <Fi>DCL</Fi> = <FFrac n={c11(F_BL, "순이익 변동률")} d={c11(F_BL, "매출액 변동률")} /> = <FFrac n={<>{D11("NI")}/{NI}</>} d={<>{D11("R")}/<Fi>R</Fi></>} /> = {c11(F_RD, <><Fi>DOL</Fi> × <Fi>DFL</Fi></>)}
+          </div>
+          <FFig title="• 사례 01  레버리지분석" minWidth={620}>
+            <table style={{ ...F_TBL, tableLayout: "fixed" }}>
+              <thead>
+                <tr>
+                  {["(n = 10)", "현재", "매출액 10% 증가", "", "매출액 10% 감소", ""].map((h, i) => (
+                    <th key={i} style={{ ...t11, color: "#C7C2B4", fontWeight: 600 }}>
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {row(["매 출 액", "1,000", "1,100", c11(F_RD, "+10%"), "900", c11(F_RD, "−10%")])}
+                {row(["변 동 비", "(300)", "(330)", "", "(270)", ""])}
+                {row(["공 헌 이 익", "700", "770", <>{c11(F_GR, "×1.4")} <FMe>(DOL)</FMe></>, "630", c11(F_GR, "×1.4")], { top: true })}
+                {row(["고 정 비", "(200)", "(200)", c11(CONNECTOR_COLOR, "×3.5 ↓"), "(200)", c11(CONNECTOR_COLOR, "×3.5 ↓")])}
+                {row(["영 업 이 익", "500", "570", c11(F_RD, "+14%"), "430", c11(F_RD, "−14%")], { top: true })}
+                {row(["이 자 비 용", "(300)", "(300)", <>{c11(F_BL, "×2.5")} <FMe>(DFL)</FMe></>, "(300)", c11(F_BL, "×2.5")])}
+                {row(["세전순이익", "200", "270", c11(F_RD, "+35%"), "130", c11(F_RD, "−35%")], { top: true })}
+                {row(["법인세비용", "(40)", "(54)", "", "(26)", ""])}
+                {row(["세후순이익", "160", "216", c11(F_RD, "+35%"), "104", c11(F_RD, "−35%")], { top: true })}
+                {row(["주당순이익", "16", "21.6", "", "10.4", ""])}
+              </tbody>
+            </table>
+            <div style={{ ...F_P, marginTop: 6 }}>
+              <FMe>
+                * <Fi>DOL</Fi> = <FFrac n={<Fi>CM</Fi>} d={EBIT} /> = <FFrac n="700" d="500" /> = 1.4
+              </FMe>
+              &nbsp;&nbsp;<span style={F_NOTE}>(보라 화살표 ×3.5 = 결합레버리지도 <Fi>DCL</Fi> = 1.4 × 2.5)</span>
+            </div>
+          </FFig>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="예제 01  레버리지도 (교재 7A-5)">
+          <div style={F11_EX}>
+            <div style={F11_EXH}>예 제 01</div>
+            <div style={F_P}>
+              현재 A기업의 매출액은 <FMe>2000</FMe>만원, 영업이익은 500만원, 주당순이익(<Fi>EPS</Fi>)은 800원이다. 이 기업의 영업레버리지도(<Fi>DOL</Fi>)는 3이고, 재무레버리지도(<Fi>DFL</Fi>)는 4이다. A기업의 매출액이 <FMe>2200</FMe>만원으로 상승한 경우, 영업이익과 주당순이익은 얼마가 되는가?
+            </div>
+            <div style={F11_ANS}>해 답</div>
+            <div style={F_SCROLL}>
+              <table style={{ ...F_TBL, minWidth: 520, tableLayout: "fixed" }}>
+                <tbody>
+                  {row(["매출", <FMe>2000</FMe>, <FMe>2200</FMe>, "+ 10%"])}
+                  {row(["변동비", "− VC", "− 1.1VC", ""])}
+                  {row(["공헌이익", <><FMe>2000</FMe> − VC</>, <><FMe>2200</FMe> − 1.1VC</>, <>+ 10% {c11(F_OR, "↓ DOL = 3")}</>], { top: true })}
+                  {row(["고정비", "− FC", "− FC", ""])}
+                  {row(["영업이익", "500", "650", <>+ 30% {c11(F_RD, "↓ DFL = 4")}</>], { top: true })}
+                  {row(["이자비용", "− I", "− I", ""])}
+                  {row(["세전순이익", "500 − I", "650 − I", "+ 120%"], { top: true })}
+                  {row(["법인세", "− T", "− T", ""])}
+                  {row(["순이익", "500 − I − T", "650 − I − T", <>+ 120% {c11(F_BL, "(DCL = 12)")}</>], { top: true })}
+                  {row(["EPS", "800", "1,760", "+ 120%"], { top: true })}
+                </tbody>
+              </table>
+            </div>
+            <div style={F_P}>
+              매출액 10% 증가 ➡ 영업이익 30% 증가 ➡ 주당순이익 120% 증가
+              <br />영업이익 = 500 × (1 + 30%) = 650만원
+              <br />주당순이익 = 800 × (1 + 120%) = 1,760원
+            </div>
+            <div style={F11_TIP}>
+              <div style={{ ...F_P, margin: 0 }}>
+                <b>💡 해설</b>
+                <br />① 매출액 변동률 = (2,200 − 2,000) / 2,000 = <b>10%</b>
+                <br />② 영업이익 변동률 = <Fi>DOL</Fi> × 매출액 변동률 = 3 × 10% = <b>30%</b> → 500 × 1.3 = <b>650만원</b>
+                <br />③ <Fi>EPS</Fi> 변동률 = <Fi>DFL</Fi> × 영업이익 변동률 = 4 × 30% = <b>120%</b> (= <Fi>DCL</Fi> 12 × 10%) → 800 × 2.2 = <b>1,760원</b>
+                <br />
+                <span style={F_NOTE}>
+                  ※ 레버리지도는 「변동률의 배수」이므로 금액이 아니라 <b>변동률</b>에 곱한다 (영업이익 500 × 3 ✗, 변동률 10% × 3 ⭕).</span>
+              </div>
+            </div>
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="4. EBIT-EPS분석">
+          <div style={F_P}>
+            ① {fy(<>자본조달의 재무손익분기점</>)}(financial breakeven point): {fy(<><Fi>EPS</Fi>를 0으로 하는 <Fi>EBIT</Fi>수준</>)} ➡ <Fi>EBIT</Fi>가 이자비용과 동일할 때 세전순이익과 순이익이 0이 되므로 재무손익분기점은 영업이익이 이자비용과 같을 때가 된다.
+            <br />② {fy("자본조달분기점")}(indifference point): {fy(<>서로 다른 자본조달의사결정에 있어서 동일한 <Fi>EPS</Fi>를 가져다주는 <Fi>EBIT</Fi>수준</>)} ➡ 자본조달분기점에서는 자본조달방법이 바뀌어도 <Fi>EPS</Fi>가 변하지 않는다.
+          </div>
+          <div style={F_EQ}>
+            ③ {EPS} = <FFrac n={<>({EBIT} − <Fi>I</Fi>)(1 − <Fi>t</Fi>) − {dp}</>} d={<Fi>n</Fi>} /> &nbsp;&nbsp;&nbsp;<span style={F_NOTE}>단, <Fi>I</Fi>: 이자비용, {dp}: 우선주배당, <Fi>n</Fi>: 보통주식수</span>
+            <br />④ {EPS} = <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", verticalAlign: "middle" }}><span>(<FFrac n={<>1 − <Fi>t</Fi></>} d={<Fi>n</Fi>} />)</span><span style={{ fontSize: 10.5, color: "#8A8F98", fontStyle: "normal" }}>기울기</span></span> × {EBIT} − <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", verticalAlign: "middle" }}><span>{"{"}<FFrac n={<><Fi>I</Fi>(1 − <Fi>t</Fi>) + {dp}</>} d={<Fi>n</Fi>} />{"}"}</span><span style={{ fontSize: 10.5, color: "#8A8F98", fontStyle: "normal" }}>y절편</span></span>
+          </div>
+          <div style={F_P}>
+            ⑤ <Fi>EBIT</Fi>−<Fi>EPS</Fi>분석의 한계점
+            <br />
+            &nbsp;&nbsp;❶ <Fi>EPS</Fi>극대화를 기준으로 자금조달방안을 선택하므로 기업가치 극대화로 연결되지 않을 수 있다.
+            <br />
+            &nbsp;&nbsp;❷ 회계상 이익을 사용하므로 회계처리 방법의 선택에 따라 자본조달의사결정이 달라질 가능성이 존재한다.
+            <br />
+            &nbsp;&nbsp;❸ 단순히 <Fi>EPS</Fi>크기로만 의사결정을 하므로 재무위험을 무시한다.
+          </div>
+          <FFig title="• 그림 01  EBIT-EPS 분석" minWidth={420}>
+            <div style={{ display: "flex", justifyContent: "center" }}>
+              <FG
+                w={380}
+                h={220}
+                xl="EBIT"
+                yl="EPS"
+                xM={10}
+                yM={10}
+                ox={false}
+                items={[
+                  { t: "area", pts: [[0, 0], [5, 0], [5, 0.9], [0, 0.9]], c: "rgba(111,168,199,0.15)" },
+                  { t: "area", pts: [[5, 0], [9.5, 0], [9.5, 0.9], [5, 0.9]], c: "rgba(230,200,70,0.15)" },
+                  { t: "line", pts: [[0, 0], [9.5, 7.6]], c: F_BL, w: 2 },
+                  { t: "line", pts: [[2.6, 0], [7.4, 8.6]], c: F_GR, w: 2 },
+                  { t: "line", pts: [[5, 0], [5, 4]], c: "#8A8F98", dash: true },
+                  { t: "pt", x: 0, y: 0 },
+                  { t: "pt", x: 2.6, y: 0 },
+                  { t: "pt", x: 5, y: 4 },
+                  { t: "txt", x: 7.6, y: 8.9, s: "부채사용시", c: F_GR, size: 10 },
+                  { t: "txt", x: 6.4, y: 5.0, s: "부채를 사용하지 않는 경우", c: F_BL, size: 10 },
+                  { t: "txt", x: 0.3, y: 0.3, s: "부채 사용이 불리한 구간", c: "#9FC3D9", size: 9.5 },
+                  { t: "txt", x: 5.3, y: 0.3, s: "부채 사용이 유리한 구간", c: "#E3CF7A", size: 9.5 },
+                  { t: "xt", x: 2.6, s: "재무손익분기점" },
+                  { t: "xt", x: 5.6, s: "자본조달분기점" },
+                ]}
+              />
+            </div>
+          </FFig>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="예제 02  EBIT-EPS분석 (교재 7A-6)">
+          <div style={F11_EX}>
+            <div style={F11_EXH}>예 제 02</div>
+            <div style={F_P}>
+              A기업은 100만원을 신규로 투자하여 사업을 시작하려고 한다. 자금 조달은 {F11_WAVY("주식 100주를 발행하여")} 조달하는 방법(방안1)과 {F11_WAVY("80만원을 5%에 차입하면서 주식 20주를 발행하는")} 방법(방안2)이 있다. 재무손익분기점과 자본조달분기점을 구하고, 세전 {F11_WAVY("영업이익이 6만원으로 예상되는")} 경우 어떤 자본조달방법을 선택하는 것이 유리한지 판단하라. 단, 법인세율은 30%이다.
+            </div>
+            <div style={F11_ANS}>해 답</div>
+            <div style={F_EQ}>
+              ① 재무손익분기점
+              <br />
+              &nbsp;&nbsp;<Fi>EPS<sub>1</sub></Fi> = <FFrac n={<><Fi>EBIT<sub>1</sub></Fi>(1 − 0.3)</>} d="100" /> = 0 &nbsp;➡ 재무손익분기점(<Fi>EBIT<sub>1</sub></Fi>) = 0
+              <br />
+              &nbsp;&nbsp;<Fi>EPS<sub>2</sub></Fi> = <FFrac n={<>(<Fi>EBIT<sub>2</sub></Fi> − 40,000)(1 − 0.3)</>} d="20" /> = 0 &nbsp;➡ 재무손익분기점(<Fi>EBIT<sub>2</sub></Fi>) = 40,000원
+              <br />② 자본조달분기점
+              <br />
+              &nbsp;&nbsp;<FFrac n={<><Fi>EBIT</Fi>*(1 − 0.3)</>} d="100" /> = <FFrac n={<>(<Fi>EBIT</Fi>* − 40,000)(1 − 0.3)</>} d="20" /> &nbsp;➡ 자본조달분기점(<Fi>EBIT</Fi>*) = 50,000원
+            </div>
+            <div style={F_P}>
+              ┌ 영업이익 5만원 이하 예상 : 방안 1 채택 유리
+              <br />└ 영업이익 5만원 이상 예상 : 방안 2 채택 유리
+            </div>
+            <FFig title="" minWidth={400}>
+              <div style={{ display: "flex", justifyContent: "center" }}>
+                <FG
+                  w={360}
+                  h={210}
+                  xl="EBIT"
+                  yl="EPS"
+                  xM={8.5}
+                  yM={10}
+                  ox={false}
+                  items={[
+                    { t: "line", pts: [[0, 0], [7.8, 7.6]], c: F_BL, w: 2, label: "방안1" },
+                    { t: "line", pts: [[4, 0], [6.4, 9.2]], c: F_OR, w: 2, label: "방안2" },
+                    { t: "pt", x: 5, y: 4.87 },
+                    { t: "xt", x: 4, s: "40,000" },
+                    { t: "xt", x: 5, y: 4.87, s: "50,000" },
+                  ]}
+                />
+              </div>
+            </FFig>
+            <div style={F11_TIP}>
+              <div style={{ ...F_P, margin: 0 }}>
+                <b>💡 해설</b>
+                <br />① 방안2의 이자비용 <Fi>I</Fi> = 800,000 × 5% = <b>40,000원</b>, 보통주식수 <Fi>n</Fi> : 방안1 = 100주, 방안2 = 20주
+                <br />② 재무손익분기점 = <Fi>EPS</Fi> = 0인 <Fi>EBIT</Fi> = 이자비용 → 방안1 <b>0</b>, 방안2 <b>40,000원</b>
+                <br />③ 자본조달분기점 : 두 <Fi>EPS</Fi>를 같게 놓으면 (1 − 0.3)이 약분 → <Fi>EBIT</Fi>/100 = (<Fi>EBIT</Fi> − 40,000)/20 → 20<Fi>EBIT</Fi> = 100<Fi>EBIT</Fi> − 4,000,000 → <b><Fi>EBIT</Fi>* = 50,000원</b>
+                <br />④ 예상 <Fi>EBIT</Fi> 60,000 &gt; 50,000 → 기울기(1 − <Fi>t</Fi>)/<Fi>n</Fi>가 큰 <b>방안2(부채사용)가 유리</b>
+                <br />
+                &nbsp;&nbsp;&nbsp;검산 : 방안1 <Fi>EPS</Fi> = 60,000 × 0.7 / 100 = 420원, 방안2 <Fi>EPS</Fi> = (60,000 − 40,000) × 0.7 / 20 = <b>700원</b>
+                <br />
+                <span style={F_NOTE}>※ 주식수가 적은(부채를 쓴) 방안은 기울기가 가팔라서, 자본조달분기점보다 <Fi>EBIT</Fi>가 크면 유리하고 작으면 불리하다 (그림 01과 같은 모양).</span>
+              </div>
+            </div>
+          </div>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin11-lev" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제2절 레버리지와 위험 ---------- */
+function Fin11RiskContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const box = (title, kids, foot, me) => (
+    <div style={{ flex: "1 1 220px", textAlign: "center", fontSize: 12.5, color: "#C7C2B4" }}>
+      {kids}
+      <div style={{ borderTop: "1px solid #8A8F98", margin: "6px 18px 2px", paddingTop: 4 }}>{foot}</div>
+      <div style={F_NOTE}>{title}</div>
+      <div style={{ marginTop: 4 }}>
+        <FMe>{me}</FMe>
+      </div>
+    </div>
+  );
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F11_EYE} title={F11_TITLE("제2절 레버리지와 위험")} />
+        <ContentBox accent={ACCENT} label="1. 영업위험">
+          <div style={F_P}>
+            ① {fy("영업위험(operating risk): 영업이익의 변동성")}
+            <br />② 영업이익의 변동성에 영향을 미치는 요인은 기업이 속한 사업의 위험이 되며, 일반적으로 동일한 사업에 속한 기업의 주주는 동일한 영업위험을 부담한다고 가정한다.
+          </div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="2. 재무위험">
+          <div style={F_P}>
+            ① {fy("재무위험(financial risk): 기업이 부채를 사용하여 발생하는 고정재무비용으로 인해 주주가 추가로 부담하게 되는 위험")}
+            <br />② 무부채기업(Unlevered firm)의 경우 재무레버리지가 없어서 영업이익의 변동률과 순이익의 변동률이 동일하므로 주주는 영업위험만 부담한다.
+            <br />③ 부채기업(Levered firm)의 경우 이자비용으로 인하여 순이익의 변동률이 더 커지게 되므로 부채기업의 주주는 영업위험에 추가하여 재무위험도 부담한다.
+          </div>
+          <FFig title="• 그림 02  영업위험(BR)과 재무위험(FR)" minWidth={480}>
+            <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+              {box(
+                "(a) 무부채기업의 주주",
+                <>
+                  <div>⟵ 영업이익 ⟶</div>
+                  <div style={{ color: F_OR, margin: "6px 0" }}>↓</div>
+                  <div>⟵ 순이익 ⟶</div>
+                </>,
+                c11(F_GR, "영업위험"),
+                <>
+                  <Fi>k<sub>e</sub><sup>U</sup></Fi> = <Fi>R<sub>f</sub></Fi> + <Fi>BRP</Fi>
+                </>
+              )}
+              {box(
+                "(b) 부채기업의 주주",
+                <>
+                  <div>⟵ 영업이익 ⟶</div>
+                  <div style={{ color: F_RD, margin: "2px 0" }}>이자비용 ↓</div>
+                  <div style={{ color: F_BL }}>⟵—— 순이익 ——⟶</div>
+                </>,
+                <>
+                  {c11(F_GR, "영업위험")} + {c11(F_BL, "재무위험")}
+                </>,
+                <>
+                  <Fi>k<sub>e</sub><sup>L</sup></Fi> = <Fi>R<sub>f</sub></Fi> + <Fi>BRP</Fi> + <Fi>FRP</Fi>
+                </>
+              )}
+            </div>
+          </FFig>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin11-risk" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제3절 현금흐름의 분석 ---------- */
+function Fin11CfContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const EBIT = v11("EBIT");
+  const Dep = v11("Dep");
+  const I = v11("I");
+  const t = v11("t");
+  const cfBox = (col, rows) => (
+    <div style={{ border: `1px solid ${col}`, borderRadius: 8, padding: "6px 10px", margin: "8px 0" }}>
+      <table style={{ ...F_TBL, tableLayout: "auto" }}>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i}>
+              {r.map((c, j) => (
+                <td key={j} style={{ ...t11, textAlign: j === 0 ? "left" : "center" }}>
+                  {c}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F11_EYE} title={F11_TITLE("제3절 현금흐름의 분석")} />
+
+        <ContentBox accent={ACCENT} label="1. 기업잉여현금흐름">
+          <div style={F_P}>① 영업현금흐름(<Fi>OCF</Fi>; operating cash flow): 자금조달활동에 영향을 받지 않고, 기업의 정상적인 영업활동에서 발생하는 현금흐름</div>
+          <div style={F_EQ}>
+            {c11(F_RD, <>• <Fi>OCF</Fi> = {EBIT}(1 − {t}) + {Dep}</>)}
+            <br />
+            {c11(F_RD, <>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= <Fi>EBITDA</Fi>(1 − {t}) + {Dep} × {t}</>)}
+          </div>
+          <div style={F_P}>② 잉여현금흐름(<Fi>FCF</Fi>; free cash flow) 또는 기업잉여현금흐름(<Fi>FCFF</Fi>; free cash flow of the firm): 영업활동으로 인한 영업현금흐름에서 성장이나 유지를 위한 영업자산에 대한 투자를 차감하여 구한 현금흐름</div>
+          <div style={F_EQ}>
+            {c11(
+              F_RD,
+              <>
+                • <Fi>FCFF</Fi> = <Fi>OCF</Fi> − 영업자산 재투자
+                <br />
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= <Fi>OCF</Fi> − ({Dep} + {D11("OA")})
+                <br />
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= <Fi>OCF</Fi> − ({Dep} + {D11("FA")} + {D11("NWC")})
+                <br />
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= <Fi>OCF</Fi> − (자본적지출 + 추가순운전자본)
+              </>
+            )}
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="2. 기업잉여현금흐름의 배분">
+          <div style={F_P}>기업잉여현금흐름은 주주에게 귀속되는 주주잉여현금흐름(<Fi>FCFE</Fi>; free cash flow to equity)과 채권자에게 귀속되는 현금흐름으로 구분된다.</div>
+          <div style={F_EQ}>• {fy(c11(F_BL, <><Fi>FCFF</Fi> = 세후 채권자 현금흐름 + 주주잉여현금흐름(<Fi>FCFE</Fi>)</>))}</div>
+          <div style={F_P}>
+            <b>(1) 세후 채권자 현금흐름</b>
+            <br />① 기업은 기업잉여현금으로 채권자에게 투자에 대한 대가로 이자를 지급한다.
+            <br />② {fy("기업은 이자지급을 통해 법인세 절감효과를 얻으므로 실제 기업이 지급하는 이자금액은 법인세 절감효과를 고려한 세후이자액이 된다")}.
+            <br />③ 기업은 잉여자금으로 차입액을 상환하기도 하며, 재투자액이 부족한 경우에는 추가로 차입하기도 한다.
+            <br />④ {fy(c11(F_RD, <>세후 채권자 현금흐름 = {I}(1 − {t}) − {D11("B")}</>))}
+            <br />
+            &nbsp;&nbsp;• {D11("B")} = 기말타인자본 − 기초타인자본 = 차입액 − 상환액
+            <br />
+            <br />
+            <b>(2) 주주잉여현금흐름</b>
+            <br />① {fy(<>주주는 채권자보다 지분청구권의 순위가 낮은 잔여지분권자이므로 주주잉여현금흐름(<Fi>FCFE</Fi>)은 기업잉여현금흐름(<Fi>FCFF</Fi>) 중 채권자에게 지급되고 난 나머지 현금흐름이 된다</>)}.
+          </div>
+          <div style={F_EQ}>
+            ② {c11(F_RD, <Fi>FCFE</Fi>)} = 기업잉여현금흐름(<Fi>FCFF</Fi>) − 세후 채권자 현금흐름
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= {"{"}
+            {EBIT}(1 − {t}) + {Dep} − ({Dep} + {D11("OA")}){"}"} − {"{"}
+            {I}(1 − {t}) − {D11("B")}
+            {"}"}
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= {EBIT}(1 − {t}) − {I}(1 − {t}) − ({D11("OA")} − {D11("B")})
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{fy(c11(F_RD, <>= ({EBIT} − {I})(1 − {t}) − {D11("S")} = <Fi>NI</Fi> − {D11("S")}</>))}
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 배당액 − 유상증자액 + 자사주매입액
+            <br />• {D11("S")} = 기말자기자본 − 기초자기자본 = 유보액 + 유상증자 − 자사주매입
+          </div>
+          <FFig title="• 그림 03  기업잉여현금흐름(FCFF)의 배분" minWidth={640}>
+            {cfBox(F_OR, [
+              [<><Fi>FCFF</Fi> = 영업현금흐름</>, "− (", "영업자산 재투자", ")"],
+              [c11(F_RD, <>= {EBIT}(1 − {t}) + {Dep}</>), "− (", <>{Dep} + {D11("영업자산")}</>, ")"],
+              [c11(F_RD, <>= <Fi>EBITDA</Fi>(1 − {t}) + {Dep} × {t}</>), "− (", <>{c11(F_RD, Dep)} + {c11(F_RD, D11("고정자산"))} + {c11(F_RD, D11("순운전자본"))}</>, ")"],
+              [<>= <Fi>NI</Fi> + {Dep} + {I}(1 − {t})</>, "− (", "자본적 지출 + 추가순운전자본", ")"],
+            ])}
+            {cfBox(F_GR, [
+              [<>채권자<Fi>CF</Fi> = {I}(1 − {t})</>, "− (", "채권자 투자액", ")"],
+              [c11(F_RD, <>= {I}(1 − {t})</>), "− (", c11(F_RD, D11("타인자본")), ")"],
+              [<>= {I}(1 − {t})</>, "− (", "차입액 − 상환액", ")"],
+            ])}
+            {cfBox(F_BL, [
+              [<><Fi>FCFE</Fi> = {EBIT}(1 − {t}) + {Dep} − {I}(1 − {t})</>, "− (", "영업자산 재투자 − 채권자 투자액", ")"],
+              [c11(F_RD, <>= ({EBIT} − {I})(1 − {t}) + {Dep}</>), "− (", c11(F_RD, <>{D11("자기자본")} + {Dep}</>), ")"],
+              [<>= <Fi>NI</Fi></>, "− (", "유보액 + 유상증자액 − 자사주매입액", ")"],
+              ["= 배당액", "− (", "유상증자액 − 자사주매입액", ")"],
+            ])}
+          </FFig>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="3. 조달자본현금흐름">
+          <div style={F_P}>
+            ① {fy(<>조달자본현금흐름(<Fi>CCF</Fi>: capital cash flow): 투자자들에게 배분된 현금흐름을 합하여 측정한 기업의 현금흐름</>)}
+            <br />② 기업이 영업의 결과로 벌어들인 현금흐름은 투자자에게 각각 나뉘어져 귀속되는데, 투자자에게 귀속되는 현금흐름을 합하면 기업이 벌어들인 현금흐름을 구할 수 있다는 논리에서 출발한 현금흐름 측정치이다. 두 현금흐름은 채권자의 현금흐름을 측정하는 입장에 따라 차이가 발생한다.
+            <br />③ {fy("채권자의 현금흐름 중 이자는 채권자입장에서는 법인세와 관계없이 이자 전액을 받지만 기업의 입장에서는 이자비용의 법인세 절세효과로 실질적으로 세후 이자만 지급하게 된다")}.
+          </div>
+          <div style={F_EQ}>
+            • 기업입장: 세후 채권자 현금흐름 = {I}(1 − {t}) − {D11("B")}
+            <br />
+            &nbsp;&nbsp;채권자입장: 세전 채권자 현금흐름 = {I} − {D11("B")}
+          </div>
+          <div style={F_P}>④ 세후 채권자 현금흐름과 세전 채권자 현금흐름의 차이는 {I} × {t}로 이자비용 절세효과만큼의 차이가 있다.</div>
+          <div style={F_EQ}>• {fy(<>세전 채권자 현금흐름 = 세후 채권자 현금흐름 + {c11(F_RD, <>{I} × {t}</>)}</>)}</div>
+          <div style={F_P}>⑤ 주주는 기업으로부터 법인세를 차감한 순이익을 지급받으므로 채권자 현금흐름과는 달리 주주의 입장과 기업의 입장에서의 현금흐름에 차이가 없다.</div>
+          <div style={F_EQ}>
+            ⑥ {c11(F_RD, <Fi>CCF</Fi>)} = ({I} − {D11("B")}) + ({EBIT} − {I})(1 − {t}) + {Dep} − ({D11("S")} + {Dep})
+            <br />
+            <FMe>이자비용 절세효과가 포함된 현금흐름</FMe> = {EBIT}(1 − {t}) + {Dep} − ({Dep} + <span style={{ textDecoration: "underline wavy", textDecorationColor: "#8A8F98" }}>{D11("S")} + {D11("B")}</span>) + {I} − {I}(1 − {t})
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style={F_NOTE}>{D11("OA")}</span>
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{c11(F_RD, <>= <Fi>FCFF</Fi> + {I} × {t}</>)}
+          </div>
+          <FFig title="• 그림 04  기업잉여현금흐름과 조달자본현금흐름" minWidth={640}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <div style={{ width: 70, flex: "0 0 70px" }}>
+                <FMe>기업입장에서 바라봄</FMe>
+              </div>
+              <div style={{ flex: 1 }}>
+                {cfBox("#5B6470", [
+                  [c11(F_RD, <><Fi>FCFF</Fi> = {EBIT}(1 − {t}) + {Dep}</>), "− (", <>{Dep} + {D11("고정자산")} + {D11("순운전자본")}</>, ")"],
+                  [c11(F_GR, <>채권자 <Fi>CF</Fi> = {I}(1 − {t})</>), "− (", c11(F_GR, D11("타인자본")), ")"],
+                  [c11(F_BL, <><Fi>FCFE</Fi> = ({EBIT} − {I})(1 − {t}) + {Dep}</>), "− (", c11(F_BL, <>{D11("자기자본")} + {Dep}</>), ")"],
+                ])}
+                <div style={{ ...F_NOTE, textAlign: "center" }}>(a) 기업잉여현금흐름</div>
+              </div>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <div style={{ width: 70, flex: "0 0 70px" }}>
+                <FMe>채권자입장에서 바라봄</FMe>
+              </div>
+              <div style={{ flex: 1 }}>
+                {cfBox("#5B6470", [
+                  [<>{c11(F_RD, <><Fi>CCF</Fi> = {EBIT}(1 − {t}) + {Dep} + <Fi>It</Fi></>)}</>, "− (", <>{Dep} + {D11("고정자산")} + {D11("순운전자본")}</>, ")"],
+                  [c11(F_GR, <>채권자 <Fi>CF</Fi> = {I}</>), "− (", c11(F_GR, D11("타인자본")), ")"],
+                  [c11(F_BL, <><Fi>FCFE</Fi> = ({EBIT} − {I})(1 − {t}) + {Dep}</>), "− (", c11(F_BL, <>{D11("자기자본")} + {Dep}</>), ")"],
+                ])}
+                <div style={{ ...F_NOTE, textAlign: "center" }}>(b) 조달자본현금흐름</div>
+              </div>
+            </div>
+            <div style={{ textAlign: "center", margin: "10px 0 4px", ...F_MATH, fontStyle: "normal" }}>
+              <span style={{ border: "1px solid #8A8F98", borderRadius: 6, padding: "3px 14px" }}>기업</span> &nbsp;──{" "}
+              <span style={{ fontSize: 12 }}>
+                −{I} + {c11(F_RD, <Fi>It</Fi>)} = −{I}(1 − {t})
+              </span>{" "}
+              ──▶ &nbsp;<span style={{ border: "1px solid #8A8F98", borderRadius: 6, padding: "3px 14px" }}>채권자</span>
+              <div style={F_NOTE}>(c) 채권자 현금흐름</div>
+            </div>
+          </FFig>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label={<>4. 현금흐름과 기업가치 &nbsp;<FMe>기업가치 = 현금흐름 / 자본비용</FMe></>}>
+          <div style={F_P}>
+            <b>(1) 법인세가 없는 경우</b> <FMe>시험 X</FMe>
+            <br />① 기업가치는 자기자본가치와 부채가치의 합계액이다.
+            <br />② 기업잉여현금흐름은 주주와 채권자에게 귀속되는 현금흐름의 합계액이다.
+            <br />③ 할인율은 자기자본비용과 타인자본비용을 가중평균한다.
+            <br />④ 기업가치는 기업잉여현금흐름을 가중평균자본비용으로 할인하여 구할 수 있다.
+          </div>
+          <div style={F_EQ}>
+            • <Fi>V<sub>L</sub></Fi> = <Fi>S<sub>L</sub></Fi> + <Fi>B</Fi> = <FFrac n={<>{EBIT} − {I}</>} d={k11("e", "L")} /> + <FFrac n={I} d={k11("d")} /> = <FFrac n={<>({EBIT} − {I}) + {I}</>} d={<>{k11("e", "L")}<FFrac n={<Fi>S<sub>L</sub></Fi>} d={<Fi>V<sub>L</sub></Fi>} /> + {k11("d")}<FFrac n={<Fi>B</Fi>} d={<Fi>V<sub>L</sub></Fi>} /></>} /> = <FFrac n={EBIT} d={k11("0", "L")} /> &nbsp;&nbsp;<span style={F_NOTE}>(무성장 현금흐름 가정시)</span>
+            <br />
+            <FMe>
+              <Fi>V<sub>L</sub></Fi> = <FFrac n={<Fi>FCFF</Fi>} d={k11("0", "L")} /> = <FFrac n={EBIT} d={k11("0", "L")} /> = <Fi>S<sub>L</sub></Fi> + <Fi>B</Fi> &nbsp;&nbsp;&nbsp; {k11("0", "L")} = {k11("e", "L")}<FFrac n={<Fi>S<sub>L</sub></Fi>} d={<Fi>V<sub>L</sub></Fi>} /> + {k11("d")}<FFrac n={<Fi>B</Fi>} d={<Fi>V<sub>L</sub></Fi>} />
+            </FMe>
+          </div>
+          <div style={F_P}>
+            <b>(2) 법인세가 존재하는 경우</b>
+            <br />① 법인세가 존재하면 영업이익 중 법인세가 사외로 유출되기 때문에 기업가치가 감소하지만 {fy("부채를 사용하는 기업의 경우 이자비용이 유출되는 법인세를 줄이는 효과가 있어 이자비용 절세효과로 인해서 기업가치가 상승하는 효과도 있다")}.
+            <br />② 이자비용 절세효과로 기업가치가 상승하는 효과를 {fy("가중평균자본비용에 반영")}하여 기업의 가치를 구할 수 있다.
+          </div>
+          <div style={F_EQ}>
+            • <Fi>V<sub>L</sub></Fi> = <FFrac n={<Fi>FCFF</Fi>} d={c11(F_RD, <>{k11("e", "L")}<FFrac n={<Fi>S<sub>L</sub></Fi>} d={<Fi>V<sub>L</sub></Fi>} /> + {fb(<>{k11("d")}(1 − {t})<FFrac n={<Fi>B</Fi>} d={<Fi>V<sub>L</sub></Fi>} /></>)}</>)} /> = <FFrac n={<Fi>FCFF</Fi>} d={<Fi>WACC</Fi>} />
+            <br />
+            &nbsp;&nbsp;➡ 세후 타인자본비용을 사용하여 가중평균 자본비용 계산
+          </div>
+          <div style={F_P}>③ 이자비용 절세효과로 기업가치가 상승하는 효과를 {fy("기업잉여현금흐름에 이자비용 절세효과를 가산하는 조달자본현금흐름을 이용")}하여 기업의 가치를 구할 수 있다.</div>
+          <div style={F_EQ}>
+            • <Fi>V<sub>L</sub></Fi> = <FFrac n={c11(F_RD, <><Fi>FCFF</Fi> + {fb(<Fi>It</Fi>)}</>)} d={<>{k11("e", "L")}<FFrac n={<Fi>S<sub>L</sub></Fi>} d={<Fi>V<sub>L</sub></Fi>} /> + {fb(<>{k11("d")}<FFrac n={<Fi>B</Fi>} d={<Fi>V<sub>L</sub></Fi>} /></>)}</>} /> = <FFrac n={<Fi>CCF</Fi>} d={<>세전 <Fi>WACC</Fi></>} />
+            <br />
+            &nbsp;&nbsp;➡ 세전 타인자본비용을 사용하여 가중평균 자본비용 계산
+          </div>
+          <div style={F_P}>④ 자기자본가치는 주주의 현금흐름을 자기자본비용으로 할인하여 구할 수 있다.</div>
+          <div style={F_EQ}>
+            • <Fi>S<sub>L</sub></Fi> = <FFrac n={<>({EBIT} − {I})(1 − {t})</>} d={k11("e", "L")} /> = <FFrac n={<>주주<Fi>CF</Fi></>} d={k11("e", "L")} /> &nbsp;&nbsp;<span style={F_NOTE}>(무성장 현금흐름 가정시)</span>
+          </div>
+          <div style={F_P}>⑤ 부채가치는 채권자의 현금흐름을 타인자본비용으로 할인하여 구할 수 있다.</div>
+          <div style={F_EQ}>
+            • <Fi>B</Fi> = <FFrac n={I} d={k11("d")} /> = <FFrac n={<>채권자<Fi>CF</Fi></>} d={k11("d")} /> &nbsp;&nbsp;<span style={F_NOTE}>(무성장 현금흐름 가정시)</span>
+          </div>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin11-cf" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제4절 자본구조이론의 기초 ---------- */
+function Fin11TheoryContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const tc = { ...F_TDC, fontSize: 12.5, padding: "4px 8px" };
+  const flow = (a, l1, m, l2, z) => (
+    <div style={{ ...F_MATH, fontStyle: "normal", fontSize: 12.5, whiteSpace: "nowrap", margin: "4px 0" }}>
+      <Fi>{a}</Fi> <span style={{ color: F_OR }}>—{l1}→</span> <Fi>{m}</Fi> <span style={{ color: F_OR }}>—{l2}→</span> <Fi>{z}</Fi>
+    </div>
+  );
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F11_EYE} title={F11_TITLE("제4절 자본구조이론의 기초")} />
+
+        <ContentBox accent={ACCENT} label="1. 자본구조이론의 의의">
+          <div style={F_P}>
+            ① 기업가치를 극대화시키기 위해서는 영업이익을 증가시키거나 가중평균자본비용을 감소시켜야 한다. {fy("자본구조이론에서는 자본구조의 변경을 통해서 기업가치를 증가시킬 수 있는가에 초점을 맞추고 있으므로 기업잉여현금흐름은 무성장 영구현금흐름을 가정하")}는 것이 일반적이다. <FMe><Fi>FCFF</Fi> = <Fi>EBIT</Fi>(1 − <Fi>t</Fi>)</FMe>
+            <br />② 자본구조를 변경하면 자기자본비용과 타인자본비용의 가중치가 달라져 가중평균자본비용이 변할 수 있으며, 만약 가중평균자본비용이 감소한다면 기업가치가 증가한다.
+          </div>
+          <div style={F_EQ}>
+            • <Fi>V<sub>0</sub></Fi>
+            {c11(F_RD, "↑")} = <FFrac n={<Fi>FCFF</Fi>} d={<>{k11("0", "L")}{c11(F_RD, "↓")}</>} /> &nbsp;&nbsp;&nbsp;단, {k11("0", "L")} = {k11("e", "L")}<FFrac n={<Fi>S<sub>L</sub></Fi>} d={<Fi>V<sub>L</sub></Fi>} /> + {k11("d")}(1 − <Fi>t</Fi>)<FFrac n={<Fi>B</Fi>} d={<Fi>V<sub>L</sub></Fi>} />
+          </div>
+          <div style={F_P}>
+            <b>(1) 부채사용의 유리한 점</b>
+            <br />① 채권자는 주주에 비해 기업자산에 대한 우선권이 있으므로 위험부담이 작아 타인자본비용은 자기자본비용보다 작다.
+            <br />② {fy("타인자본비용 저렴효과")}: 부채를 사용할수록 상대적으로 저렴한 타인자본비용의 비율이 높아져 가중평균자본비용이 감소하는 효과
+            <br />③ {fy("이자비용 절세효과")}: 법인세가 존재하는 경우 이자비용에 따른 법인세 감소효과를 고려한 세후 타인자본비용으로 인해 가중평균자본비용이 감소하는 효과
+            <br />④ 타인자본비용 저렴효과와 이자비용 절세효과로 인해 가중평균자본비용이 감소하여 기업의 가치는 증가한다.
+            <br />
+            <br />
+            <b>(2) 부채사용의 불리한 점</b>
+            <br />① 부채사용기업의 주주는 무부채기업의 주주가 부담하는 {fy("영업위험에 추가로 재무위험도 부담하게 되므로 자기자본비용이 증가")}하게 됨에 따라 가중평균자본비용이 증가하여 기업가치는 감소하게 된다.
+            <br />② 일정수준 이상 사용하면 채무불이행 가능성이 커져 파산시 발생하는 파산비용의 증가로 인해서 기업가치는 감소할 수 있다.
+            <br />
+            <br />
+            <b>(3) 부채사용과 기업가치</b>
+            <br />① {fy("상충관계(trade-off relationship): 부채사용이 기업가치에 유리한 점과 불리한 점이 동시에 존재하는 것")}
+            <br />② 부채사용의 유리한 점이 더 크다면 부채를 증가시킬수록 기업가치가 증가하며, 부채사용의 불리한 점이 더 크다면 부채를 감소시킬수록 기업가치가 증가한다.
+          </div>
+          <FFig title="• 그림 05  부채사용효과" minWidth={560}>
+            <div style={{ textAlign: "center", fontSize: 12.5, color: "#C7C2B4" }}>
+              <span style={{ border: "1px solid #6B9E5A", borderRadius: 6, padding: "3px 18px" }}>부 채 사 용</span>
+              <div style={{ display: "flex", gap: 14, marginTop: 10 }}>
+                <div style={{ flex: 1 }}>
+                  <div style={{ border: `1px solid ${F_BL}`, borderRadius: 6, padding: 8, background: "rgba(111,168,199,0.08)" }}>
+                    타인자본비용의 저렴효과
+                    <br />({k11("d")} &lt; {k11("e")})
+                    <br />이자비용의 절세효과
+                    <br />({k11("d")}(1 − <Fi>t</Fi>))
+                  </div>
+                  <div style={{ color: F_BL }}>↓</div>
+                  <div style={{ border: `1px solid ${F_BL}`, borderRadius: 6, padding: 6, background: "rgba(111,168,199,0.08)" }}>
+                    <Fi>WACC</Fi> 감소
+                    <br />➡ 기업가치 증가
+                  </div>
+                </div>
+                <div style={{ flex: 1 }}>
+                  <div style={{ border: `1px solid ${F_OR}`, borderRadius: 6, padding: 8, background: "rgba(224,160,80,0.08)" }}>
+                    재무위험의 증가
+                    <br />({k11("e")} 증가)
+                    <br />기대파산비용의 증가
+                    <br />&nbsp;
+                  </div>
+                  <div style={{ color: F_OR }}>↓</div>
+                  <div style={{ border: `1px solid ${F_OR}`, borderRadius: 6, padding: 6, background: "rgba(224,160,80,0.08)" }}>
+                    <Fi>WACC</Fi> 증가
+                    <br />➡ 기업가치 감소
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style={{ display: "flex", gap: 16, alignItems: "center", marginTop: 12, flexWrap: "wrap" }}>
+              <table style={{ ...F_TBL, width: "auto" }}>
+                <thead>
+                  <tr>
+                    <th style={F_TH} colSpan={2}></th>
+                    <th style={F_TH}>유리한 효과<br />(저렴효과)</th>
+                    <th style={F_TH}></th>
+                    <th style={F_TH}>불리한 효과<br />(재무위험)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style={tc} colSpan={2}><Fi>NI</Fi>접근</td>
+                    <td style={tc}>고려함</td>
+                    <td style={{ ...tc, color: F_RD }}>&gt;</td>
+                    <td style={tc}>고려안함</td>
+                  </tr>
+                  <tr>
+                    <td style={tc} colSpan={2}><Fi>NOI</Fi>접근</td>
+                    <td style={tc}>고려함</td>
+                    <td style={{ ...tc, color: F_RD }}>=</td>
+                    <td style={tc}>고려함</td>
+                  </tr>
+                  <tr>
+                    <td style={tc} rowSpan={3}>전통적<br />접근</td>
+                    <td style={tc}>부채 小</td>
+                    <td style={tc}>이자율 낮음</td>
+                    <td style={{ ...tc, color: F_RD }}>&gt;</td>
+                    <td style={tc}>재무위험 小</td>
+                  </tr>
+                  <tr>
+                    <td style={tc}>적정부채</td>
+                    <td style={tc}>이자율 중간</td>
+                    <td style={{ ...tc, color: F_RD }}>=</td>
+                    <td style={tc}>재무위험 中</td>
+                  </tr>
+                  <tr>
+                    <td style={tc}>부채 大</td>
+                    <td style={tc}>이자율 높음</td>
+                    <td style={{ ...tc, color: F_RD }}>&lt;</td>
+                    <td style={tc}>재무위험 大</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div>
+                {flow("NI", <> {k11("e")} 할인 </>, "S", " +B ", "V")}
+                {flow("EBIT", <> {k11("0")} 할인 </>, "V", " −B ", "S")}
+              </div>
+            </div>
+          </FFig>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="2. MM 이전의 자본구조이론">
+          <div style={F_P}>
+            <b>(1) 순이익 접근법</b>(net income approach)
+            <br />① 자기자본비용과 타인자본비용이 부채사용효과와 무관하다고 가정하여 부채를 많이 사용할수록 타인자본비용 저렴효과로 가중평균자본비용은 감소하여 기업가치를 증가시킬 수 있다고 주장한다.
+            <br />② 부채사용에 따른 불리한 효과를 고려하지 않았다.
+            <br />③ 자기자본비용이 부채비율과 관계없이 일정하므로 주주가 받게 되는 순이익을 자기자본비용으로 할인하여 자기자본가치를 구한 후 부채가치를 더해서 기업가치를 구한다.
+            <br />
+            &nbsp;&nbsp;• <Fi>S</Fi> + <Fi>B</Fi> = <Fi>V</Fi>
+          </div>
+          <FFig title="• 그림 06  순이익(NI) 접근법" minWidth={520}>
+            <FGRow>
+              <FG w={240} h={170} xl="B/V" yl="자본비용" ox={false} items={[
+                { t: "line", pts: [[0, 7], [8.5, 7]], c: F_BL, label: "ke" },
+                { t: "line", pts: [[0, 7], [8.5, 4.4]], c: F_RD, label: "k0" },
+                { t: "line", pts: [[0, 3.6], [8.5, 3.6]], c: F_GR },
+                { t: "txt", x: 8.7, y: 3.0, s: "kd", c: F_GR, size: 10 },
+              ]} />
+              <FG w={240} h={170} xl="B/V" yl="기업가치" ox={false} items={[
+                { t: "line", pts: [[0, 4], [8.5, 8.4]], c: F_RD, label: "VL" },
+                { t: "txt", x: 0.2, y: 3.2, s: "VU", c: "#C7C2B4", size: 10 },
+              ]} />
+            </FGRow>
+          </FFig>
+          <div style={F_P}>
+            <b>(2) 순영업이익 접근법</b>(net operating income approach)
+            <br />① 부채를 많이 사용하는 경우 타인자본비용 저렴효과를 재무위험 증가로 인한 자기자본비용 증가효과가 완전히 상쇄한다. 따라서 가중평균자본비용은 부채비율과 관계없이 일정하므로 부채비율을 조정하여 기업가치를 변화시킬 수 없다고 주장한다.
+            <br />② 부채비율과 관계없이 타인자본비용이 일정함을 가정하여 부채비율 증가에 따른 채무불이행 위험의 증가를 고려하지 않았다.
+            <br />③ 가중평균자본비용이 부채비율과 관계없이 일정하므로 순영업이익(<Fi>EBIT</Fi>)을 가중평균자본비용으로 할인하여 기업가치를 구한 후 부채가치를 차감하여 자기자본가치를 구한다.
+            <br />
+            &nbsp;&nbsp;• <Fi>V</Fi> − <Fi>B</Fi> = <Fi>S</Fi>
+          </div>
+          <FFig title="• 그림 07  순영업이익(NOI) 접근법" minWidth={520}>
+            <FGRow>
+              <FG w={240} h={170} xl="부채비율" yl="자본비용" ox={false} items={[
+                { t: "line", pts: [[0, 6], [8.5, 9]], c: F_BL, label: "ke" },
+                { t: "line", pts: [[0, 6], [8.5, 6]], c: F_RD, label: "k0" },
+                { t: "line", pts: [[0, 3.2], [8.5, 3.2]], c: F_GR, label: "kd" },
+              ]} />
+              <FG w={240} h={170} xl="부채비율" yl="기업가치" ox={false} items={[
+                { t: "line", pts: [[0, 5], [8.5, 5]], c: F_RD, label: "VL" },
+                { t: "txt", x: 0.2, y: 5.6, s: "VU", c: "#C7C2B4", size: 10 },
+              ]} />
+            </FGRow>
+          </FFig>
+          <div style={F_P}>
+            <b>(3) 전통적 접근법</b>(traditional approach)
+            <br />① 부채비율이 증가하는 경우 재무위험의 증가로 인한 자기자본비용의 상승뿐만 아니라 채무불이행위험의 증가로 인한 타인자본비용의 상승을 고려한다.
+            <br />② 부채비율이 낮은 경우 타인자본비용이 저렴할 뿐만 아니라 이자비용도 작아 재무위험으로 인한 자기자본비용의 증가도 작아 부채비율을 증가시킬 때 가중평균자본비용이 감소하여 기업가치를 증가시킬 수 있다.
+            <br />③ 부채비율이 높은 경우 타인자본비용이 저렴하지도 않고, 이자비용도 크기 때문에 재무위험으로 인한 자기자본비용도 커서 부채비율을 증가시킬 때 가중평균자본비용이 증가하여 기업가치를 감소시킬 수 있다.
+            <br />④ 가중평균자본비용이 최소화되는 수준 또는 기업가치를 극대화시키는 수준의 부채비율에 따른 최적자본구조가 존재함을 주장하였다.
+          </div>
+          <FFig title="• 그림 08  전통적 접근법" minWidth={520}>
+            <FGRow>
+              <FG w={240} h={170} xl="부채비율" yl="자본비용" ox={false} items={[
+                { t: "area", pts: [[0, 0], [4.2, 0], [4.2, 1.4], [0, 1.4]], c: "rgba(230,200,70,0.15)" },
+                { t: "area", pts: [[4.2, 0], [8.5, 0], [8.5, 1.4], [4.2, 1.4]], c: "rgba(200,120,180,0.15)" },
+                { t: "fn", f: (x) => 5.6 + 0.045 * x * x, from: 0, to: 8.5, c: F_BL, label: "ke" },
+                { t: "fn", f: (x) => 5.6 - 0.55 * x + 0.068 * x * x, from: 0, to: 8.5, c: F_RD, label: "k0" },
+                { t: "fn", f: (x) => 2.6 + (x > 5 ? 0.09 * (x - 5) * (x - 5) : 0), from: 0, to: 8.5, c: F_GR, label: "kd" },
+                { t: "line", pts: [[4.2, 0], [4.2, 4.5]], c: F_OR, dash: true },
+                { t: "yt", y: 2.6, s: "Rf", line: false },
+                { t: "txt", x: 0.4, y: 0.4, s: "무위험부채", c: "#E3CF7A", size: 9.5 },
+                { t: "txt", x: 4.6, y: 0.4, s: "위험부채", c: "#D9A3C9", size: 9.5 },
+                { t: "xt", x: 4.2, s: "최적" },
+              ]} />
+              <FG w={240} h={170} xl="부채비율" yl="기업가치" ox={false} items={[
+                { t: "fn", f: (x) => 5 + 0.6 * x - 0.075 * x * x, from: 0, to: 8.5, c: F_RD, label: "VL" },
+                { t: "line", pts: [[4, 0], [4, 6.2]], c: F_OR, dash: true },
+                { t: "txt", x: 0.2, y: 4.3, s: "VU", c: "#C7C2B4", size: 10 },
+                { t: "xt", x: 4, s: "최적" },
+              ]} />
+            </FGRow>
+          </FFig>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin11-theory" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ===================================================
    재무관리 CH.00 공식 모음 (2026-12-01 사용자 지시)
    - 강의노트 챕터마다 블록 하나. 공식 · 쓰이는 곳 · 의미 · 기호
    - 넣는 기준 (사용자 지시 2026-12-01) : 강의노트에서 형광펜(공식 또는 그 정의 문장) · ★ 표시된 공식만
@@ -9842,6 +10597,90 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
         </ContentBox>
         )}
+        {show("CH.11") && (
+        <ContentBox accent={ACCENT} label="CH.11 자본구조이론의 기초 (교재 Chapter 7)">
+          <F0
+            name="영업레버리지도 (DOL)"
+            hl
+            eq={
+              <>
+                <Fi>DOL</Fi> = <FFrac n="영업이익 변동률" d="매출액 변동률" /> = <FFrac n={<Fi>CM</Fi>} d={<><Fi>CM</Fi> − <Fi>FC</Fi></>} /> = <FFrac n={<Fi>CM</Fi>} d={<Fi>EBIT</Fi>} />
+              </>
+            }
+            where="매출액 변동 → 영업이익 변동률 계산 (예제 01)"
+            mean="매출액 1% 변동 시 영업이익이 몇 배 변동하는지. 영업고정비(FC)가 클수록 DOL ↑"
+            sym={[["CM", "공헌이익 = 매출액 − 변동비"], ["FC", "영업고정비"]]}
+          />
+          <F0
+            name="재무레버리지도 (DFL)"
+            hl
+            eq={
+              <>
+                <Fi>DFL</Fi> = <FFrac n="순이익 변동률" d="영업이익 변동률" /> = <FFrac n={<Fi>EBIT</Fi>} d={<><Fi>EBIT</Fi> − <Fi>I</Fi></>} /> &nbsp;&nbsp;우선주 있으면 <FFrac n={<Fi>EBIT</Fi>} d={<><Fi>EBIT</Fi> − <Fi>I</Fi> − <FFrac n={<Fi>d<sub>p</sub></Fi>} d={<>(1 − <Fi>t</Fi>)</>} /></>} />
+              </>
+            }
+            where="영업이익 변동 → 순이익 · EPS 변동률 계산"
+            mean="재무고정비(이자 · 세전 우선주배당)가 클수록 DFL ↑ (우선주 배당은 세전으로 환산)"
+          />
+          <F0
+            name="결합레버리지도 (DCL)"
+            hl
+            eq={<><Fi>DCL</Fi> = <FFrac n="순이익 변동률" d="매출액 변동률" /> = <Fi>DOL</Fi> × <Fi>DFL</Fi> = <FFrac n={<Fi>CM</Fi>} d={<Fi>EBT</Fi>} /></>}
+            where="매출액 변동 → EPS 변동률 한 번에 (예제 01 : 3 × 4 = 12)"
+            mean="매출액 1% 변동 시 순이익 · EPS가 몇 배 변동하는지"
+          />
+          <F0
+            name="EPS 식 · 재무손익분기점 · 자본조달분기점"
+            hl
+            eq={
+              <>
+                <Fi>EPS</Fi> = <FFrac n={<>(<Fi>EBIT</Fi> − <Fi>I</Fi>)(1 − <Fi>t</Fi>) − <Fi>d<sub>p</sub></Fi></>} d={<Fi>n</Fi>} /> &nbsp;&nbsp; 재무손익분기점 : <Fi>EPS</Fi> = 0 &nbsp;·&nbsp; 자본조달분기점 : <Fi>EPS<sub>1</sub></Fi> = <Fi>EPS<sub>2</sub></Fi>
+              </>
+            }
+            where="EBIT-EPS 분석 (예제 02)"
+            mean="재무손익분기점 = EPS를 0으로 하는 EBIT (= 이자비용) / 자본조달분기점 = 두 조달안의 EPS가 같아지는 EBIT. 예상 EBIT > 자본조달분기점이면 부채(주식수 적은 안)가 유리"
+          />
+          <F0
+            name="기업잉여현금흐름의 배분"
+            hl
+            eq={<><Fi>FCFF</Fi> = 세후 채권자 현금흐름 + 주주잉여현금흐름(<Fi>FCFE</Fi>)</>}
+            where="FCFF · FCFE · 채권자 CF 중 하나를 역산"
+            mean="FCFF = EBIT(1 − t) + Dep − (Dep + ΔOA)"
+          />
+          <F0
+            name="세후 채권자 현금흐름"
+            hl
+            eq={<>세후 채권자 현금흐름 = <Fi>I</Fi>(1 − <Fi>t</Fi>) − Δ<Fi>B</Fi></>}
+            where="FCFF 배분 · FCFE 계산"
+            mean="기업 입장 : 이자 절세효과를 고려한 세후이자. ΔB = 차입액 − 상환액"
+          />
+          <F0
+            name="주주잉여현금흐름 (FCFE)"
+            hl
+            eq={<><Fi>FCFE</Fi> = (<Fi>EBIT</Fi> − <Fi>I</Fi>)(1 − <Fi>t</Fi>) − Δ<Fi>S</Fi> = <Fi>NI</Fi> − Δ<Fi>S</Fi> = 배당액 − 유상증자액 + 자사주매입액</>}
+            where="주주에게 귀속되는 현금흐름 · 자기자본가치 계산"
+            mean="채권자에게 지급되고 난 나머지 (잔여지분권자). ΔS = 유보액 + 유상증자 − 자사주매입"
+          />
+          <F0
+            name="세전 채권자 현금흐름 · 조달자본현금흐름 (CCF)"
+            hl
+            eq={<>세전 채권자 현금흐름 = 세후 채권자 현금흐름 + <Fi>I</Fi> × <Fi>t</Fi> &nbsp;&nbsp;&nbsp; <Fi>CCF</Fi> = <Fi>FCFF</Fi> + <Fi>I</Fi> × <Fi>t</Fi></>}
+            where="채권자 입장(세전) 현금흐름 · CCF로 기업가치 계산"
+            mean="채권자는 이자 전액을 받음 → 차이는 이자비용 절세효과 It"
+          />
+          <F0
+            name="법인세 있을 때 기업가치 (WACC법 · CCF법)"
+            hl
+            eq={
+              <>
+                <Fi>V<sub>L</sub></Fi> = <FFrac n={<Fi>FCFF</Fi>} d={<Fi>WACC</Fi>} /> &nbsp;(<Fi>k<sub>d</sub></Fi>(1 − <Fi>t</Fi>) 사용) &nbsp;&nbsp; = <FFrac n={<><Fi>FCFF</Fi> + <Fi>It</Fi></>} d={<>세전 <Fi>WACC</Fi></>} /> &nbsp;(<Fi>k<sub>d</sub></Fi> 사용)
+              </>
+            }
+            where="이자비용 절세효과를 할인율 또는 현금흐름에 반영해서 기업가치 계산"
+            mean="절세효과를 WACC(세후 타인자본비용)에 넣거나, 현금흐름(CCF = FCFF + It)에 넣거나 — 둘 중 한 곳에만"
+          />
+        </ContentBox>
+        )}
       </div>
     </div>
   );
@@ -9854,12 +10693,14 @@ const FIN0_BOOK = {
   4: { title: "Chapter 4 자본자산가격결정모형 (CAPM)", only: ["CH.08"] },
   5: { title: "Chapter 5 차익거래가격결정모형 (APT)", only: ["CH.09"] },
   6: { title: "Chapter 6 효율적 자본시장과 자본조달", only: ["CH.10"] },
+  7: { title: "Chapter 7 자본구조이론", only: ["CH.11"] },
 };
 const Fin0Book2Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[2]} />;
 const Fin0Book3Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[3]} />;
 const Fin0Book4Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[4]} />;
 const Fin0Book5Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[5]} />;
 const Fin0Book6Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[6]} />;
+const Fin0Book7Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[7]} />;
 
 /* ===================================================
    재무관리 소분류 구조
@@ -9871,6 +10712,7 @@ export const FIN_SUBSECTIONS = {
     { key: "book4", label: "Chapter 4 자본자산가격결정모형 (CAPM)", frame: "fin0-book4", frameBox: false },
     { key: "book5", label: "Chapter 5 차익거래가격결정모형 (APT)", frame: "fin0-book5", frameBox: false },
     { key: "book6", label: "Chapter 6 효율적 자본시장과 자본조달", frame: "fin0-book6", frameBox: false },
+    { key: "book7", label: "Chapter 7 자본구조이론", frame: "fin0-book7", frameBox: false },
   ],
   "재무관리-1": [{ key: "의의", label: "재무관리의 의의", frame: "fin1-meaning", frameBox: false }],
   "재무관리-2": [
@@ -9928,6 +10770,12 @@ export const FIN_SUBSECTIONS = {
     { key: "채권", label: "제3절 채권 가치평가의 기초", frame: "fin10-bond", frameBox: false },
     { key: "자본비용", label: "제4절 자본비용의 추정", frame: "fin10-cost", frameBox: false },
   ],
+  "재무관리-11": [
+    { key: "레버리지", label: "제1절 레버리지분석 (+ 예제 01 · 02)", frame: "fin11-lev", frameBox: false },
+    { key: "위험", label: "제2절 레버리지와 위험", frame: "fin11-risk", frameBox: false },
+    { key: "현금흐름", label: "제3절 현금흐름의 분석", frame: "fin11-cf", frameBox: false },
+    { key: "자본구조", label: "제4절 자본구조이론의 기초", frame: "fin11-theory", frameBox: false },
+  ],
 };
 
 export const FIN_SUBS_INTRO = {};
@@ -9939,6 +10787,7 @@ export const FIN_FRAMES = {
   "fin0-book4": Fin0Book4Content,
   "fin0-book5": Fin0Book5Content,
   "fin0-book6": Fin0Book6Content,
+  "fin0-book7": Fin0Book7Content,
   "fin1-meaning": Fin1MeaningContent,
   "fin2-basic": Fin2BasicContent,
   "fin2-multi": Fin2MultiContent,
@@ -9979,6 +10828,10 @@ export const FIN_FRAMES = {
   "fin10-stock": Fin10StockContent,
   "fin10-bond": Fin10BondContent,
   "fin10-cost": Fin10CostContent,
+  "fin11-lev": Fin11LevContent,
+  "fin11-risk": Fin11RiskContent,
+  "fin11-cf": Fin11CfContent,
+  "fin11-theory": Fin11TheoryContent,
 };
 
 export const FIN_START_AT = null;

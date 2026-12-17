@@ -40,6 +40,17 @@ G = [
  ("UMD","Up Minus Down","승자 − 패자 (모멘텀요인)"),
  ("MKT","Market","시장요인"),
 ]
+G += [
+ ("DOL","Degree of Operating Leverage","영업레버리지도"),
+ ("DFL","Degree of Financial Leverage","재무레버리지도"),
+ ("DCL","Degree of Combined Leverage","결합레버리지도"),
+ ("FCFE","Free Cash Flow to Equity","주주잉여현금흐름"),
+ ("CCF","Capital Cash Flow","조달자본현금흐름"),
+ ("EBT","Earnings Before Taxes","법인세차감전순이익"),
+ ("CM","Contribution Margin","공헌이익"),
+ ("NI","Net Income","순이익"),
+ ("dp","preferred dividend","우선주배당"),
+]
 SYM = [  # 기호 (HTML 패턴, 표시, 영어, 한글)
  (r"k<sub>e</sub>","k<sub>e</sub>","cost of equity","자기자본비용"),
  (r"k<sub>d</sub>","k<sub>d</sub>","cost of debt","타인자본비용"),
