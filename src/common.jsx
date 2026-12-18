@@ -10,6 +10,8 @@ const SUBJECTS = [
   { code: "201", name: "재무관리", group: "경영학", color: "#6B4A8A", desc: "기업재무와 투자의사결정" },
   { code: "202", name: "경영학", group: "경영학", color: "#3D4F66", desc: "조직, 마케팅, 인사관리" },
   { code: "301", name: "상법", group: "법학", color: "#8A3F55", desc: "회사법과 상행위" },
+  { code: "302", name: "외부감사법", group: "법학", color: "#7A4A6E", desc: "주식회사 등의 외부감사에 관한 법률" },
+  { code: "303", name: "공인회계사법", group: "법학", color: "#5C4A7A", desc: "공인회계사의 자격 · 등록 · 직무" },
   { code: "401", name: "경제학", group: "경제학", color: "#5E7A2E", desc: "미시경제와 거시경제" },
 ];
 

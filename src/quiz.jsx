@@ -33,6 +33,47 @@ function QuizScreen({ crumbItems, eyebrow, title, data, storageKey, accent }) {
   const loaded = useRef(false);
   const available = typeof window !== "undefined" && window.storage && typeof window.storage.get === "function";
 
+  // 진도는 문제 번호가 아니라 「문제 문장」 기준 ID로 저장 → 문제를 추가 · 정렬 · 선지 수정해도 진도 유지
+  const ids = React.useMemo(() => {
+    const cnt = {};
+    return Q.map((q) => {
+      const t = String(q[1]).replace(/<[^>]+>/g, "").replace(/\s+/g, "");
+      let h = 5381;
+      for (let k = 0; k < t.length; k++) h = ((h << 5) + h + t.charCodeAt(k)) | 0;
+      const base = (h >>> 0).toString(36);
+      cnt[base] = (cnt[base] || 0) + 1;
+      return cnt[base] > 1 ? base + "_" + cnt[base] : base;
+    });
+  }, [Q]);
+  const idx = React.useMemo(() => Object.fromEntries(ids.map((x, i) => [x, i])), [ids]);
+  const mapKeys = (o, f) => {
+    const r = {};
+    Object.keys(o || {}).forEach((k) => {
+      const v = f(k);
+      if (v !== undefined && v !== null) r[v] = o[k];
+    });
+    return r;
+  };
+  const toSaved = (x) => ({
+    v: 2,
+    sec: x.sec,
+    seen: mapKeys(x.seen, (i) => ids[i]),
+    streak: mapKeys(x.streak, (i) => ids[i]),
+    mastered: mapKeys(x.mastered, (i) => ids[i]),
+    queue: (x.queue || []).map((i) => ids[i]).filter(Boolean),
+  });
+  const fromSaved = (x) => {
+    if (x.v !== 2) return { ...fresh(), ...x }; // 예전 형식(번호 기준) → 그대로 읽고 다음 저장부터 ID 형식
+    return {
+      ...fresh(),
+      sec: x.sec || "all",
+      seen: mapKeys(x.seen, (k) => idx[k]),
+      streak: mapKeys(x.streak, (k) => idx[k]),
+      mastered: mapKeys(x.mastered, (k) => idx[k]),
+      queue: (x.queue || []).map((k) => idx[k]).filter((i) => i !== undefined),
+    };
+  };
+
   const pool = (s) => Q.map((_, i) => i).filter((i) => s.sec === "all" || Q[i][0] === s.sec);
   const rebuild = (s) => ({ ...s, queue: shuffle(pool(s).filter((i) => !s.mastered[i])) });
 
@@ -45,7 +86,7 @@ function QuizScreen({ crumbItems, eyebrow, title, data, storageKey, accent }) {
           if (r && r.value) s = JSON.parse(r.value);
         } catch (e) {}
       }
-      s = s ? { ...fresh(), ...s } : fresh();
+      s = s ? fromSaved(s) : fresh();
       if (s.sec !== "all" && !S[s.sec]) s.sec = "all";
       if (!s.queue || !s.queue.length || s.queue.some((i) => !Q[i])) s = rebuild(s);
       loaded.current = true;
@@ -56,7 +97,7 @@ function QuizScreen({ crumbItems, eyebrow, title, data, storageKey, accent }) {
   useEffect(() => {
     if (!st || !loaded.current || !available) return;
     const t = setTimeout(() => {
-      window.storage.set(storageKey, JSON.stringify(st), false).catch(() => {});
+      window.storage.set(storageKey, JSON.stringify(toSaved(st)), false).catch(() => {});
     }, 400);
     return () => clearTimeout(t);
   }, [st]);
