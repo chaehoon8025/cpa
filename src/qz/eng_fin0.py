@@ -50,6 +50,9 @@ G += [
  ("CM","Contribution Margin","공헌이익"),
  ("NI","Net Income","순이익"),
  ("dp","preferred dividend","우선주배당"),
+ ("MM","Modigliani and Miller","모딜리아니·밀러"),
+ ("HR","Harris and Pringle","해리스·프링글 모형"),
+ ("PV","Present Value","현재가치"),
 ]
 SYM = [  # 기호 (HTML 패턴, 표시, 영어, 한글)
  (r"k<sub>e</sub>","k<sub>e</sub>","cost of equity","자기자본비용"),

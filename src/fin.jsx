@@ -51,6 +51,7 @@ export const FIN_CATEGORIES = {
     "차익거래가격결정모형(APT)",
     "효율적 자본시장과 자본조달",
     "자본구조이론의 기초",
+    "MM의 자본구조이론",
   ],
 };
 
@@ -85,7 +86,7 @@ export const FIN_PARTS = [
     color: "#4F7FB0",
     chapters: [
       { no: 6, title: "효율적 자본시장과 자본조달", nums: [10] },
-      { no: 7, title: "자본구조이론", nums: [11] },
+      { no: 7, title: "자본구조이론", nums: [11, 12] },
       { no: 8, title: "자본조달을 고려한 투자의사결정과 경영성과 분석", nums: [] },
       { no: 9, title: "배당정책", nums: [] },
       { no: 10, title: "합병", nums: [] },
@@ -9601,6 +9602,1663 @@ function Fin11TheoryContent({ crumbItems }) {
 }
 
 /* ===================================================
+   재무관리 CH.12 MM의 자본구조이론 (강의노트 12-1 ~ 12-48, 교재 Chapter 7)
+   =================================================== */
+const F12_EYE = "재무관리 · CH.12 MM의 자본구조이론";
+const F12_TITLE = (t) => (
+  <>
+    {t} <span style={{ color: CRITICAL_COLOR, fontSize: "0.8em" }}>★★★★★</span>
+  </>
+);
+const c12 = (col, t) => <span style={{ color: col }}>{t}</span>;
+const k12 = (s, L) => (
+  <Fi>
+    k
+    <sub>{s}</sub>
+    {L && <sup>{L}</sup>}
+  </Fi>
+);
+const V12 = (s) => (
+  <Fi>
+    V<sub>{s}</sub>
+  </Fi>
+);
+const S12 = (s) => (
+  <Fi>
+    S<sub>{s}</sub>
+  </Fi>
+);
+const rho = <Fi>ρ</Fi>;
+const B12 = <Fi>B</Fi>;
+const EBIT12 = <Fi>EBIT</Fi>;
+const t12 = <Fi>t</Fi>;
+const fr12 = (n, d) => <FFrac n={n} d={d} />;
+const BS12 = fr12(B12, S12("L"));
+const BV12 = fr12(B12, V12("L"));
+const SV12 = fr12(S12("L"), V12("L"));
+const F12_BOXT = { ...F_MATH, fontStyle: "normal", fontSize: 12.5, padding: "4px 8px", textAlign: "center", border: "1px solid #3A424C" };
+/* 그림용 작은 재무상태표 */
+const BS12box = (title, left, right) => (
+  <div style={{ display: "inline-block", minWidth: 150, margin: "0 10px", verticalAlign: "top", ...F_MATH, fontStyle: "normal", fontSize: 12.5 }}>
+    <div style={{ textAlign: "center", borderBottom: "1px solid #8A8F98", paddingBottom: 2 }}>{title}</div>
+    <div style={{ display: "flex" }}>
+      <div style={{ flex: 1, borderRight: "1px solid #8A8F98", padding: "4px 8px", textAlign: "center" }}>{left}</div>
+      <div style={{ flex: 1, padding: "4px 8px", textAlign: "center" }}>{right}</div>
+    </div>
+  </div>
+);
+
+/* ---------- 제1절 MM(1958)의 자본구조이론 ---------- */
+function Fin12Mm58Content({ crumbItems }) {
+  const ACCENT = F_ACC;
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F12_EYE} title={F12_TITLE("제1절 MM(1958)의 자본구조이론")} />
+        <div style={{ ...F_P, marginBottom: 10 }}>
+          <Fi>Modigliani</Fi>와 <Fi>Miller</Fi>(이하 <Fi>MM</Fi>)는 세금이 없는 완전자본시장의 가정하에 자본구조의 변화가 기업가치에 미치는 영향이 없음을 주장하였다.
+        </div>
+
+        <ContentBox accent={ACCENT} label="1. MM의 자본구조이론의 가정">
+          <div style={F_P}>
+            ① {fy("완전자본시장(perfect capital market)을 가정하므로 거래비용이나 세금과 같은 거래마찰적 요")}인이 없으며, 정보가 아무런 제한 없이 이용 가능하다.
+            <br />② 기업은 주식과 채권만 발행하며, 채{fy(<>권은 무위험채권({k12("d")} = <Fi>R<sub>f</sub></Fi>)이며 영구채권이다</>)}.
+            <br />③ 기업가치와 자기자본비용의 관계를 분석하기 위해 현금흐름은 가장 단순한 형태인 무성장 영구현금흐름으로 가정한다. ➡ {fy(<><Fi>FCFF</Fi> = {EBIT12}(1 − {t12})</>)}
+            <br />④ 개인투자자는 기업과 동일한 이자율로 차입 또는 대출이 가능하다.
+            <br />⑤ 기업은 {fy("영업위험이 동일한 동질적 위험집단(homogeneous risk class)으로 구분 가능하다")}. 즉, 영업위험이 동일하면서 자본구조만 다른 기업들이 하나의 위험집단에 속한다.
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="2. MM의 제1명제">
+          <div style={F_P}>{fy(c12(F_BL, <>기업의 가치는 그 기업의 자본구조와 무관하며, 동일한 영업위험을 부담하는 기업집단의 가중평균자본비용은 서로 다르지 않으며 단 하나의 자본비용({rho})이 존재한다.</>))}</div>
+          <div style={F_EQ}>➡ {fy(c12(F_RD, <>{k12("0", "L")} = {k12("0", "U")}</>))} ➡ {fy(c12(F_RD, <>{EBIT12}가 동일한 경우 {V12("L")} = {V12("U")}</>))}</div>
+          <div style={F_P}>
+            <b>(1) 자가레버리지와 차익거래</b>
+            <br />① {fy("개인과 기업이 동일한 이자율로 차입과 대출이 가능한 시장에서 개인차입에 의한 자가레버리지(home−made leverage)로 기업차입을 대신할 수 있다고 주장하였다.")}
+            <br />
+            &nbsp;&nbsp;❶ 동일한 사업을 하여 영업위험 및 영업이익(<Fi>EBIT</Fi>)이 동일하지만 단지 자본구조만 다른 <Fi>U</Fi>기업(Unlevered firm)과 <Fi>L</Fi>기업(Levered firm)이 있다고 가정한다.
+            <br />
+            &nbsp;&nbsp;❷ 투자자가 <Fi>L</Fi>기업의 주식을 매입하는 경우 기업의 이자비용으로 인하여 재무레버리지 효과가 발생한다.
+            <br />
+            &nbsp;&nbsp;❸ 투자자가 <Fi>U</Fi>기업의 주식을 매입하면서 <Fi>L</Fi>기업이 발행한 부채만큼 개인차입하는 경우 주식자체에서는 재무레버리지 효과가 없으나 개인차입으로 인한 재무레버리지 효과가 발생한다.
+            <br />
+            &nbsp;&nbsp;❹ 기업이 채권자로부터 차입하는 조건과 개인이 채권자로부터 차입하는 조건에 아무런 차이가 없다면 두 전략의 경제적 실질은 전혀 차이가 없다. {fy(<>결국 투자자가 <Fi>L</Fi>기업의 주식을 매입하는 전략과 <Fi>U</Fi>기업의 주식을 매입하면서 개인차입하는 전략의 연간 현금흐름의 크기와 위험이 완벽히 동일하므로 두 전략의 현재가치는 동일해야 한다</>)}.
+            <br />
+            &nbsp;&nbsp;❺ 만약 두 전략의 현재가치가 다른 경우라면 차익거래가 발생할 수 있으며, 이러한 차익거래를 통해 두 전략의 현재가치는 다시 동일한 수준이 되어 균형상태를 유지한다.
+            <br />② {fy("자본구조만 다른 기업의 가치는 차이가 없으므로, 자본구조의 변경은 기업가치에 아무런 도움이 되지 않는다")}.
+          </div>
+          <FFig title="• 그림 01  자가레버리지" minWidth={640}>
+            <table style={{ ...F_TBL, tableLayout: "fixed" }}>
+              <thead>
+                <tr>
+                  <th style={F_TH}></th>
+                  <th style={F_TH}>(a) firm−made leverage : 부채기업(<Fi>L</Fi>)</th>
+                  <th style={F_TH}>(b) home−made leverage : 무부채기업(<Fi>U</Fi>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style={F_TDC}>자금조달시점</td>
+                  <td style={F_TDC}>
+                    {BS12box(<Fi>BS</Fi>, "", <>{c12(F_GR, <><Fi>B</Fi> 5</>)}<br />{c12(F_BL, <><Fi>S</Fi> 5</>)}</>)}
+                    <div style={{ fontSize: 12 }}>{c12(F_GR, "채권자 5")} · {c12(F_BL, "주주 5")} → 기업</div>
+                  </td>
+                  <td style={F_TDC}>
+                    {BS12box(<Fi>BS</Fi>, "", c12(F_BL, <><Fi>S</Fi> 10</>))}
+                    <div style={{ fontSize: 12 }}>{c12(F_GR, "채권자 5")} → 주주(개인차입) → {c12(F_BL, "주주 5 + 5")} → 기업</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td style={F_TDC}>
+                    조달대가지급
+                    <br />
+                    <span style={{ ...F_MATH }}>EBIT = 2, I = 0.5</span>
+                  </td>
+                  <td style={F_TDC}>
+                    기업 → {c12(F_GR, "채권자 0.5")} · {c12(F_BL, "주주 2 − 0.5")}
+                  </td>
+                  <td style={F_TDC}>
+                    기업 → {c12(F_BL, "주주 2")} → {c12(F_GR, "채권자 0.5")}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </FFig>
+          <FFig title="• 그림 02  MM58 1명제" minWidth={560}>
+            <div style={{ textAlign: "center" }}>
+              {BS12box(<><Fi>U</Fi>기업 <Fi>BS</Fi></>, c12(F_OR, V12("U")), c12(F_BL, S12("U")))}
+              <span style={{ color: F_OR }}>=</span>
+              {BS12box(<><Fi>L</Fi>기업 <Fi>BS</Fi></>, c12(F_OR, V12("L")), <>{c12(F_GR, B12)}<br />{c12(F_BL, S12("L"))}</>)}
+            </div>
+            <table style={{ ...F_TBL, width: "auto", margin: "10px auto" }}>
+              <thead>
+                <tr>
+                  <th style={F_TH}>구분</th>
+                  <th style={F_TH}><Fi>CF<sub>0</sub></Fi></th>
+                  <th style={F_TH}><Fi>CF<sub>t</sub></Fi></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style={F_TDC}><Fi>L</Fi>주식 매입</td>
+                  <td style={{ ...F_TDC, border: `1px solid ${F_RD}` }}>−{S12("L")}</td>
+                  <td style={{ ...F_TDC, border: `1px solid ${F_BL}` }}>+<Fi>EBIT</Fi> &nbsp; −<Fi>I</Fi></td>
+                </tr>
+                <tr>
+                  <td style={F_TDC}><Fi>U</Fi>주식 매입<br />(개인)차입</td>
+                  <td style={{ ...F_TDC, border: `1px solid ${F_RD}` }}>−{S12("U")}<br />+{B12}</td>
+                  <td style={{ ...F_TDC, border: `1px solid ${F_BL}` }}>+<Fi>EBIT</Fi><br />−<Fi>I</Fi></td>
+                </tr>
+              </tbody>
+            </table>
+            <div style={{ ...F_P, ...F_MATH, fontStyle: "normal", textAlign: "center" }}>
+              ➡ +{S12("L")} = +{S12("U")} − {B12}
+              <br />
+              {c12(F_OR, <>➡ +{S12("L")} + {B12} = +{S12("U")}</>)}
+              <br />
+              {c12(F_OR, <>➡ {V12("L")} = {V12("U")}</>)}
+            </div>
+          </FFig>
+          <div style={F_P}>
+            <b>(2) 동질적 위험집단과 가중평균자본비용</b>
+            <br />① 자본구조 변경이 기업가치와 가중평균자본비용에 미치는 영향이 없으므로 영업위험이 동일한 기업들은 자본구조가 달라도 동일한 가중평균자본비용을 부담한다.
+            <br />② {fy(<>자본화율(capitalization rate, {rho}): 자본구조와 관계없이 동질적 기업집단에 공통적으로 적용되는 자본비용 ➡ 무위험이자율에 영업위험프리미엄만 반영된 할인율</>)}
+            <br />③ 무부채기업의 가중평균자본비용은 자기자본비용과 동일하며, 주주는 영업위험만을 부담하므로 영업위험에 대한 위험프리미엄(<Fi>BRP</Fi>; business risk premium)만을 요구한다.
+          </div>
+          <div style={F_EQ}>• {fy(c12(F_RD, <>{k12("0", "U")} = {k12("e", "U")} = <Fi>R<sub>f</sub></Fi> + <Fi>BRP</Fi> = {rho}</>))}</div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="3. MM의 제2명제">
+          <div style={F_P}>{fy(c12(F_BL, <>부채사용기업의 자기자본비용은 무부채기업의 자기자본비용에 재무위험프리미엄을 더한 것이며, 재무위험프리미엄은 부채비율(<Fi>B</Fi>/<Fi>S</Fi>)에 비례하여 증가한다.</>))}</div>
+          <div style={F_EQ}>➡ {fy(c12(F_RD, <>{k12("e", "L")} = {rho} + ({rho} − {k12("d")}){BS12}</>))}</div>
+          <div style={F_P}>① 자본구조가 다른 기업이라고 하더라도 가중평균자본비용은 동일하므로 이점을 이용하여 부채기업의 자기자본비용을 도출할 수 있다.</div>
+          <div style={F_EQ}>
+            • {k12("0", "U")} = {k12("0", "L")}
+            <br />
+            ➡ {k12("e", "U")} = {k12("e", "L")}{fr12(S12("L"), <>{S12("L")} + {B12}</>)} + {k12("d")}{fr12(B12, <>{S12("L")} + {B12}</>)} &nbsp;&nbsp;<span style={F_NOTE}>∵ {k12("0", "U")} = {k12("e", "U")}, {k12("0", "L")} = {k12("e", "L")}{SV12} + {k12("d")}{BV12}, {V12("L")} = {S12("L")} + {B12}</span>
+            <br />
+            ➡ {k12("e", "L")} = {k12("e", "U")} + ({k12("e", "U")} − {k12("d")}){BS12}
+            <br />
+            ➡ {k12("e", "L")} = {c12(F_RD, <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", verticalAlign: "middle" }}><span style={{ textDecoration: "underline wavy", textDecorationColor: F_OR }}>{rho}</span><span style={{ fontSize: 10.5 }}>R<sub>f</sub> + BRP</span></span>)} + {c12(F_RD, <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", verticalAlign: "middle" }}><span style={{ textDecoration: "underline wavy", textDecorationColor: F_OR }}>({rho} − {k12("d")}){BS12}</span><span style={{ fontSize: 10.5 }}>FRP</span></span>)}
+          </div>
+          <div style={F_P}>
+            ② {fy(<>부채기업의 주주는 영업위험에 추가하여 재무위험을 부담하므로 부채기업의 자기자본비용은 영업위험프리미엄(<Fi>BRP</Fi>)에 재무위험프리미엄(<Fi>FRP</Fi>; financial risk premium)을 추가로 반영하여 결정되는 것이다</>)}.
+            <br />③ 재무위험프리미엄은 기업의 부채비율(<Fi>B</Fi>/<Fi>S</Fi>)이 증가함에 따라 비례적으로 커진다.
+            <br />④ 부채를 일정수준이상 사용하는 경우 채무불이행 가능성이 존재할 수 있으며, 이러한 위험은 타인자본비용을 증가시키는 요인이 되는데 무위험이자율보다도 높은 이자율을 지급하는 위험부채인 경우에도 <Fi>MM</Fi>모형은 성립한다.
+            <br />⑤ 타인자본비용이 상승하는 경우 부채비율 증가에 따른 자기자본비용의 상승률이 감소하게 된다. ➡ {fy("기업의 전체 위험을 주주와 채권자가 나눠 부담하는 것이며, 채권자가 기업의 위험 중 일부를 부담하여 타인자본비용이 상승하면 그만큼 주주의 위험부담이 감소함을 의미")}한다.
+            <br />⑥ 자본구조의 변화는 영업위험이 주주와 채권자에게 어떻게 구분되어 귀속되는가의 문제일 뿐 {fy("투자자 전체가 부담해야 할 영업위험의 크기는 아무런 변화가 없으므로, 자본구조의 변화는 가중평균자본비용에 미치는 영향이 없다")}.
+          </div>
+          <FFig title="• 그림 03  MM58 2명제" minWidth={560}>
+            <div style={{ textAlign: "center" }}>
+              {BS12box(<><Fi>U</Fi>기업 <Fi>BS</Fi></>, c12(F_OR, V12("U")), c12(F_BL, S12("U")))}
+              <span style={{ color: F_OR }}>=</span>
+              {BS12box(<><Fi>L</Fi>기업 <Fi>BS</Fi></>, c12(F_OR, V12("L")), <>{c12(F_GR, B12)}<br />{c12(F_BL, S12("L"))}</>)}
+            </div>
+            <table style={{ ...F_TBL, width: "auto", margin: "10px auto" }}>
+              <tbody>
+                <tr>
+                  <td style={{ ...F_TDC, border: 0 }}>{V12("U")} = {fr12(EBIT12, k12("0", "U"))}</td>
+                  <td style={{ ...F_TDC, border: 0, color: "#C7C2B4" }}>{c12("#8B6BB5", "=")} (<Fi>EBIT</Fi> 동일) · {c12(F_RD, <>= {rho} =</>)}</td>
+                  <td style={{ ...F_TDC, border: 0 }}>{V12("L")} = {fr12(EBIT12, k12("0", "L"))}</td>
+                </tr>
+                <tr>
+                  <td style={{ ...F_TDC, border: 0 }}>{k12("0", "U")} = {k12("e", "U")}</td>
+                  <td style={{ ...F_TDC, border: 0 }}></td>
+                  <td style={{ ...F_TDC, border: 0 }}>{k12("0", "L")} = {k12("e", "L")}{SV12} + {k12("d")}{BV12}</td>
+                </tr>
+                <tr>
+                  <td style={{ ...F_TDC, border: 0 }}>{k12("e", "U")} = <Fi>R<sub>f</sub></Fi> + <Fi>BRP</Fi><br />{c12(F_BL, rho)}</td>
+                  <td style={{ ...F_TDC, border: 0 }}></td>
+                  <td style={{ ...F_TDC, border: 0 }}>{k12("e", "L")} = <Fi>R<sub>f</sub></Fi> + <Fi>BRP</Fi> + <Fi>FRP</Fi><br />{c12(F_BL, rho)} &nbsp;{c12(F_GR, <>+({rho} − {k12("d")}){BS12}</>)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </FFig>
+          <FFig title="• 그림 04  MM58 자본비용과 기업가치" minWidth={520}>
+            <FGRow>
+              <FG w={250} h={180} xl="B/S" yl="" ox={false} items={[
+                { t: "line", pts: [[0, 5.2], [8.5, 9.2]], c: F_BL, label: "ke^L" },
+                { t: "line", pts: [[0, 5.2], [8.5, 5.2]], c: F_RD, label: "k0^L" },
+                { t: "line", pts: [[0, 2.6], [8.5, 2.6]], c: F_GR, label: "kd" },
+                { t: "line", pts: [[4.3, 0], [4.3, 7.2]], c: F_OR, dash: true },
+                { t: "txt", x: 4.5, y: 6.3, s: "FRP=(ρ−kd)B/S", c: F_OR, size: 9.5 },
+                { t: "txt", x: 4.5, y: 3.8, s: "BRP", c: F_OR, size: 9.5 },
+                { t: "yt", y: 5.2, s: "ρ", line: false },
+                { t: "yt", y: 2.6, s: "Rf", line: false },
+              ]} />
+              <FG w={250} h={180} xl="B/S" yl="" ox={false} items={[
+                { t: "line", pts: [[0, 5], [8.5, 5]], c: F_RD, label: "VL" },
+                { t: "yt", y: 5, s: "VU", line: false },
+              ]} />
+            </FGRow>
+            <div style={{ ...F_NOTE, textAlign: "center" }}>(a) 자본비용 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (b) 기업가치</div>
+          </FFig>
+          <FFig title="• 그림 05  MM58 무위험부채 vs 위험부채" minWidth={520}>
+            <FGRow>
+              <FG w={250} h={180} xl="B/S" yl="" ox={false} items={[
+                { t: "line", pts: [[0, 5.2], [8.5, 9.2]], c: F_BL, label: "ke^L" },
+                { t: "line", pts: [[0, 5.2], [8.5, 5.2]], c: F_RD, label: "k0^L" },
+                { t: "line", pts: [[0, 2.6], [8.5, 2.6]], c: F_GR, label: "kd" },
+                { t: "yt", y: 5.2, s: "ρ", line: false },
+                { t: "yt", y: 2.6, s: "Rf", line: false },
+              ]} />
+              <FG w={250} h={180} xl="B/S" yl="" ox={false} items={[
+                { t: "area", pts: [[0, 0], [4.5, 0], [4.5, 1.6], [0, 1.6]], c: "rgba(230,200,70,0.15)" },
+                { t: "area", pts: [[4.5, 0], [8.5, 0], [8.5, 1.6], [4.5, 1.6]], c: "rgba(200,120,180,0.15)" },
+                { t: "fn", f: (x) => 5.2 + 0.62 * x - 0.022 * x * x, from: 0, to: 8.5, c: F_BL, label: "ke^L" },
+                { t: "line", pts: [[0, 5.2], [8.5, 5.2]], c: F_RD, label: "k0^L" },
+                { t: "fn", f: (x) => 2.6 + (x > 4.5 ? 0.11 * (x - 4.5) * (x - 4.5) : 0), from: 0, to: 8.5, c: F_GR, label: "kd" },
+                { t: "txt", x: 0.4, y: 0.5, s: "무위험부채", c: "#E3CF7A", size: 9.5 },
+                { t: "txt", x: 4.9, y: 0.5, s: "위험부채", c: "#D9A3C9", size: 9.5 },
+                { t: "yt", y: 5.2, s: "ρ", line: false },
+                { t: "yt", y: 2.6, s: "Rf", line: false },
+              ]} />
+            </FGRow>
+            <div style={{ ...F_NOTE, textAlign: "center" }}>(a) 무위험부채 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (b) 위험부채 — 위험부채 구간에서 <Fi>k<sub>d</sub></Fi>가 오르면 <Fi>k<sub>e</sub><sup>L</sup></Fi> 상승률이 줄어든다</div>
+          </FFig>
+          <FFig title="• 그림 06  MM58에서의 위험부담" minWidth={640}>
+            <div style={{ ...F_P, ...F_MATH, fontStyle: "normal" }}>
+              <Fi>EBIT</Fi> = 10,000, {rho} = 10%, {B12} = 50,000, {k12("d")} = 5%, <Fi>B</Fi>/<Fi>S</Fi> = 100%
+            </div>
+            <table style={{ ...F_TBL, tableLayout: "fixed" }}>
+              <thead>
+                <tr>
+                  <th style={F_TH}></th>
+                  <th style={F_TH}>위험(<Fi>BR</Fi>) 부담</th>
+                  <th style={F_TH}><Fi>CF</Fi></th>
+                  <th style={F_TH}><Fi>V</Fi></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style={F_TDC}><Fi>U</Fi>기업<br /><Fi>EBIT</Fi> = 10,000<br />{c12(F_RD, "BR : 30,000 (1원당 3)")}</td>
+                  <td style={F_TDC}>{c12(F_BL, "주주 BR : 30,000 (1원당 3)")}</td>
+                  <td style={F_TDC}><Fi>CF<sub>S</sub></Fi> = 10,000</td>
+                  <td style={F_TDC}>{S12("U")} = 100,000 = {V12("U")}</td>
+                </tr>
+                <tr>
+                  <td style={F_TDC} rowSpan={2}><Fi>L</Fi>기업<br /><Fi>EBIT</Fi> = 10,000<br />{c12(F_RD, "BR : 30,000 (1원당 3)")}</td>
+                  <td style={F_TDC}>
+                    {c12(F_GR, <>채권자 : {k12("d")} = <Fi>R<sub>f</sub></Fi> → <Fi>BR</Fi> = 0 (1원당 0)</>)}
+                    <br />
+                    {c12(F_OR, <>{k12("d")} &gt; <Fi>R<sub>f</sub></Fi> → <Fi>BR</Fi> = 3,750 (1원당 1.5)</>)}
+                  </td>
+                  <td style={F_TDC}><Fi>CF<sub>B</sub></Fi> = 2,500 &nbsp;({k12("d")} = 5%)</td>
+                  <td style={F_TDC}>{B12} = 50,000</td>
+                </tr>
+                <tr>
+                  <td style={F_TDC}>
+                    {c12(F_BL, <>주주 : <Fi>BR</Fi> = 30,000 (1원당 4) ➡ <Fi>FR</Fi> = 4 − 3 = 1</>)}
+                    <br />
+                    {c12(F_RD, <>위험부채면 <Fi>BR</Fi> = 26,250 (1원당 3.5) ➡ <Fi>FR</Fi> = 3.5 − 3 = 0.5</>)}
+                  </td>
+                  <td style={F_TDC}><Fi>CF<sub>S</sub></Fi> = 7,500</td>
+                  <td style={F_TDC}>{S12("L")} = 50,000 &nbsp;({V12("L")} = 100,000)</td>
+                </tr>
+              </tbody>
+            </table>
+            <div style={{ ...F_NOTE, textAlign: "center", marginTop: 4 }}><Fi>EBIT</Fi> = 10,000을 {rho} = 10%로 할인 → <Fi>V</Fi> = 100,000 → {V12("U")} = {V12("L")}</div>
+          </FFig>
+          <div style={F_SCROLL}>
+            <table style={{ ...F_TBL, minWidth: 600 }}>
+              <thead>
+                <tr>
+                  <th style={F_TH}><Fi>MM58</Fi></th>
+                  <th style={F_TH}>무부채기업(<Fi>U</Fi>)</th>
+                  <th style={F_TH}>부채기업(<Fi>L</Fi>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style={F_TDC}>기업가치<br />(<Fi>V</Fi>)</td>
+                  <td style={F_TDC}>{V12("U")} = {fr12(EBIT12, k12("0", "U"))} &nbsp;단, {k12("0", "U")} = {k12("e", "U")} = {rho}</td>
+                  <td style={F_TDC}>{V12("L")} = {fr12(EBIT12, k12("0", "L"))} = {V12("U")} &nbsp;단, {k12("0", "L")} = {k12("e", "L")}{SV12} + {k12("d")}{BV12} = {rho}</td>
+                </tr>
+                <tr>
+                  <td style={F_TDC}>자기자본가치<br />(<Fi>S</Fi>)</td>
+                  <td style={F_TDC}>{S12("U")} = {fr12(EBIT12, k12("e", "U"))} &nbsp;단, {k12("e", "U")} = {rho}</td>
+                  <td style={F_TDC}>{S12("L")} = {fr12(<>{EBIT12} − <Fi>I</Fi></>, k12("e", "L"))} &nbsp;단, {k12("e", "L")} = {rho} + ({rho} − {k12("d")}){BS12}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label={<>4. MM의 제3명제 &nbsp;<FMe>✕ (강의노트에 크게 X 표시)</FMe></>}>
+          <div style={{ opacity: 0.72 }}>
+            <div style={F_P}>{c12(F_BL, "투자안 의사결정에 사용되는 적절한 할인율은 기업의 자본조달방법과 무관하게 결정되며, 기업의 자본조달에 관한 의사결정과 투자안에 대한 의사결정은 무관하게 이루어진다.")}</div>
+            <div style={{ ...F_P, border: "1px solid #3A424C", borderRadius: 6, padding: "6px 10px" }}>
+              <b>• 사례 01 &nbsp;MM58 3명제</b>
+              <br />A기업의 연간 영업이익은 1,375원으로 영구히 성장이 없다. A기업은 무부채기업이고, 총 100주의 보통주가 유통중이며, 자본비용은 12.5%이다. A기업은 3,000원을 투자하면 연간 800원의 추가적 영업이익을 영구히 얻을 수 있는 투자안을 가지고 있으며, 신규투자안은 기존기업보다 더 위험하여 투자안의 자본비용은 20%이다.
+            </div>
+            <div style={F_EQ}>
+              ① 투자 전 : {V12("U")} = <FFrac n={EBIT12} d={<>{k12("0", "U")} = {k12("e", "U")} = {rho}</>} /> = <FFrac n="1,375" d="12.5%" /> = 11,000원 = {S12("U")}, &nbsp;<Fi>P<sub>0</sub></Fi> = <FFrac n="11,000원" d="100주" /> = 110원
+              <br />② 투자 공시 후 : 투자안 <Fi>NPV</Fi> = <FFrac n={EBIT12} d={<>{c12(F_RD, <>{rho}<sub>투자안</sub></>)}</>} /> − <Fi>IC</Fi> = <FFrac n="800" d="20%" /> − 3,000 = 1,000원 → {V12("U")} = 11,000 + 1,000 = 12,000원, &nbsp;<Fi>P<sub>0</sub></Fi> = <FFrac n="(11,000 + 1,000)원" d="100주" /> = 120원
+            </div>
+            <div style={F_SCROLL}>
+              <table style={{ ...F_TBL, minWidth: 620 }}>
+                <thead>
+                  <tr>
+                    <th style={F_TH}>투자자금 조달</th>
+                    <th style={F_TH}>③ 투자 후 (발행주식수)</th>
+                    <th style={F_TH}>투자안 자기자본비용 · <Fi>WACC</Fi></th>
+                    <th style={F_TH}>투자 후 주가</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style={F_TDC}>(1) 전액 주식</td>
+                    <td style={F_TDC}><Fi>n</Fi> = <FFrac n="3,000원" d="120원" /> = 25주</td>
+                    <td style={F_TDC}>20%</td>
+                    <td style={F_TDC}><FFrac n="(11,000 + 3,000 + 1,000)원" d="(100 + 25)주" /> = 120원</td>
+                  </tr>
+                  <tr>
+                    <td style={F_TDC}>(2) 1,500 부채(5% 무위험) + 1,500 주식</td>
+                    <td style={F_TDC}><Fi>n</Fi> = <FFrac n="1,500원" d="120원" /> = 12.5주</td>
+                    <td style={F_TDC}>
+                      {k12("e", "투자안")} = 20% + (20% − 5%) <FFrac n="1,500" d="2,500" /> = 29%
+                      <br />
+                      {k12("0", "투자안")} = 29% × <FFrac n="2,500" d="4,000" /> + 5% × <FFrac n="1,500" d="4,000" /> = 20%
+                    </td>
+                    <td style={F_TDC}><FFrac n="(11,000 + 1,500 + 1,000)원" d="(100 + 12.5)주" /> = 120원</td>
+                  </tr>
+                  <tr>
+                    <td style={F_TDC}>(3) 전액 부채</td>
+                    <td style={F_TDC}>주식 발행 없음 (100주)</td>
+                    <td style={F_TDC}>
+                      {k12("e", "투자안")} = 20% + (20% − 5%) <FFrac n="3,000" d="1,000" /> = 65%
+                      <br />
+                      {k12("0", "투자안")} = 65% × <FFrac n="1,000" d="4,000" /> + 5% × <FFrac n="3,000" d="4,000" /> = 20%
+                    </td>
+                    <td style={F_TDC}><FFrac n="(11,000 + 1,000)원" d="100주" /> = 120원</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div style={F_P}>
+              • 투자안 <Fi>V</Fi> = <FFrac n={EBIT12} d={c12(F_RD, <>{rho}<sub>투자안</sub></>)} /> = 4,000원 ➡ 타인자본(<Fi>B</Fi>) + 자기자본(<Fi>S</Fi>) + <Fi>NPV</Fi>(<Fi>S</Fi>) 1,000으로 분류. 재무위험으로 자기자본비용이 증가하더라도 가중평균자본비용은 아무런 변화가 없으며, 투자안의 가중평균자본비용으로 평가해도 투자안 <Fi>V</Fi> = <FFrac n="800" d="20%" /> = 4,000원으로 동일 → 조달방법과 무관하게 주가 120원.
+            </div>
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="5. MM이론에 대한 비판">
+          <div style={F_P}>
+            ① 현실적으로 법인세가 존재한다.
+            <br />② 파산비용, 대리비용, 정보의 비대칭성 등과 같은 시장불완전 요소를 고려하지 못하였다.
+            <br />③ 개인과 기업의 차입능력은 현실적으로 다르므로, 기업의 레버리지(firm−made leverage)를 개인의 자가레버리지(home−made leverage)로 완벽히 대체할 수 없다.
+            <br />④ 현실적으로 거래비용 등의 거래마찰적 요인으로 차익거래 동기가 작을 수 있다.
+          </div>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin12-mm58" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제2절 MM(1963)의 수정자본구조이론 — 1. 수정 제1명제 · 2. 수정 제2명제 ---------- */
+function Fin12Mm63Content({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const Bt = <><Fi>B</Fi><Fi>t</Fi></>;
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F12_EYE} title={<>제2절 MM(1963)의 수정자본구조이론 <span style={{ color: CRITICAL_COLOR, fontSize: "0.8em" }}>★★★</span></>} />
+        <div style={{ ...F_P, marginBottom: 10 }}>
+          <Fi>MM</Fi>은 법인세가 존재할 때 기업이 차입하는 경우에는 이자비용이 법인세를 감소시키는 효과가 존재하나, 개인이 차입하는 자가레버리지를 이용하는 경우에는 세금감소효과가 존재하지 않아 {fy("부채기업과 무부채기업의 가치는 이러한 이자비용의 세금감소효과만큼 차이가 발생")}한다는 것으로 1958년의 연구를 일부 수정하였다.
+        </div>
+
+        <ContentBox accent={ACCENT} label="1. MM의 수정 제1명제">
+          <div style={F_P}>{fy(c12(F_BL, <>법인세를 고려하는 경우 부채사용기업의 가치는 무부채기업의 가치보다 이자비용 절세효과의 현재가치(<Fi>Bt</Fi>)만큼 더 크다.</>))}</div>
+          <div style={F_EQ}>➡ {fy(c12(F_RD, <>{V12("L")} = {V12("U")} + {Bt}</>))}</div>
+          <div style={F_P}>
+            <b>(1) 법인세와 수정 제1명제의 관계</b>
+            <br />① 법인세는 기업이 벌어들인 소득에 대해서 과세하는 세금인데, 이자비용을 제외한 나머지 소득에 대해서 과세하므로 실질적으로 법인세는 주주의 소득에 대해서 과세되는 세금이다.
+            <br />② 기업이 부채를 적게 사용하면 영업이익 중 주주에게 귀속되는 소득이 많아져 그만큼 더 많은 법인세를 지급해야 한다.
+            <br />③ 기업이 부채를 많이 사용하면 채권자에게 지급하는 이자가 증가하여 주주에게 귀속되는 소득은 줄어 법인세 지급액이 감소한다.
+            <br />④ {fy("기업의 가치는 부채가치와 자기자본가치를 합한 것으로 채권자와 주주가 아닌 정부에게 지급하는 법인세가 늘어날수록 기업의 가치는 감소하게 되며, 정부에게 지급하는 법인세가 감소할수록 기업의 가치는 증가하게 된다.")}
+            <br />
+            <br />
+            <b>(2) 자가레버리지와 차익거래</b>
+            <br />① 법인세가 존재할 때 개인차입에 의한 자가레버리지(home−made leverage)가 기업차입에 의한 레버리지(firm−made leverage)와 이자비용 절세효과만큼의 차이가 발생하는 것을 보임으로써, 부채사용기업의 가치가 무부채기업의 가치보다 이자비용 절세효과의 가치(<Fi>VTS</Fi>)만큼 더 큼을 무위험차익거래의 논리를 통하여 증명하였다.
+            <br />
+            &nbsp;&nbsp;❶ 동일한 사업을 하여 영업위험 및 영업이익(<Fi>EBIT</Fi>)이 동일하지만 단지 자본구조만 다른 <Fi>U</Fi>기업(Unlevered firm)과 <Fi>L</Fi>기업(Levered firm)이 있다고 가정한다.
+            <br />
+            &nbsp;&nbsp;❷ 투자자가 <Fi>L</Fi>기업의 주식을 매입하는 경우 기업의 이자비용으로 인하여 재무레버리지 효과가 발생한다. 또한 이자비용은 법인세를 감소시키며 이러한 이자비용 절세효과는 주주에게 귀속된다.
+            <br />
+            &nbsp;&nbsp;❸ 투자자가 <Fi>U</Fi>기업의 주식을 매입하면서 <Fi>L</Fi>기업이 발행한 부채만큼 개인차입하는 경우 주식자체에서는 재무레버리지 효과가 없으나 개인차입으로 인한 재무레버리지 효과가 발생한다. 그러나 이자비용에 따른 절세효과는 발생하지 않는다.
+            <br />
+            &nbsp;&nbsp;❹ {fy(<>투자자가 <Fi>L</Fi>기업의 주식을 매입하는 전략과 <Fi>U</Fi>기업의 주식을 매입하면서 개인차입하는 전략의 연간 현금흐름은 이자비용의 절세효과인 <Fi>It</Fi>만큼 차이가 발생하며, <Fi>It</Fi>의 현재가치인 레버리지이득만큼 차이가 발생한다.</>)}
+          </div>
+          <FFig title="• 그림 07  MM63 1명제" minWidth={600}>
+            <div style={{ textAlign: "center" }}>
+              {BS12box(<><Fi>U</Fi>기업 <Fi>BS</Fi></>, c12(F_OR, V12("U")), c12(F_BL, S12("U")))}
+              <span style={{ color: F_OR }}>+ {Bt} →</span>
+              {BS12box(<><Fi>L</Fi>기업 <Fi>BS</Fi></>, c12(F_OR, V12("L")), <>{c12(F_GR, B12)}<br />{c12(F_BL, S12("L"))}</>)}
+            </div>
+            <table style={{ ...F_TBL, width: "auto", margin: "10px auto" }}>
+              <thead>
+                <tr>
+                  <th style={F_TH}>구분</th>
+                  <th style={F_TH}><Fi>CF<sub>0</sub></Fi></th>
+                  <th style={F_TH} colSpan={2}><Fi>CF<sub>t</sub></Fi></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style={F_TDC}><Fi>L</Fi>주식 매입</td>
+                  <td style={{ ...F_TDC, border: `1px solid ${F_RD}` }}>−{S12("L")}</td>
+                  <td style={{ ...F_TDC, border: `1px solid ${F_BL}` }}>+<Fi>EBIT</Fi>(1 − <Fi>t</Fi>)</td>
+                  <td style={{ ...F_TDC, border: `1px solid ${F_BL}` }}>−<Fi>I</Fi>(1 − <Fi>t</Fi>) {c12(F_OR, <>= −<Fi>I</Fi> + <Fi>It</Fi></>)}</td>
+                </tr>
+                <tr>
+                  <td style={F_TDC}><Fi>U</Fi>주식 매입</td>
+                  <td style={{ ...F_TDC, border: `1px solid ${F_RD}` }}>−{S12("U")}</td>
+                  <td style={{ ...F_TDC, border: `1px solid ${F_BL}` }}>+<Fi>EBIT</Fi>(1 − <Fi>t</Fi>)</td>
+                  <td style={F_TDC}></td>
+                </tr>
+                <tr>
+                  <td style={{ ...F_TDC, border: `1px solid ${F_GR}` }}>(개인)차입</td>
+                  <td style={{ ...F_TDC, border: `1px solid ${F_RD}` }}>+{B12}</td>
+                  <td style={F_TDC}></td>
+                  <td style={{ ...F_TDC, border: `1px solid ${F_BL}` }}>−<Fi>I</Fi></td>
+                </tr>
+                <tr>
+                  <td style={{ ...F_TDC, border: `1px solid ${F_GR}` }}>합계</td>
+                  <td style={{ ...F_TDC, border: `1px solid ${F_RD}` }}>−{Bt}</td>
+                  <td style={F_TDC}>0</td>
+                  <td style={F_TDC}>+<Fi>It</Fi></td>
+                </tr>
+              </tbody>
+            </table>
+            <div style={{ display: "flex", gap: 24, justifyContent: "center", flexWrap: "wrap", ...F_MATH, fontStyle: "normal", fontSize: 12.5 }}>
+              <div>
+                {c12(F_GR, <>(개인)차입 = <Fi>B</Fi>(1 − <Fi>t</Fi>)</>)}
+                <br />➡ +{S12("L")} = +{S12("U")} − {B12} + {Bt}
+                <br />
+                {c12(F_OR, <>➡ +{S12("L")} + {B12} = +{S12("U")} + {Bt}</>)}
+                <br />
+                {c12(F_OR, <>➡ {V12("L")} = {V12("U")} + {Bt}</>)}
+              </div>
+              <div>
+                <Fi>I</Fi> —{k12("d")}→ <FFrac n={<Fi>I</Fi>} d={k12("d")} /> = {B12}
+                <br />
+                <Fi>It</Fi> —{k12("d")}→ <FFrac n={<Fi>It</Fi>} d={k12("d")} /> = {Bt}
+                <br />
+                {c12(F_RD, "➡ 이자비용 절세효과의 현가")}
+              </div>
+            </div>
+          </FFig>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="2. MM의 수정 제2명제">
+          <div style={F_P}>{fy(c12(F_BL, "법인세가 존재하는 경우 부채사용기업의 자기자본비용은 다음과 같다."))}</div>
+          <div style={F_EQ}>➡ {fy(c12(F_RD, <>{k12("e", "L")} = {rho} + ({rho} − {k12("d")})(1 − {t12}){BS12}</>))}</div>
+          <div style={F_P}>① <Fi>MM</Fi>수정 제2명제는 <Fi>MM</Fi>수정 제1명제를 이용하여 도출된다.</div>
+          <div style={F_EQ}>
+            • {V12("L")} = {V12("U")} + {Bt}
+            <br />➡ {S12("L")} + {B12} = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={k12("e", "U")} /> + {Bt} &nbsp;&nbsp;<span style={F_NOTE}>∵ {V12("L")} = {S12("L")} + {B12}, {V12("U")} = {S12("U")} = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={k12("e", "U")} /></span>
+            <br />➡ {"{"}{S12("L")} + {B12}(1 − {t12}){"}"}{k12("e", "U")} = {V12("L")}{k12("0", "L")} &nbsp;&nbsp;<span style={F_NOTE}>∵ {V12("L")} = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={k12("0", "L")} /> ➡ {EBIT12}(1 − {t12}) = {V12("L")}{k12("0", "L")}</span>
+            <br />➡ {"{"}{S12("L")} + {B12}(1 − {t12}){"}"}{k12("e", "U")} = {k12("e", "L")}{S12("L")} + {k12("d")}(1 − {t12}){B12} &nbsp;&nbsp;<span style={F_NOTE}>∵ {k12("0", "L")} = <FFrac n={<>{k12("e", "L")}{S12("L")} + {k12("d")}(1 − {t12}){B12}</>} d={V12("L")} /></span>
+            <br />➡ {k12("e", "L")} = <FFrac n={<>{"{"}{S12("L")} + {B12}(1 − {t12}){"}"}{k12("e", "U")} − {k12("d")}(1 − {t12}){B12}</>} d={S12("L")} />
+            <br />➡ {k12("e", "L")} = <FFrac n={<>{k12("e", "U")}{S12("L")} + ({k12("e", "U")} − {k12("d")})(1 − {t12}){B12}</>} d={S12("L")} />
+            <br />➡ {k12("e", "L")} = {k12("e", "U")} + ({k12("e", "U")} − {k12("d")})(1 − {t12}){BS12}
+            <br />➡ {k12("e", "L")} = {c12(F_RD, <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", verticalAlign: "middle" }}><span style={{ textDecoration: "underline wavy", textDecorationColor: F_OR }}>{rho}</span><span style={{ fontSize: 10.5 }}>R<sub>f</sub> + BRP</span></span>)} + {c12(F_RD, <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", verticalAlign: "middle" }}><span style={{ textDecoration: "underline wavy", textDecorationColor: F_OR }}>({rho} − {k12("d")})(1 − {t12}){BS12}</span><span style={{ fontSize: 10.5 }}>FRP</span></span>)}
+          </div>
+          <div style={F_P}>
+            ② {fy(<>부채기업의 주주는 영업위험에 추가하여 재무위험을 부담하므로 부채기업의 자기자본비용은 영업위험프리미엄(<Fi>BRP</Fi>)에 재무위험프리미엄(<Fi>FRP</Fi>)을 추가로 반영하지만 법인세로 인해서 재무위험이 감소하는 효과가 있다.</>)}
+            <br />
+            <span style={{ color: CRITICAL_COLOR }}>★</span> ③ {fy(<><Fi>MM</Fi>의 수정 제2명제를 이용하여 부채사용기업의 가중평균자본비용을 다음과 같이 구할 수 있다.</>)}
+          </div>
+          <div style={F_EQ}>
+            • {k12("0", "L")} = {k12("e", "L")}{SV12} + {k12("d")}(1 − {t12}){BV12}
+            <br />➡ {k12("0", "L")} = {"{"}{c12(F_BL, <>{k12("e", "U")} + ({k12("e", "U")} − {k12("d")})(1 − {t12}){BS12}</>)}{"}"}{SV12} + {k12("d")}(1 − {t12}){BV12}
+            <br />➡ {fy(k12("0", "L"))} = {k12("e", "U")}(1 − {t12}{BV12}) = {k12("0", "U")}(1 − {t12}{BV12}) ={" "}
+            <span style={{ border: `2px solid ${HL_YELLOW}`, borderRadius: 4, padding: "2px 8px" }}>{c12(F_RD, <>{rho}(1 − {t12}{BV12}) = {rho} − {rho}{t12}{BV12}</>)}</span>
+          </div>
+          <div style={F_EQ}>
+            • <FFrac n={B12} d={V12("L")} /> = 1 이라면 {k12("0", "L")} = {rho}(1 − {t12}{BV12}) = {rho}(1 − {t12} × 1) = {rho}(1 − {t12})
+            <br />
+            &nbsp;&nbsp;또는 {k12("0", "L")} = {k12("e", "L")} × 0 + {k12("d")}(1 − {t12}) × 1 = {k12("d")}(1 − {t12})
+            <br />
+            &nbsp;&nbsp;그러나 {rho}(1 − {t12}) ≠ {k12("d")}(1 − {t12}) &nbsp;&nbsp;&nbsp;{c12(F_RD, <>∵ {fy(<><Fi>R<sub>f</sub></Fi> = {k12("d")}</>)} ≠ {rho}</>)}
+          </div>
+          <div style={F_P}>• 기업에서 발생하는 모든 현금흐름이 채권자에게 귀속되면서 타인자본비용은 더이상 무위험이자율이 아니라 영업위험프리미엄이 더해진 자본화율({rho})이 된다. {fy("즉, 채권자가 영업위험을 부담하게 된다.")}</div>
+          <FFig title="• 그림 08  MM63 2명제" minWidth={600}>
+            <div style={{ textAlign: "center" }}>
+              {BS12box(<><Fi>U</Fi>기업 <Fi>BS</Fi></>, c12(F_OR, V12("U")), c12(F_BL, S12("U")))}
+              <span style={{ color: F_OR }}>+ {Bt} →</span>
+              {BS12box(<><Fi>L</Fi>기업 <Fi>BS</Fi></>, c12(F_OR, V12("L")), <>{c12(F_GR, B12)}<br />{c12(F_BL, S12("L"))}</>)}
+            </div>
+            <table style={{ ...F_TBL, width: "auto", margin: "10px auto" }}>
+              <tbody>
+                <tr>
+                  <td style={{ ...F_TDC, border: 0 }}>{V12("U")} = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={k12("0", "U")} /></td>
+                  <td style={{ ...F_TDC, border: 0 }}>{c12("#8B6BB5", "=")} &nbsp;{c12(F_OR, <>+{Bt} =</>)} &nbsp;{c12(F_RD, <>= {rho} ≠</>)}</td>
+                  <td style={{ ...F_TDC, border: 0 }}>{V12("L")} = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={k12("0", "L")} /></td>
+                </tr>
+                <tr>
+                  <td style={{ ...F_TDC, border: 0 }}>{k12("0", "U")} = {k12("e", "U")}</td>
+                  <td style={{ ...F_TDC, border: 0 }}>&gt;</td>
+                  <td style={{ ...F_TDC, border: 0 }}>{k12("0", "L")} = {k12("e", "L")}{SV12} + {k12("d")}(1 − {t12}){BV12} = {rho}(1 − {t12}{BV12}) = {rho} − {rho}{t12}{BV12}</td>
+                </tr>
+                <tr>
+                  <td style={{ ...F_TDC, border: 0 }}>{k12("e", "U")} = <Fi>R<sub>f</sub></Fi> + <Fi>BRP</Fi><br />{c12(F_BL, rho)}</td>
+                  <td style={{ ...F_TDC, border: 0 }}></td>
+                  <td style={{ ...F_TDC, border: 0 }}>{k12("e", "L")} = <Fi>R<sub>f</sub></Fi> + <Fi>BRP</Fi> + <Fi>FRP</Fi><br />{c12(F_BL, rho)} &nbsp;{c12(F_GR, <>+({rho} − {k12("d")})(1 − {t12}){BS12}</>)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </FFig>
+          <FFig title="• 그림 09  MM63 자본비용과 기업가치" minWidth={540}>
+            <FGRow>
+              <FG w={270} h={190} xl="B/S" yl="" ox={false} items={[
+                { t: "line", pts: [[0, 6.4], [8.5, 9.6]], c: "#8A8F98", dash: true, label: "ke^L(MM58)" },
+                { t: "line", pts: [[0, 6.4], [8.5, 8.6]], c: F_BL, label: "ke^L(MM63)" },
+                { t: "line", pts: [[0, 6.4], [8.5, 6.4]], c: "#C98A7A", dash: true, label: "k0(MM58)" },
+                { t: "fn", f: (x) => 5.0 + 1.4 * Math.exp(-0.45 * x), from: 0, to: 8.5, c: F_RD, label: "k0^L(MM63)" },
+                { t: "line", pts: [[0, 3.6], [8.5, 3.6]], c: "#B9C46A", dash: true, label: "kd(MM58)" },
+                { t: "line", pts: [[0, 2.2], [8.5, 2.2]], c: F_GR, label: "kd(1−t)" },
+                { t: "yt", y: 6.4, s: "ρ", line: false },
+                { t: "yt", y: 5.0, s: "ρ(1−t)", line: true },
+                { t: "yt", y: 3.6, s: "Rf", line: false },
+                { t: "yt", y: 2.2, s: "Rf(1−t)", line: false },
+              ]} />
+              <FG w={250} h={190} xl="B/S" yl="" ox={false} items={[
+                { t: "line", pts: [[0, 3.6], [8.5, 9.2]], c: F_RD, label: "VL" },
+                { t: "line", pts: [[0, 3.6], [8.5, 3.6]], c: "#8A8F98", dash: true },
+                { t: "line", pts: [[4.6, 3.6], [4.6, 6.6]], c: F_OR },
+                { t: "txt", x: 4.8, y: 5.0, s: "Bt", c: F_OR, size: 10 },
+                { t: "txt", x: 4.8, y: 1.6, s: "VU", c: F_OR, size: 10 },
+                { t: "yt", y: 3.6, s: "VU", line: false },
+              ]} />
+            </FGRow>
+            <div style={{ ...F_NOTE, textAlign: "center" }}>(a) 자본비용 — FRP = (ρ − k<sub>d</sub>)(1 − t)B/S, k<sub>0</sub><sup>L</sup> = ρ(1 − tB/V<sub>L</sub>) &nbsp;&nbsp;&nbsp; (b) 기업가치 — V<sub>L</sub> = V<sub>U</sub> + Bt</div>
+          </FFig>
+          <FFig title="• 그림 10  MM63 투자자의 위험부담" minWidth={640}>
+            <div style={{ ...F_P, ...F_MATH, fontStyle: "normal" }}>
+              <Fi>EBIT</Fi> = 10,000, {rho} = 10%, {B12} = 50,000, {k12("d")} = 5%, <Fi>t</Fi> = 40%
+            </div>
+            <table style={{ ...F_TBL, tableLayout: "fixed" }}>
+              <thead>
+                <tr>
+                  <th style={F_TH}></th>
+                  <th style={F_TH}>위험(<Fi>BR</Fi>) 부담</th>
+                  <th style={F_TH}><Fi>CF</Fi></th>
+                  <th style={F_TH}><Fi>V</Fi></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style={F_TDC} rowSpan={2}><Fi>U</Fi>기업<br /><Fi>EBIT</Fi> = 10,000<br />{c12(F_RD, "BR : 30,000 (1원당 3)")}</td>
+                  <td style={F_TDC}>{c12(F_BL, "주주 60% : BR = 18,000 (1원당 3)")}</td>
+                  <td style={F_TDC}><Fi>CF<sub>S</sub></Fi> = 6,000</td>
+                  <td style={F_TDC}>{S12("U")} = 60,000 = {V12("U")}</td>
+                </tr>
+                <tr>
+                  <td style={F_TDC}>{c12(F_OR, "정부 40% : BR = 12,000 (1원당 3)")}</td>
+                  <td style={F_TDC}><Fi>CF<sub>T</sub></Fi> = 4,000</td>
+                  <td style={F_TDC}><Fi>V<sub>T</sub></Fi> = 40,000</td>
+                </tr>
+                <tr>
+                  <td style={F_TDC} rowSpan={3}><Fi>L</Fi>기업<br /><Fi>EBIT</Fi> = 10,000<br />{c12(F_RD, "BR : 30,000 (1원당 3)")}</td>
+                  <td style={F_TDC}>{c12(F_GR, <>채권자 : {k12("d")} = <Fi>R<sub>f</sub></Fi> → <Fi>BR</Fi> = 0 (1원당 0)</>)}</td>
+                  <td style={F_TDC}><Fi>CF<sub>B</sub></Fi> = 2,500 ({k12("d")} = 5%)</td>
+                  <td style={F_TDC}>{B12} = 50,000</td>
+                </tr>
+                <tr>
+                  <td style={F_TDC}>{c12(F_BL, <>주주 : <Fi>BR</Fi> = 18,000 (1원당 4) {c12(F_RD, "➡ FR = 4 − 3 = 1")}</>)}</td>
+                  <td style={F_TDC}><Fi>CF<sub>S</sub></Fi> = 4,500</td>
+                  <td style={F_TDC}>{S12("L")} = 30,000</td>
+                </tr>
+                <tr>
+                  <td style={F_TDC}>{c12(F_OR, "정부 40% : BR = 12,000 (1원당 4)")}</td>
+                  <td style={F_TDC}><Fi>CF<sub>T</sub></Fi> = 3,000</td>
+                  <td style={F_TDC}><Fi>V<sub>T</sub></Fi> = 20,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <div style={{ ...F_NOTE, textAlign: "center", marginTop: 4 }}><Fi>EBIT</Fi> = 10,000을 {rho} = 10%로 할인 → <Fi>V</Fi> = 100,000 &nbsp;·&nbsp; {V12("U")} = 60,000, {V12("L")} = 80,000 → {V12("L")} = {V12("U")} + {Bt}</div>
+          </FFig>
+          <div style={F_SCROLL}>
+            <table style={{ ...F_TBL, minWidth: 620 }}>
+              <thead>
+                <tr>
+                  <th style={F_TH}><Fi>MM63</Fi></th>
+                  <th style={F_TH}>무부채기업(<Fi>U</Fi>)</th>
+                  <th style={F_TH}>부채기업(<Fi>L</Fi>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style={F_TDC}>기업가치<br />(<Fi>V</Fi>)</td>
+                  <td style={F_TDC}>{V12("U")} = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={k12("0", "U")} /><br />단, {k12("0", "U")} = {k12("e", "U")} = {rho}</td>
+                  <td style={F_TDC}>{V12("L")} = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={k12("0", "L")} /> = {V12("U")} + {Bt}<br />단, {k12("0", "L")} = {k12("e", "L")}{SV12} + {k12("d")}(1 − {t12}){BV12} = {rho}(1 − {t12}{BV12})</td>
+                </tr>
+                <tr>
+                  <td style={F_TDC}>자기자본가치<br />(<Fi>S</Fi>)</td>
+                  <td style={F_TDC}>{S12("U")} = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={k12("e", "U")} /><br />단, {k12("e", "U")} = {rho}</td>
+                  <td style={F_TDC}>{S12("L")} = <FFrac n={<>({EBIT12} − <Fi>I</Fi>)(1 − {t12})</>} d={k12("e", "L")} /><br />단, {k12("e", "L")} = {rho} + ({rho} − {k12("d")})(1 − {t12}){BS12}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin12-mm63" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제2절 3. 수정 제3명제 · 4. 법인세율의 변화 + 제3절 기업가치평가 방법 비교 ---------- */
+function Fin12Mm63bContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const Bt = <><Fi>B</Fi><Fi>t</Fi></>;
+  const up = c12(F_RD, "↑");
+  const dn = c12(F_RD, "↓");
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F12_EYE} title={<>제2절 MM(1963) — 수정 제3명제 · 법인세율의 변화 / 제3절 기업가치평가 방법의 비교</>} />
+
+        <ContentBox accent={ACCENT} label="3. MM의 수정 제3명제">
+          <div style={F_P}>{c12(F_BL, <>신{fy(<>규투자안에 대한 거부율은 {k12("0", "L")}이 되며, 이는 부채사용의 증가로 점차 감소한다</>)}.</>)}</div>
+          <div style={F_EQ}>
+            ➡ {c12(F_RD, <><FFrac n={<><Fi>ΔEBIT</Fi>(1 − {t12})</>} d={<Fi>ΔIC</Fi>} /> &gt; {k12("0", "L")}</>)} &nbsp;&nbsp;&nbsp; 단, {k12("0", "L")} = {rho}(1 − {t12}<FFrac n={<Fi>ΔB</Fi>} d={<Fi>ΔV<sub>L</sub></Fi>} />)
+          </div>
+          <div style={{ ...F_P, border: "1px solid #3A424C", borderRadius: 6, padding: "6px 10px", margin: "8px 0" }}>
+            <b>• 사례 02 &nbsp;MM63 3명제</b>
+            <br />A기업의 연간 영업이익은 1,375원으로 영구히 성장이 없다. A기업은 무부채기업이고, 총 100주의 보통주가 유통중이며, 자본비용은 12.5%, 법인세율은 40%이다. A기업은 1,800원을 투자하면 연간 800원의 추가적 영업이익을 영구히 얻을 수 있는 투자안을 가지고 있으며, 신규투자안은 기존기업보다 더 위험하여 투자안의 자본비용은 20%이다.
+          </div>
+          <div style={F_EQ}>
+            ① 투자 전 (공통) : {V12("U")} = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={<>{k12("0", "U")} = {k12("e", "U")} = {rho}</>} /> = <FFrac n="1,375(1 − 0.4)" d="12.5%" /> = 6,600원 = {S12("U")}, &nbsp;<Fi>P<sub>0</sub></Fi> = <FFrac n="6,600원" d="100주" /> = 66원
+          </div>
+          <div style={F_P}>② 투자 관련 정보 공시 후 — 투자안의 가치는 세후 현금흐름을 투자안의 자본비용으로 할인. 법인세가 존재하는 경우 부채사용으로 레버리지 이득을 얻게 되어 투자안의 가치는 부채를 사용하지 않는 경우에 비해 레버리지이득만큼 더 크다.</div>
+          <div style={F_SCROLL}>
+            <table style={{ ...F_TBL, minWidth: 700 }}>
+              <thead>
+                <tr>
+                  <th style={F_TH}></th>
+                  <th style={F_TH}>(1) 전액 주식</th>
+                  <th style={F_TH}>(2) 900 부채(무위험) + 900 주식</th>
+                  <th style={F_TH}>(3) 전액 부채</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style={F_TDC}>투자안 <Fi>NPV</Fi><br /><span style={F_NOTE}>{"{"}<FFrac n={<><Fi>EBIT</Fi>(1 − <Fi>t</Fi>)</>} d={c12(F_RD, <>ρ<sub>투자안</sub></>)} /> + <Fi>Bt</Fi>{"}"} − <Fi>IC</Fi></span></td>
+                  <td style={F_TDC}><FFrac n="800(1 − 0.4)" d="20%" /> − 1,800 = <b>600원</b></td>
+                  <td style={F_TDC}>{"{"}<FFrac n="800(1 − 0.4)" d="20%" /> + 900 × 0.4{"}"} − 1,800 = <b>960원</b></td>
+                  <td style={F_TDC}>{"{"}<FFrac n="800(1 − 0.4)" d="20%" /> + 1,800 × 0.4{"}"} − 1,800 = <b>1,320원</b></td>
+                </tr>
+                <tr>
+                  <td style={F_TDC}>공시 후 <Fi>V<sub>U</sub></Fi> · 주가</td>
+                  <td style={F_TDC}>6,600 + 600 = 7,200원<br /><Fi>P<sub>0</sub></Fi> = 72원</td>
+                  <td style={F_TDC}>6,600 + 960 = 7,560원<br /><Fi>P<sub>0</sub></Fi> = 75.6원</td>
+                  <td style={F_TDC}>6,600 + 1,320 = 7,920원<br /><Fi>P<sub>0</sub></Fi> = 79.2원</td>
+                </tr>
+                <tr>
+                  <td style={F_TDC}>투자안 <Fi>V</Fi><br /><span style={F_NOTE}><FFrac n={<><Fi>EBIT</Fi>(1 − <Fi>t</Fi>)</>} d={<>ρ<sub>투자안</sub></>} /> + <Fi>Bt</Fi></span></td>
+                  <td style={F_TDC}>2,400원</td>
+                  <td style={F_TDC}>2,400 + 900 × 0.4 = 2,760원<br />➡ <Fi>B</Fi> 900 + <Fi>S</Fi> 900 + <Fi>NPV</Fi>(<Fi>S</Fi>) 960</td>
+                  <td style={F_TDC}>2,400 + 1,800 × 0.4 = 3,120원<br />➡ <Fi>B</Fi> 1,800 + <Fi>NPV</Fi>(<Fi>S</Fi>) 1,320</td>
+                </tr>
+                <tr>
+                  <td style={F_TDC}>투자안 {k12("e", "투자안")}<br /><span style={F_NOTE}>ρ + (ρ − k<sub>d</sub>)(1 − t)B/S<sub>L</sub></span></td>
+                  <td style={F_TDC}>20%</td>
+                  <td style={F_TDC}>20% + (20% − 5%)(1 − 0.4)<FFrac n="900" d="1,860" /> = 24.35%</td>
+                  <td style={F_TDC}>20% + (20% − 5%)(1 − 0.4)<FFrac n="1,800" d="1,320" /> = 32.27%</td>
+                </tr>
+                <tr>
+                  <td style={F_TDC}>투자안 {k12("0", "투자안")}<br /><span style={F_NOTE}>ρ(1 − tB/V<sub>L</sub>)</span></td>
+                  <td style={F_TDC}>20%</td>
+                  <td style={F_TDC}>24.35% × <FFrac n="1,860" d="2,760" /> + 5% × (1 − 0.4) × <FFrac n="900" d="2,760" /> = 17.39%<br />= 20% × (1 − 0.4 × <FFrac n="900" d="2,760" />) = 17.39%</td>
+                  <td style={F_TDC}>32.27% × <FFrac n="1,320" d="3,120" /> + 5% × (1 − 0.4) × <FFrac n="1,800" d="3,120" /> = 15.38%<br />= 20% × (1 − 0.4 × <FFrac n="1,800" d="3,120" />) = 15.38%</td>
+                </tr>
+                <tr>
+                  <td style={F_TDC}>{k12("0", "투자안")}로 평가한 <Fi>V</Fi></td>
+                  <td style={F_TDC}>—</td>
+                  <td style={F_TDC}><FFrac n="800(1 − 0.4)" d="17.39%" /> = 2,760원</td>
+                  <td style={F_TDC}><FFrac n="800(1 − 0.4)" d="15.38%" /> = 3,120원</td>
+                </tr>
+                <tr>
+                  <td style={F_TDC}>③ 자본 조달 및 투자 후</td>
+                  <td style={F_TDC}><Fi>n</Fi> = <FFrac n="1,800원" d="72원" /> = 25주<br /><FFrac n="(6,600 + 1,800 + 600)원" d="(100 + 25)주" /> = 72원</td>
+                  <td style={F_TDC}><Fi>n</Fi> = <FFrac n="900원" d="75.6원" /> = 11.9주<br /><FFrac n="(6,600 + 900 + 960)원" d="(100 + 11.9)주" /> = 75.6원</td>
+                  <td style={F_TDC}>주식 발행 없음<br /><FFrac n="(6,600 + 1,320)원" d="100주" /> = 79.2원</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div style={{ ...F_P, marginTop: 6 }}>
+            ➡ 부채를 많이 쓸수록 레버리지이득(<Fi>Bt</Fi>)만큼 투자안 <Fi>NPV</Fi>와 주가가 커지고, 투자안의 거부율({k12("0", "L")})은 20% → 17.39% → 15.38%로 감소한다. 효율적 시장에 따라 투자 후 주가는 투자 공시 후 주가와 동일하다.
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label={<>4. 법인세율의 변화 &nbsp;<FMe>법인세율이 상승하는 경우</FMe></>}>
+          <div style={F_P}>
+            <b>(1) 기업가치</b>
+            <br />① {fy(<>법인세율이 증가하면 레버리지이득(<Fi>Bt</Fi>)은 증가하지만 <Fi>V<sub>U</sub></Fi>가 크게 감소하여 기업가치는 하락한다</>)}. 법인세율 증가에 따라 <Fi>Bt</Fi>가 증가하는 효과보다 <Fi>EBIT</Fi>(1 − <Fi>t</Fi>)가 감소하는 효과가 더 크다.
+          </div>
+          <div style={F_EQ}>
+            • {V12("L")} = {V12("U")} + {Bt} = {c12(F_RD, <><FFrac n={<>{EBIT12}(1 − {t12})</>} d={rho} />↓</>)} + {c12(F_RD, <>{Bt}↑</>)} ➡ {EBIT12}(1 − {t12}){dn} &gt; {Bt}{up} ➡ {V12("L")}{dn}
+          </div>
+          <div style={F_P}>② <Fi>EBIT</Fi>는 채권자, 주주, 정부에게 귀속되는데 법인세율이 증가하면 정부에게 귀속되는 부분이 증가한다. 따라서 주주에게 귀속되는 현금흐름이 감소하여 자기자본가치와 기업가치는 감소한다.</div>
+          <div style={F_EQ}>
+            • {V12("L")} = <FFrac n={c12(F_RD, <>{EBIT12}(1 − {t12})↓</>)} d={k12("0", "L")} /> = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={<>{k12("e", "L")}{SV12} + {k12("d")}{c12(F_RD, <>(1 − {t12})</>)}{BV12}{dn}</>} />
+            <br />➡ {EBIT12}(1 − {t12}){dn} &gt; {k12("e", "L")}{SV12} + {k12("d")}(1 − {t12}){BV12}{dn} ➡ {V12("L")}{dn}
+          </div>
+          <div style={F_P}>
+            <b>(2) 자기자본비용</b>
+            <br />① 법인세율이 증가하면 재무위험프리미엄이 감소한다.
+          </div>
+          <div style={F_EQ}>• <Fi>k<sub>e</sub></Fi> = {rho} + ({rho} − {k12("d")}){c12(F_RD, <>(1 − {t12})↓</>)}{BS12}</div>
+          <div style={F_P}>② 법인세율이 증가함에 따라 기업가치가 감소하면서 자기자본가치가 감소하여 부채비율이 증가한다.</div>
+          <div style={F_EQ}>• <Fi>k<sub>e</sub></Fi> = {rho} + ({rho} − {k12("d")})(1 − {t12}){c12(F_RD, <><FFrac n={B12} d={<>{S12("L")}↓</>} />↑</>)}</div>
+          <div style={F_P}>③ {fy("재무위험프리미엄의 감소와 부채비율 증가가 상쇄되어 자기자본비용은 변화가 없다")}.</div>
+          <div style={F_EQ}>• <Fi>k<sub>e</sub></Fi> = {rho} + ({rho} − {k12("d")})(1 − {t12}){BS12} ➡ (1 − {t12}){dn} = <FFrac n={B12} d={<>{S12("L")}{dn}</>} />{up} ➡ <Fi>k<sub>e</sub><sup>L</sup></Fi> 불변</div>
+          <div style={F_P}>
+            <b>(3) 가중평균자본비용</b>
+            <br />① {fy("이자비용 절세효과가 커지는 효과로 인해 가중평균자본비용이 감소하게 된다")}.
+          </div>
+          <div style={F_EQ}>• {k12("0", "L")} = {k12("e", "L")}{SV12} + {k12("d")}{c12(F_RD, <>(1 − {t12})↓</>)}{BV12} ➡ {k12("0", "L")}{dn}</div>
+          <div style={F_P}>② 정부귀속분의 증가로 인해 {V12("L")}이 감소하므로 <FFrac n={B12} d={V12("L")} />이 증가하여 부채기업의 가중평균자본비용은 감소한다.</div>
+          <div style={F_EQ}>• {k12("0", "L")} = {rho}(1 − {t12}{c12(F_RD, <><FFrac n={B12} d={<>{V12("L")}↓</>} />↑</>)}) ➡ {k12("0", "L")}{dn}</div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="제3절 MM의 수정명제와 기업가치평가 방법의 비교">
+          <div style={F_P}>① <Fi>MM</Fi>모형: 이자비용 절세효과의 가치를 따로 가산하는 방법 ➡ ₩<Fi>B</Fi> 사용</div>
+          <div style={F_EQ}>• {V12("L")} = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={rho} /> + {c12(F_BL, <FFrac n={<Fi>It</Fi>} d={k12("d")} />)} = {V12("U")} + {c12(F_BL, Bt)}</div>
+          <div style={F_P}>② <Fi>CCF</Fi>법: 이자비용 절세효과를 현금흐름에 가산하는 방법 ➡ ₩<Fi>B</Fi> &amp; <Fi>B</Fi>/<Fi>S</Fi>(%) 사용</div>
+          <div style={F_EQ}>• {V12("L")} = <FFrac n={<>{EBIT12}(1 − {t12}) + {c12(F_BL, <Fi>It</Fi>)}</>} d={<>세전{k12("0", "L")}</>} /> = <FFrac n={<>{EBIT12}(1 − {t12}) + {c12(F_BL, <Fi>It</Fi>)}</>} d={<>{k12("e", "L")}<FFrac n={<Fi>S</Fi>} d={V12("L")} /> + {k12("d")}{BV12}</>} /></div>
+          <div style={F_P}>③ <Fi>FCF</Fi>법: 이자비용 절세효과를 할인율에서 차감하는 방법 ➡ <Fi>B</Fi>/<Fi>S</Fi>(%) 사용</div>
+          <div style={F_EQ}>• {V12("L")} = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={k12("0", "L")} /> = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={<>{k12("e", "L")}<FFrac n={<Fi>S</Fi>} d={V12("L")} /> + {k12("d")}{c12(F_BL, <>(1 − {t12})</>)}{BV12}</>} /> = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={<>{rho}(1 − {t12}{c12(F_BL, BV12)})</>} /></div>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin12-mm63b" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제4절 MM의 자본구조이론과 CAPM ---------- */
+const b12 = (s, L) => (
+  <Fi>
+    β<sub>{s}</sub>
+    {L && <sup>{L}</sup>}
+  </Fi>
+);
+const RP12 = <Fi>(RP<sub>m</sub>)</Fi>;
+const ERm12 = <>{"{"}<Fi>E</Fi>(<Fi>R<sub>m</sub></Fi>) − <Fi>R<sub>f</sub></Fi>{"}"}</>;
+/* 기업가치 계산구조 그림 : 3행(β · 자본비용 · 가치) × 3열(U · L주식 · L전체) */
+function Fin12Flow({ cells, links }) {
+  const box = (col, t) => (
+    <div style={{ border: `1.5px solid ${col}`, borderRadius: 8, padding: "6px 8px", textAlign: "center", ...F_MATH, fontStyle: "normal", fontSize: 12.5, background: "rgba(255,255,255,0.02)" }}>{t}</div>
+  );
+  const cols = [F_GR, F_RD, F_BL];
+  return (
+    <div>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10 }}>
+        {cells.map((row, r) => row.map((c, k) => <div key={r + "-" + k}>{c ? box(cols[r], c) : null}</div>))}
+      </div>
+      <div style={{ marginTop: 10, ...F_P, ...F_MATH, fontStyle: "normal", fontSize: 12.5, lineHeight: 1.9 }}>
+        {links.map(([col, t], i) => (
+          <div key={i} style={{ color: col }}>
+            → {t}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+function Fin12CapmContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const Bt = <><Fi>B</Fi><Fi>t</Fi></>;
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F12_EYE} title="제4절 MM의 자본구조이론과 CAPM" />
+
+        <ContentBox accent={ACCENT} label="1. 법인세가 없는 경우의 하마다 모형">
+          <div style={F_P}>
+            ① <Fi>CAPM</Fi>에 의하면 체계적위험의 지표인 베타를 이용하여 금융자산의 기대수익률을 구할 수 있다.
+            <br />② 무위험부채의 경우 위험이 없으므로 부채의 베타({b12("B")})는 0이다.
+          </div>
+          <div style={F_EQ}>• {fy(<>{k12("d")} = <Fi>E</Fi>(<Fi>R<sub>d</sub></Fi>) = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("B")} = <Fi>R<sub>f</sub></Fi></>)}</div>
+          <div style={F_P}>③ 부채를 사용하지 않는 기업의 주주는 영업위험만을 부담하므로, 무부채기업 주식베타({b12("S", "U")})에는 영업위험만 포함되어 있다.</div>
+          <div style={F_EQ}>• {fy(<>{k12("e", "U")} = {rho} = <Fi>E</Fi>(<Fi>R<sub>S</sub><sup>U</sup></Fi>) = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("S", "U")}</>)}</div>
+          <div style={F_P}>④ 부채를 사용하는 기업의 주주는 영업위험과 재무위험을 부담하므로 부채기업 주식베타({b12("S", "L")})에는 영업위험과 재무위험이 포함되어 있다.</div>
+          <div style={F_EQ}>• {fy(<>{k12("e", "L")} = <Fi>E</Fi>(<Fi>R<sub>S</sub><sup>L</sup></Fi>) = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("S", "L")}</>)}</div>
+          <div style={F_P}>⑤ <Fi>MM</Fi>58 2명제를 이용하여 베타의 관계를 도출할 수 있다. {ERm12} = {RP12}로 표기한다.</div>
+          <div style={F_EQ}>
+            • {fy(<>{k12("e", "L")} = {rho} + ({rho} − {k12("d")}){BS12}</>)}
+            <br />➡ <Fi>R<sub>f</sub></Fi> + {RP12}{b12("S", "L")} = <Fi>R<sub>f</sub></Fi> + {RP12}{b12("S", "U")} + [{"{"}<Fi>R<sub>f</sub></Fi> + {RP12}{b12("S", "U")}{"}"} − {"{"}<Fi>R<sub>f</sub></Fi> + {RP12}{b12("B")}{"}"}]{BS12}
+            <br />➡ {RP12}{b12("S", "L")} = {RP12}{b12("S", "U")} + [{RP12}{b12("S", "U")} − {RP12}{b12("B")}]{BS12}
+            <br />
+            <span style={{ display: "inline-block", border: `2px solid ${HL_YELLOW}`, borderRadius: 4, padding: "2px 8px", margin: "4px 0" }}>
+              {c12(F_RD, <>➡ {b12("S", "L")} = <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", verticalAlign: "middle" }}><span style={{ textDecoration: "underline wavy", textDecorationColor: F_OR }}>{b12("S", "U")}</span><span style={{ fontSize: 10.5 }}>BR</span></span> + <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", verticalAlign: "middle" }}><span style={{ textDecoration: "underline wavy", textDecorationColor: F_OR }}>({b12("S", "U")} − {b12("B")}){BS12}</span><span style={{ fontSize: 10.5 }}>FR</span></span></>)}
+            </span>
+            <br />➡ {b12("S", "L")} = {b12("S", "U")}(1 + {BS12}) &nbsp;&nbsp;&nbsp;<span style={F_NOTE}>∵ {b12("B")} = 0</span>
+          </div>
+          <div style={F_P}>⑥ 자산베타란 자산의 위험을 의미하며 자산이 부채와 자기자본으로 구성되므로 부채의 위험과 자기자본의 위험으로 가중평균하여 구할 수 있다.</div>
+          <div style={F_EQ}>
+            • 무부채기업 : {b12("A", "U")} = {b12("S", "U")}
+            <br />• 부채기업 : {b12("A", "L")} = {b12("S", "L")}{SV12} + {b12("B")}{BV12} = {b12("S", "L")}{SV12} &nbsp;&nbsp;<span style={F_NOTE}>∵ {b12("B")} = 0</span>
+          </div>
+          <div style={F_P}>⑦ <Fi>MM</Fi>58 1명제에 따르면 무부채기업과 부채기업의 영업위험과 기업가치가 동일하므로 무부채기업의 자산베타와 부채기업의 자산베타는 동일하다.</div>
+          <div style={F_EQ}>• {b12("A", "U")} = {b12("A", "L")} ➡ {b12("S", "U")} = {b12("S", "L")}{SV12} ➡ {b12("S", "U")} = {b12("S", "L")}<FFrac n={S12("L")} d={<>{S12("L")} + {B12}</>} /> ➡ {b12("S", "L")} = {b12("S", "U")}(1 + {BS12})</div>
+          <FFig title="• 그림 11  법인세가 없을 때의 자산베타" minWidth={560}>
+            <div style={{ textAlign: "center" }}>
+              {BS12box(<><Fi>U</Fi>기업</>, <>{c12(F_OR, b12("A", "U"))} ← {V12("U")}</>, <>{S12("U")} → {c12(F_BL, b12("S", "U"))}</>)}
+              <span style={{ color: F_RD, fontSize: 18 }}>=</span>
+              {BS12box(<><Fi>L</Fi>기업</>, <>{c12(F_OR, b12("A", "L"))} ← {V12("L")}</>, <>{B12} → {c12(F_GR, b12("B"))}<br />{S12("L")} → {c12(F_BL, b12("S", "L"))}</>)}
+            </div>
+            <div style={{ ...F_P, ...F_MATH, fontStyle: "normal", textAlign: "center", marginTop: 6 }}>
+              {b12("A", "U")} = {b12("S", "U")} &nbsp;&nbsp;=&nbsp;&nbsp; {b12("A", "U")} = {b12("A", "L")} = {b12("S", "L")}{SV12} + {b12("B")}{BV12}
+              <br />↓ {b12("S", "L")} = {b12("S", "U")} + ({b12("S", "U")} − {b12("B")}){BS12}
+            </div>
+          </FFig>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="2. 법인세가 있는 경우의 하마다 모형">
+          <div style={F_P}>① <Fi>MM</Fi>63 2명제를 이용하여 베타의 관계를 도출할 수 있다. {ERm12} = {RP12}로 표기한다.</div>
+          <div style={F_EQ}>
+            • {k12("e", "L")} = {rho} + ({rho} − {k12("d")})(1 − {t12}){BS12}
+            <br />➡ <Fi>R<sub>f</sub></Fi> + {RP12}{b12("S", "L")} = <Fi>R<sub>f</sub></Fi> + {RP12}{b12("S", "U")} + [{"{"}<Fi>R<sub>f</sub></Fi> + {RP12}{b12("S", "U")}{"}"} − {"{"}<Fi>R<sub>f</sub></Fi> + {RP12}{b12("B")}{"}"}](1 − {t12}){BS12}
+            <br />➡ {RP12}{b12("S", "L")} = {RP12}{b12("S", "U")} + [{RP12}{b12("S", "U")} − {RP12}{b12("B")}](1 − {t12}){BS12}
+            <br />
+            <span style={{ display: "inline-block", border: `2px solid ${HL_YELLOW}`, borderRadius: 4, padding: "2px 8px", margin: "4px 0" }}>
+              {c12(F_RD, <>➡ {b12("S", "L")} = <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", verticalAlign: "middle" }}><span style={{ textDecoration: "underline wavy", textDecorationColor: F_OR }}>{b12("S", "U")}</span><span style={{ fontSize: 10.5 }}>BR</span></span> + <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", verticalAlign: "middle" }}><span style={{ textDecoration: "underline wavy", textDecorationColor: F_OR }}>({b12("S", "U")} − {b12("B")})(1 − {t12}){BS12}</span><span style={{ fontSize: 10.5 }}>FR</span></span></>)}
+            </span>
+            <br />➡ {b12("S", "L")} = {b12("S", "U")}{"{"}1 + (1 − {t12}){BS12}{"}"} &nbsp;&nbsp;&nbsp;<span style={F_NOTE}>∵ {b12("B")} = 0</span>
+          </div>
+          <div style={F_P}>② 자산베타란 자산의 위험을 의미하며 자산이 부채와 자기자본으로 구성되므로 부채의 위험과 자기자본의 위험으로 가중평균하여 구할 수 있다.</div>
+          <div style={F_EQ}>
+            • 무부채기업 : {b12("A", "U")} = {b12("S", "U")}
+            <br />• 부채기업 : {b12("A", "L")} = {b12("S", "L")}{SV12} + {b12("B")}{BV12} = {b12("S", "L")}{SV12} &nbsp;&nbsp;<span style={F_NOTE}>∵ {b12("B")} = 0</span>
+          </div>
+          <div style={F_P}>③ <Fi>MM</Fi>63 1명제에 따르면 부채기업의 가치는 무부채기업의 가치에 레버리지이득을 합한 것이므로 {b12("A", "L")}은 {b12("S", "U")}와 {b12("B")}를 무부채기업의 가치와 레버리지이득의 가치를 가중치로 가중평균하여 구할 수 있다.</div>
+          <div style={F_EQ}>
+            • {b12("A", "L")}<FFrac n={V12("L")} d={V12("L")} /> = {b12("A", "U")}<FFrac n={V12("U")} d={V12("L")} /> + {b12("B")}<FFrac n={Bt} d={V12("L")} />
+            <br />➡ {b12("A", "L")}{V12("L")} = {b12("A", "U")}{V12("U")} &nbsp;&nbsp;<span style={F_NOTE}>∵ {b12("B")} = 0</span>
+            <br />➡ {b12("A", "L")}{V12("L")} = {b12("A", "U")}({V12("L")} − {Bt}) &nbsp;&nbsp;<span style={F_NOTE}>∵ {V12("L")} = {V12("U")} + {Bt}</span>
+            <br />➡ {b12("S", "L")}{SV12}{V12("L")} = {b12("S", "U")}({S12("L")} + {B12} − {Bt})
+            <br />➡ {b12("S", "L")} = {b12("S", "U")}{"{"}1 + (1 − {t12}){BS12}{"}"}
+          </div>
+          <FFig title="• 그림 12  법인세가 있을 때의 자산베타" minWidth={600}>
+            <div style={{ textAlign: "center" }}>
+              {BS12box(<><Fi>U</Fi>기업</>, <>{c12(F_OR, b12("A", "U"))} ← {V12("U")}</>, <>{S12("U")} → {c12(F_BL, b12("S", "U"))}</>)}
+              <span style={{ color: F_RD, fontSize: 18 }}>&gt;</span>
+              {BS12box(<><Fi>L</Fi>기업</>, <>{c12(F_OR, b12("S", "U"))} ← {V12("U")}<br />{c12("#8B6BB5", b12("B"))} ← {Bt}</>, <>{B12} → {c12(F_GR, b12("B"))}<br />{S12("L")} → {c12(F_BL, b12("S", "L"))}</>)}
+            </div>
+            <div style={{ ...F_P, ...F_MATH, fontStyle: "normal", textAlign: "center", marginTop: 6 }}>
+              {b12("A", "U")} = {b12("S", "U")} &nbsp;&nbsp;&gt;&nbsp;&nbsp; {b12("S", "U")}<FFrac n={V12("U")} d={V12("L")} /> + {b12("B")}<FFrac n={Bt} d={V12("L")} /> = {b12("A", "L")} = {b12("S", "L")}{SV12} + {b12("B")}{BV12}
+              <br />↓ {b12("S", "L")} = {b12("S", "U")} + ({b12("S", "U")} − {b12("B")})(1 − {t12}){BS12}
+            </div>
+          </FFig>
+          <FFig title="• 그림 13  자본구조이론과 CAPM" minWidth={600}>
+            <div style={{ ...F_P, ...F_MATH, fontStyle: "normal", lineHeight: 2 }}>
+              <Fi>E</Fi>(<Fi>R<sub>U</sub></Fi>) = <Fi>R<sub>f</sub></Fi> + <u><Fi>RP<sub>m</sub></Fi> × {c12(F_BL, b12("S", "U"))}</u><sub>{c12(F_BL, "BRP")}</sub> = {k12("e", "U")} = {rho}
+              <br />
+              <Fi>E</Fi>(<Fi>R<sub>L</sub></Fi>) = <Fi>R<sub>f</sub></Fi> + <u><Fi>RP<sub>m</sub></Fi> × {c12(F_BL, b12("S", "L"))}</u><sub>{c12(F_BL, "BRP + FRP")}</sub> = {k12("e", "L")} = {rho} + {c12(F_GR, <>({rho} − {k12("d")})(1 − {t12}){BS12}</>)}
+            </div>
+            <div style={{ ...F_P, ...F_MATH, fontStyle: "normal", lineHeight: 2, marginTop: 6 }}>
+              {rho} = {k12("e", "U")} : &nbsp;|— <Fi>R<sub>f</sub></Fi> —|— {c12(F_OR, <><Fi>RP<sub>m</sub></Fi> × {b12("S", "U")}</>)} ({c12(F_BL, "영업Risk")}) —|
+              <br />
+              {k12("e", "L")} : &nbsp;|— <Fi>R<sub>f</sub></Fi> —|— {c12(F_OR, <><Fi>RP<sub>m</sub></Fi> × {b12("S", "U")}</>)} ({c12(F_BL, "영업Risk")}) —|— {c12(F_GR, <><Fi>RP<sub>m</sub></Fi> × ({b12("S", "L")} − {b12("S", "U")}) = ({k12("e", "U")} − {k12("d")})(1 − {t12})<FFrac n={B12} d={<Fi>S</Fi>} /></>)} ({c12(F_GR, "재무Risk")}) —|
+              <br />
+              <span style={F_NOTE}>전체 위험프리미엄 = <Fi>RP<sub>m</sub></Fi> × {b12("S", "L")}</span>
+            </div>
+          </FFig>
+          <div style={{ border: `2px solid ${HL_YELLOW}`, borderRadius: 8, padding: 4, margin: "10px 0" }}>
+            <FFig title="• 그림 14  MM모형과 하마다모형" minWidth={560}>
+              <table style={{ ...F_TBL, tableLayout: "fixed" }}>
+                <tbody>
+                  <tr>
+                    <td style={{ ...F_TDC, color: F_RD, width: 90 }}>하마다</td>
+                    <td style={{ ...F_TDC, background: "rgba(224,160,80,0.10)" }}>
+                      {c12(F_OR, b12("S", "L"))} = {c12(F_BL, b12("S", "U"))} + ({c12(F_BL, b12("S", "U"))} − {c12(F_GR, b12("B"))})(1 − {t12}){BS12}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style={{ ...F_TDC, color: "#8B6BB5" }}><Fi>SML</Fi></td>
+                    <td style={{ ...F_TDC, background: "rgba(200,120,180,0.08)", textAlign: "left" }}>
+                      {c12(F_OR, "↓")} {k12("e", "L")} = <Fi>R<sub>f</sub></Fi> + {"{"}<Fi>E</Fi>(<Fi>R<sub>m</sub></Fi>) − <Fi>R<sub>f</sub></Fi>{"}"}{b12("S", "L")}
+                      <br />
+                      {c12(F_BL, "↓")} {rho} = {k12("e", "U")} = <Fi>R<sub>f</sub></Fi> + {"{"}<Fi>E</Fi>(<Fi>R<sub>m</sub></Fi>) − <Fi>R<sub>f</sub></Fi>{"}"}{b12("S", "U")}
+                      <br />
+                      {c12(F_GR, "↓")} {k12("d")} = <Fi>R<sub>f</sub></Fi> + {"{"}<Fi>E</Fi>(<Fi>R<sub>m</sub></Fi>) − <Fi>R<sub>f</sub></Fi>{"}"}{b12("B")}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style={{ ...F_TDC, color: F_RD }}><Fi>MM</Fi>2</td>
+                    <td style={{ ...F_TDC, background: "rgba(224,160,80,0.10)" }}>
+                      {c12(F_OR, k12("e", "L"))} = {c12(F_BL, rho)} + ({c12(F_BL, rho)} − {c12(F_GR, k12("d"))})(1 − {t12})<FFrac n={B12} d={<Fi>S</Fi>} />
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </FFig>
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label={<>3. 베타에 반영된 위험의 범위 <span style={{ border: `1px solid ${F_BL}`, borderRadius: 4, padding: "0 4px", fontSize: 11, color: F_BL }}>심화</span></>}>
+          <div style={F_P}>① <Fi>CAPM</Fi>에 의한 개별주식의 체계적위험을 의미하는 베타는 다음과 같다.</div>
+          <div style={F_EQ}>• <Fi>β<sub>i</sub></Fi> = <FFrac n={<><Fi>Cov</Fi>(<Fi>R<sub>i</sub></Fi>, <Fi>R<sub>m</sub></Fi>)</>} d={<><Fi>Var</Fi>(<Fi>R<sub>m</sub></Fi>)</>} /></div>
+          <div style={F_P}>② 무부채기업의 수익률을 <Fi>R<sub>U</sub></Fi>, 부채기업의 수익률을 <Fi>R<sub>L</sub></Fi>이라고 하면 다음과 같다.</div>
+          <div style={F_EQ}>
+            • <Fi>R<sub>U</sub></Fi> = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={S12("U")} /> &nbsp;&nbsp;&nbsp; • <Fi>R<sub>L</sub></Fi> = <FFrac n={<>({EBIT12} − <Fi>I</Fi>)(1 − {t12})</>} d={S12("L")} />
+          </div>
+          <div style={F_P}>
+            ③ 영업이익(<Fi>EBIT</Fi>)에서 이자비용(<Fi>I</Fi>)이 차감됨에 따라서 부채기업의 수익률(<Fi>R<sub>L</sub></Fi>)이 무부채기업의 수익률(<Fi>R<sub>U</sub></Fi>)보다 영업이익의 변동에 대해서 더 크게 변동하며, 이는 부채기업의 수익률(<Fi>R<sub>L</sub></Fi>)에 재무레버리지가 반영되어 있음을 의미한다.
+            <br />④ <Fi>EBIT</Fi>의 변동가능성(영업위험)만 반영한 베타({b12("S", "U")})와 재무레버리지까지 반영한 베타({b12("S", "L")})는 다음과 같다.
+          </div>
+          <div style={F_EQ}>
+            • {b12("S", "U")} = <FFrac n={<><Fi>Cov</Fi>(<Fi>R<sub>U</sub></Fi>, <Fi>R<sub>m</sub></Fi>)</>} d={<><Fi>Var</Fi>(<Fi>R<sub>m</sub></Fi>)</>} /> &nbsp;&nbsp;&nbsp; • {b12("S", "L")} = <FFrac n={<><Fi>Cov</Fi>(<Fi>R<sub>L</sub></Fi>, <Fi>R<sub>m</sub></Fi>)</>} d={<><Fi>Var</Fi>(<Fi>R<sub>m</sub></Fi>)</>} />
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="4. 부채베타를 고려한 모형">
+          <div style={F_P}>채무불이행 상황이 발생할 수 있으면 채권자는 채무불이행위험을 부담하게 되며, 이 경우 타인자본비용은 무위험이자율보다 크며, 부채베타는 0보다 크다.</div>
+          <div style={F_EQ}>• {fy(<>{k12("d")} = <Fi>E</Fi>(<Fi>R<sub>d</sub></Fi>) = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("B")} &gt; <Fi>R<sub>f</sub></Fi></>)} &nbsp;&nbsp;&nbsp;&nbsp;∵ {b12("B")} &gt; 0</div>
+          <div style={F_P}>
+            <b>(1) 법인세가 없는 경우</b>
+            <br />① 법인세가 없는 경우 영업위험이 동일한 무부채기업의 자산베타({b12("A", "U")})와 부채기업의 자산베타({b12("A", "L")})는 동일하다.
+          </div>
+          <div style={F_EQ}>
+            • 무부채기업 : {b12("A", "U")} = {b12("S", "U")} &nbsp;&nbsp;&nbsp; • 부채기업 : {b12("A", "L")} = {b12("S", "L")}{SV12} + {b12("B")}{BV12}
+            <br />• {b12("A", "U")} = {b12("A", "L")} ➡ {b12("S", "U")} = {b12("S", "L")}{SV12} + {b12("B")}{BV12} ➡ {b12("S", "U")} = {b12("S", "L")}<FFrac n={S12("L")} d={<>{S12("L")} + {B12}</>} /> + {b12("B")}<FFrac n={B12} d={<>{S12("L")} + {B12}</>} />
+            <br />➡ ({S12("L")} + {B12}){b12("S", "U")} = {b12("S", "L")}{S12("L")} + {b12("B")}{B12} ➡ {b12("S", "L")} = <FFrac n={<>{b12("S", "U")}{S12("L")} + {b12("S", "U")}{B12} − {b12("B")}{B12}</>} d={S12("L")} />
+            <br />➡ {c12(F_RD, <>{b12("S", "L")} = {b12("S", "U")} + ({b12("S", "U")} − {b12("B")}){BS12}</>)}
+          </div>
+          <div style={F_P}>
+            <b>(2) 법인세가 있는 경우</b>
+            <br />① 법인세가 있더라도 영업위험이 동일한 무부채기업의 자산베타({b12("A", "U")})와 무부채기업의 주식베타({b12("S", "U")})는 동일하다.
+          </div>
+          <div style={F_EQ}>• {b12("A", "U")} = {b12("S", "U")}</div>
+          <div style={F_P}>② 부채기업의 자산베타({b12("A", "L")})는 차변측면({V12("L")} = {V12("U")} + {Bt})과 대변측면({V12("L")} = {S12("L")} + {B12})에서 각각 가중평균이 가능하다.</div>
+          <div style={F_EQ}>
+            • 차변측면 : {b12("A", "L")} = {b12("S", "U")}<FFrac n={V12("U")} d={V12("L")} /> + {b12("B")}<FFrac n={Bt} d={V12("L")} /> &nbsp;&nbsp;&nbsp; • 대변측면 : {b12("A", "L")} = {b12("S", "L")}{SV12} + {b12("B")}{BV12}
+          </div>
+          <div style={F_P}>③ 자산베타를 이용하여 부채기업의 주식베타를 구할 수 있다.</div>
+          <div style={F_EQ}>
+            • {b12("A", "L")} = {b12("S", "U")}<FFrac n={V12("U")} d={V12("L")} /> + {b12("B")}<FFrac n={Bt} d={V12("L")} /> = {b12("S", "L")}{SV12} + {b12("B")}{BV12}
+            <br />➡ {b12("S", "U")}({S12("L")} + {B12} − {Bt}) + {b12("B")}{Bt} = {b12("S", "L")}{S12("L")} + {b12("B")}{B12}
+            <br />➡ {b12("S", "L")} = <FFrac n={<>{b12("S", "U")}{S12("L")} + {b12("S", "U")}(1 − {t12}){B12} − {b12("B")}(1 − {t12}){B12}</>} d={S12("L")} />
+            <br />➡ {c12(F_RD, <>{b12("S", "L")} = {b12("S", "U")} + ({b12("S", "U")} − {b12("B")})(1 − {t12}){BS12}</>)}
+          </div>
+          <div style={F_SCROLL}>
+            <table style={{ ...F_TBL, minWidth: 560 }}>
+              <thead>
+                <tr>
+                  <th style={F_TH}>구분</th>
+                  <th style={F_TH}>법인세가 없는 경우(<Fi>t</Fi> = 0)</th>
+                  <th style={F_TH}>법인세가 있는 경우(<Fi>t</Fi> &gt; 0)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style={F_TDC}>무위험부채 ({b12("B")} = 0)</td>
+                  <td style={F_TDC}>{b12("S", "L")} = {b12("S", "U")}(1 + {BS12})</td>
+                  <td style={F_TDC}>{b12("S", "L")} = {b12("S", "U")}{"{"}1 + (1 − {t12}){BS12}{"}"}</td>
+                </tr>
+                <tr>
+                  <td style={F_TDC}>위험부채 ({b12("B")} &gt; 0)</td>
+                  <td style={F_TDC}>{b12("S", "L")} = {b12("S", "U")} + ({b12("S", "U")} − {b12("B")}){BS12}</td>
+                  <td style={{ ...F_TDC, border: `2px solid ${HL_YELLOW}` }}>
+                    <span style={{ color: CRITICAL_COLOR }}>★</span> {b12("S", "L")} = {b12("S", "U")} + ({b12("S", "U")} − {b12("B")})(1 − {t12}){BS12}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="5. CAPM, MM모형, 하마다모형 간의 관계">
+          <FFig title="• 그림 15  기업가치 계산구조(법인세가 없을 때)" minWidth={600}>
+            <Fin12Flow
+              cells={[
+                [<>{b12("A", "U")} = {b12("S", "U")}</>, b12("S", "L"), b12("A", "L")],
+                [<>{rho} = {k12("e", "U")}</>, k12("e", "L"), k12("0", "L")],
+                [V12("U"), S12("L"), V12("L")],
+              ]}
+              links={[
+                [F_GR, <>{b12("A", "U")} = {b12("S", "U")} = {b12("A", "L")} &nbsp;·&nbsp; {b12("S", "L")} = {b12("S", "U")} + ({b12("S", "U")} − {b12("B")}){BS12} &nbsp;·&nbsp; {b12("A", "L")} = {b12("S", "L")}{SV12} + {b12("B")}{BV12}</>],
+                [F_OR, <>{rho} = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("S", "U")} &nbsp;·&nbsp; {k12("e", "L")} = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("S", "L")} &nbsp;·&nbsp; {k12("0", "L")} = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("A", "L")}</>],
+                [F_RD, <>{k12("e", "L")} = {rho} + ({rho} − {k12("d")}){BS12} &nbsp;·&nbsp; {k12("0", "L")} = {k12("e", "L")}{SV12} + {k12("d")}{BV12} &nbsp;·&nbsp; {rho} = {k12("0", "L")}</>],
+                [F_BL, <>{V12("U")} = <FFrac n={EBIT12} d={rho} /> &nbsp;·&nbsp; {S12("L")} = <FFrac n={<>{EBIT12} − <Fi>I</Fi></>} d={k12("e", "L")} /> &nbsp;·&nbsp; {V12("L")} = <FFrac n={EBIT12} d={k12("0", "L")} /> &nbsp;·&nbsp; {V12("L")} = {S12("L")} + {B12} &nbsp;·&nbsp; {V12("L")} = {V12("U")}</>],
+              ]}
+            />
+          </FFig>
+          <div style={{ ...F_P, marginTop: 8 }}>
+            <span style={{ color: CRITICAL_COLOR }}>★</span> <FMe>암기!!!!</FMe>
+          </div>
+          <FFig title="• 그림 16  기업가치 계산구조(법인세가 있을 때)" minWidth={600}>
+            <Fin12Flow
+              cells={[
+                [<>{b12("A", "U")} = {b12("S", "U")}</>, b12("S", "L"), b12("A", "L")],
+                [<>{rho} = {k12("e", "U")}</>, k12("e", "L"), <>세전{k12("0", "L")} &nbsp;/&nbsp; {k12("0", "L")}</>],
+                [V12("U"), S12("L"), V12("L")],
+              ]}
+              links={[
+                [F_GR, <>{b12("A", "L")} = {b12("S", "U")}<FFrac n={V12("U")} d={V12("L")} /> + {b12("B")}<FFrac n={Bt} d={V12("L")} /> &nbsp;·&nbsp; {b12("S", "L")} = {b12("S", "U")} + ({b12("S", "U")} − {b12("B")})(1 − {t12}){BS12} &nbsp;·&nbsp; {b12("A", "L")} = {b12("S", "L")}{SV12} + {b12("B")}{BV12}</>],
+                [F_OR, <>{rho} = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("S", "U")} &nbsp;·&nbsp; {k12("e", "L")} = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("S", "L")} &nbsp;·&nbsp; 세전{k12("0", "L")} = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("A", "L")}</>],
+                [F_RD, <>{k12("e", "L")} = {rho} + ({rho} − {k12("d")})(1 − {t12}){BS12} &nbsp;·&nbsp; 세전{k12("0", "L")} = {k12("e", "L")}{SV12} + {k12("d")}{BV12} &nbsp;·&nbsp; {k12("0", "L")} = {k12("e", "L")}{SV12} + {k12("d")}(1 − {t12}){BV12} &nbsp;·&nbsp; {k12("0", "L")} = {rho}(1 − {t12}{BV12})</>],
+                [F_BL, <>{V12("U")} = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={rho} /> &nbsp;·&nbsp; {S12("L")} = <FFrac n={<>({EBIT12} − <Fi>I</Fi>)(1 − {t12})</>} d={k12("e", "L")} /> &nbsp;·&nbsp; {V12("L")} = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={k12("0", "L")} /> = <FFrac n={<>{EBIT12}(1 − {t12}) + <Fi>It</Fi></>} d={<>세전{k12("0", "L")}</>} /> &nbsp;·&nbsp; {V12("L")} = {S12("L")} + {B12} &nbsp;·&nbsp; {V12("L")} = {V12("U")} + {Bt}</>],
+              ]}
+            />
+          </FFig>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin12-capm" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제5절 Miller 균형부채이론 ---------- */
+function Fin12MillerContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const tb = (
+    <Fi>
+      t<sub>b</sub>
+    </Fi>
+  );
+  const ts = (
+    <Fi>
+      t<sub>s</sub>
+    </Fi>
+  );
+  const ts_ = <Fi>t*</Fi>;
+  const r0 = (
+    <Fi>
+      r<sub>0</sub>
+    </Fi>
+  );
+  const I = <Fi>I</Fi>;
+  const flow = (rows) => (
+    <table style={{ ...F_TBL, width: "auto", margin: "6px auto" }}>
+      <tbody>
+        {rows.map(([from, t, to, col], i) => (
+          <tr key={i}>
+            <td style={{ ...F_TDC, border: 0 }}>{from}</td>
+            <td style={{ ...F_TDC, border: 0, color: col }}>— {t} →</td>
+            <td style={{ ...F_TDC, border: `1px solid ${col}`, background: "rgba(255,255,255,0.03)" }}>{to}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F12_EYE} title="제5절 Miller 균형부채이론" />
+
+        <ContentBox accent={ACCENT} label="1. 소득세의 과세구조">
+          <div style={F_P}>① 이자소득세({tb}): 채권자의 소득인 이자에 대한 소득세</div>
+          <div style={F_EQ}>• 채권자의 소득세 후 현금흐름: {I}(1 − {tb})</div>
+          <div style={F_P}>② 주식소득세({ts}): 주주의 소득인 배당에 대한 소득세와 처분에 따른 자본이득세의 합</div>
+          <div style={F_EQ}>• 주주의 소득세 후 현금흐름: ({EBIT12} − {I})(1 − {t12})(1 − {ts}) = ({EBIT12} − {I})(1 − {ts_})</div>
+          <div style={F_P}>③ 주주의 총부담세금({ts_})은 법인세와 주식소득세의 합으로 구성되어 있다고 할 수 있다.</div>
+          <div style={F_EQ}>• {ts_} = 1 − (1 − {t12})(1 − {ts})</div>
+          <FFig title="• 그림 17  현금흐름의 귀속과 과세구조" minWidth={520}>
+            <div style={F_NOTE}>(a) 이자소득세, 법인세, 주식소득세 — 영업활동 <Fi>EBIT</Fi></div>
+            {flow([
+              [I, <>{I}(1 − {tb})</>, "채권자", F_GR],
+              [I, <>1 × {tb}</>, "정부", F_RD],
+              [<>{EBIT12} − {I}</>, <>({EBIT12} − {I})(1 − {t12})(1 − {ts})</>, "주주", F_BL],
+              [<>{EBIT12} − {I}</>, <>({EBIT12} − {I})(1 − {t12}) × {ts}</>, "정부", F_RD],
+              [<>{EBIT12} − {I}</>, <>({EBIT12} − {I}) × {t12}</>, "정부", F_OR],
+            ])}
+            <div style={F_NOTE}>(b) 이자소득세, 주주총부담세 — 현금흐름 합계를 할인하면 기업가치</div>
+            {flow([
+              [I, <>{I}(1 − {tb})</>, "채권자", F_GR],
+              [I, <>1 × {tb}</>, "정부", F_RD],
+              [<>{EBIT12} − {I}</>, <>({EBIT12} − {I})(1 − {ts_})</>, "주주", F_BL],
+              [<>{EBIT12} − {I}</>, <>({EBIT12} − {I}) × {ts_}</>, "정부", F_RD],
+            ])}
+          </FFig>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="2. 개인소득세와 기업가치">
+          <div style={F_P}>
+            <b>(1) 이자소득세만 존재하는 경우</b>
+            <br />① 동일한 사업을 하여 영업위험 및 영업이익(<Fi>EBIT</Fi>)이 동일하지만 단지 자본구조만 다른 <Fi>U</Fi>기업과 <Fi>L</Fi>기업이 있다고 가정한다.
+            <br />② 투자자가 <Fi>L</Fi>기업의 주식을 매입하는 경우 기업의 이자비용으로 인하여 재무레버리지 효과가 발생한다. 또한 이자비용은 법인세를 감소시키며 이러한 이자비용 절세효과는 주주에게 귀속된다.
+            <br />③ 투자자가 <Fi>U</Fi>기업의 주식을 매입하면서 <Fi>L</Fi>기업이 발행한 부채만큼 개인차입하는 경우 주식자체에서는 재무레버리지 효과가 없으나 개인차입으로 인한 재무레버리지효과가 발생한다. 또한 이자비용은 소득세를 감소시킨다.
+            <br />④ 투자자가 <Fi>L</Fi>기업의 주식을 매입하는 전략과 <Fi>U</Fi>기업의 주식을 매입하면서 개인차입하는 전략의 연간 현금흐름은 <Fi>L</Fi>기업의 차입에서 발생하는 이자비용 절세효과인 <Fi>It</Fi>와 개인의 차입에서 발생하는 이자비용 절세효과인 <Fi>It<sub>b</sub></Fi>만큼 차이가 발생한다. (<Fi>It</Fi> − <Fi>It<sub>b</sub></Fi>)의 현재가치 차이를 레버리지이득이라 한다.
+            <br />⑤ 세금효과로 인한 기업가치 증가분을 계산하려면 절세효과가 없는 경우와 비교해야 하므로 면세이자율이 기회비용이 된다. 따라서 레버리지이득에 적용할 할인율은 세금이 면제되는 면세이자율({r0})이다.
+            <br />⑥ 채권자는 회사채 투자시 회사채의 세후 수익률({k12("d")}(1 − {tb}))이 최소한 면세이자율({r0})보다 같거나 커야 회사채에 투자하게 된다. 시장의 균형상태에서는 회사채의 세후 수익률({k12("d")}(1 − {tb}))이 면세이자율({r0})과 같아지게 된다.
+            <br />⑦ 기업이 부채를 차입하여 이자비용이 발생하면 주주의 소득이 감소하여 법인세는 감소하지만 채권자의 소득 증가로 인해 이자소득세가 증가한다.
+            <br />⑧ 이자소득세율이 법인세율보다 큰 경우에는 채권자에게 현금흐름을 귀속시키는 것이 더 많은 세금을 유출시키므로 부채사용을 줄여서 기업가치를 증가시킬 수 있다.
+            <br />⑨ 이자소득세율이 법인세율보다 작은 경우에는 주주에게 현금흐름을 귀속시키는 것이 더 많은 세금을 유출시키므로 부채사용을 늘려서 기업가치를 증가시킬 수 있다.
+            <br />⑩ 이자소득세율과 법인세율이 같은 경우에는 채권자에게 현금흐름을 귀속시키는 것과 주주에게 현금흐름을 귀속시키는 것이 무차별하므로 부채사용을 통해서 기업가치를 증가시킬 수 없다. 결국 이자소득세율과 법인세율이 같다면 자본구조를 변경해도 기업가치는 변하지 않는다.
+            <br />
+            &nbsp;&nbsp;➡ <Fi>MM</Fi>58과 동일한 결론
+          </div>
+          <div style={F_EQ}>⑪ {c12(F_RD, <>{V12("L")} = {V12("U")} + {B12}(<FFrac n={<>{t12} − {tb}</>} d={<>1 − {tb}</>} />)</>)}</div>
+          <table style={{ ...F_TBL, width: "auto" }}>
+            <thead>
+              <tr>
+                <th style={F_TH}>법인세율과 소득세율</th>
+                <th style={F_TH}>세금감소효과</th>
+                <th style={F_TH}>레버리지이득(<Fi>G</Fi>)</th>
+                <th style={F_TH}>기업가치</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                [">", ">", "G > 0", <>{V12("L")} &gt; {V12("U")}</>],
+                ["=", "=", "G = 0", <>{V12("L")} = {V12("U")}</>],
+                ["<", "<", "G < 0", <>{V12("L")} &lt; {V12("U")}</>],
+              ].map(([a, b, g, v], i) => (
+                <tr key={i}>
+                  <td style={F_TDC}>{t12} {a} {tb}</td>
+                  <td style={F_TDC}><Fi>It</Fi> {b} <Fi>It<sub>b</sub></Fi></td>
+                  <td style={F_TDC}><Fi>{g}</Fi></td>
+                  <td style={F_TDC}>{v}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <FFig title="• 그림 18  이자소득세가 존재하는 경우" minWidth={620}>
+            <div style={{ textAlign: "center" }}>
+              {BS12box(<><Fi>U</Fi>기업 <Fi>BS</Fi></>, c12(F_OR, V12("U")), c12(F_BL, S12("U")))}
+              <span style={{ color: F_OR }}>+ {B12}(<FFrac n={<>{t12} − {tb}</>} d={<>1 − {tb}</>} />) →</span>
+              {BS12box(<><Fi>L</Fi>기업 <Fi>BS</Fi></>, c12(F_OR, V12("L")), <>{c12(F_GR, B12)}<br />{c12(F_BL, S12("L"))}</>)}
+            </div>
+            <table style={{ ...F_TBL, width: "auto", margin: "10px auto" }}>
+              <thead>
+                <tr>
+                  <th style={F_TH}>구분</th>
+                  <th style={F_TH}><Fi>CF<sub>0</sub></Fi></th>
+                  <th style={F_TH} colSpan={2}><Fi>CF<sub>t</sub></Fi></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style={F_TDC}><Fi>L</Fi>주식 매입</td>
+                  <td style={{ ...F_TDC, border: `1px solid ${F_RD}` }}>−{S12("L")}</td>
+                  <td style={{ ...F_TDC, border: `1px solid ${F_BL}` }}>+<Fi>EBIT</Fi>(1 − <Fi>t</Fi>)</td>
+                  <td style={{ ...F_TDC, border: `1px solid ${F_BL}` }}>−{I}(1 − <Fi>t</Fi>) {c12(F_OR, <>= −{I} + <Fi>It</Fi></>)}</td>
+                </tr>
+                <tr>
+                  <td style={F_TDC}><Fi>U</Fi>주식 매입<br />(개인)차입</td>
+                  <td style={{ ...F_TDC, border: `1px solid ${F_RD}` }}>−{S12("U")}<br />+{B12}</td>
+                  <td style={{ ...F_TDC, border: `1px solid ${F_BL}` }}>+<Fi>EBIT</Fi>(1 − <Fi>t</Fi>)</td>
+                  <td style={{ ...F_TDC, border: `1px solid ${F_BL}` }}>−{I} + <Fi>It<sub>b</sub></Fi></td>
+                </tr>
+                <tr>
+                  <td style={F_TDC}>합계</td>
+                  <td style={F_TDC}><Fi>G</Fi></td>
+                  <td style={F_TDC}>0</td>
+                  <td style={F_TDC}>+<Fi>It</Fi> − <Fi>It<sub>b</sub></Fi></td>
+                </tr>
+              </tbody>
+            </table>
+            <div style={{ ...F_P, ...F_MATH, fontStyle: "normal", fontSize: 12.5 }}>
+              {I} —{k12("d")}→ <FFrac n={I} d={k12("d")} /> = {B12} &nbsp;&nbsp; <Fi>It</Fi> —{k12("d")}→ <FFrac n={<Fi>It</Fi>} d={k12("d")} /> = <Fi>Bt</Fi> {c12(F_RD, "➡ 이자비용 절세효과의 현가")}
+              <br />
+              <Fi>It</Fi> − <Fi>It<sub>b</sub></Fi> —{k12("d")}(1 − {tb})→ <FFrac n={<><Fi>It</Fi> − <Fi>It<sub>b</sub></Fi></>} d={<>{k12("d")}(1 − {tb})</>} /> = {B12}<FFrac n={<>({t12} − {tb})</>} d={<>(1 − {tb})</>} /> {c12(F_RD, "➡ 레버리지이득")}
+              <br />➡ +{S12("L")} = +{S12("U")} − {B12} + <FFrac n={<>(<Fi>It</Fi> − <Fi>It<sub>b</sub></Fi>)</>} d={<>{k12("d")}(1 − {tb})</>} /> = +{S12("U")} − {B12} + <FFrac n={<>{I}({t12} − {tb})</>} d={<>{k12("d")}(1 − {tb})</>} /> = +{S12("U")} − {B12} + {B12}<FFrac n={<>({t12} − {tb})</>} d={<>(1 − {tb})</>} />
+              <br />
+              {c12(F_OR, <>➡ +{S12("L")} + {B12} = +{S12("U")} + {B12}<FFrac n={<>({t12} − {tb})</>} d={<>(1 − {tb})</>} /> ➡ {V12("L")} = {V12("U")} + {B12}<FFrac n={<>({t12} − {tb})</>} d={<>(1 − {tb})</>} /></>)}
+            </div>
+          </FFig>
+          <div style={F_P}>
+            <b>(2) 이자소득세와 주식소득세가 존재하는 경우</b>
+            <br />① 주식소득세가 존재하는 경우 법인세가 차감된 후의 이익이 주주의 개인소득이 되어 주식소득세 부담이 추가로 발생한다.
+          </div>
+          <div style={F_EQ}>
+            ② {V12("L")} = {V12("U")} + {B12}(<FFrac n={<>{ts_} − {tb}</>} d={<>1 − {tb}</>} />)
+            <br />➡ {V12("L")} = {V12("U")} + {B12}{"{"}<FFrac n={<>1 − (1 − {t12})(1 − {ts}) − {tb}</>} d={<>1 − {tb}</>} />{"}"}
+            <br />➡ {V12("L")} = {V12("U")} + {B12}{"{"}1 − <FFrac n={<>(1 − {t12})(1 − {ts})</>} d={<>1 − {tb}</>} />{"}"}
+          </div>
+          <table style={{ ...F_TBL, width: "auto" }}>
+            <thead>
+              <tr>
+                <th style={F_TH} colSpan={2}>법인세율과 소득세율</th>
+                <th style={F_TH}>세금감소효과</th>
+                <th style={F_TH}>레버리지이득(<Fi>G</Fi>)</th>
+                <th style={F_TH}>기업가치</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                [">", "<", ">", "G > 0", <>{V12("L")} &gt; {V12("U")}</>],
+                ["=", "=", "=", "G = 0", <>{V12("L")} = {V12("U")}</>],
+                ["<", ">", "<", "G < 0", <>{V12("L")} &lt; {V12("U")}</>],
+              ].map(([a, b, c, g, v], i) => (
+                <tr key={i}>
+                  <td style={F_TDC}>{ts_} {a} {tb}</td>
+                  <td style={F_TDC}>(1 − {t12})(1 − {ts}) {b} (1 − {tb})</td>
+                  <td style={F_TDC}><Fi>It*</Fi> {c} <Fi>It<sub>b</sub></Fi></td>
+                  <td style={F_TDC}><Fi>{g}</Fi></td>
+                  <td style={F_TDC}>{v}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="3. 회사채시장의 수요와 공급">
+          <div style={F_P}>
+            ① 회사채의 공급자(기업)
+            <br />
+            &nbsp;&nbsp;❶ 기업이 회사채를 발행하면 이자비용으로 인한 법인세 절감효과를 얻을 수 있으므로 자본조달에 따른 비용부담은 세후타인자본비용({k12("d")}(1 − {t12}))이 된다.
+            <br />
+            &nbsp;&nbsp;❷ 기업이 면세채를 발행하면 이자비용으로 인한 법인세 절감효과를 얻을 수 없으며, 자본조달에 따른 비용부담은 면세이자율({r0})이 된다.
+            <br />
+            &nbsp;&nbsp;❸ 기업은 면세채로 조달할 때보다 자금조달비용이 더 낮거나 같아야 회사채를 발행할 것이므로 공급가능한 회사채의 최대이자율은 면세이자율({r0})이다.
+            <br />
+            &nbsp;&nbsp;❹ 회사채의 공급곡선: {c12(F_BL, <>{k12("d")}(1 − {t12}) ≦ {r0} ➡ {k12("d")} ≦ <FFrac n={r0} d={<>(1 − {t12})</>} /></>)}
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;➡ 모든 기업에 적용되는 법인세율({t12})은 동일하므로 공급곡선은 수평선이 된다.
+            <br />② 회사채의 수요자(개인)
+            <br />
+            &nbsp;&nbsp;❶ 개인이 회사채에 투자한 경우 이자수익에 대한 소득세 부담이 발생하여 세후 수익은 세후회사채이자율({k12("d")}(1 − {tb}))이 된다.
+            <br />
+            &nbsp;&nbsp;❷ 개인이 면세채에 투자한 경우 이자수익에 대한 소득세 부담이 없어 세후 수익은 면세이자율({r0})이 된다.
+            <br />
+            &nbsp;&nbsp;❸ 개인투자자는 면세채에 투자할 때 보다 더 높은 세후 수익을 얻을 수 있는 경우에만 회사채에 투자할 것이므로 개인이 요구하는 최소이자율은 면세이자율({r0})이다.
+            <br />
+            &nbsp;&nbsp;❹ 회사채의 수요곡선: {c12(F_BL, <>{k12("d")}(1 − {tb}) ≧ {r0} ➡ {k12("d")} ≧ <FFrac n={r0} d={<>(1 − {tb})</>} /></>)}
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;➡ 개인소득세는 차등세율이므로 소득세율에 따라 요구하는 회사채 이자율은 서로 다르므로 수요곡선은 우상향의 곡선이 된다.
+          </div>
+          <FFig title="• 그림 19  회사채 시장의 수요와 공급" minWidth={560}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, ...F_MATH, fontStyle: "normal", fontSize: 12.5, textAlign: "center" }}>
+              <div>
+                수요
+                <div style={{ border: "1px solid #8A8F98", borderRadius: 8, padding: "6px 14px", margin: "4px 0" }}>개인</div>
+                {c12(F_RD, <>{tb} = 차등세율</>)}
+              </div>
+              <div style={{ border: `1px dashed ${F_OR}`, borderRadius: 6, padding: 6 }}>
+                {k12("d")}(1 − {tb})
+                <br />≧
+                <br />
+                {r0}
+                <div style={{ color: F_GR, marginTop: 4 }}>{k12("d")}(1 − {tb}) ≧ {r0}</div>
+              </div>
+              <div>
+                <div style={{ border: "1px solid #8A8F98", borderRadius: 8, padding: "4px 8px", margin: 4 }}>회사채<br />(세전{k12("d")})</div>
+                <div style={{ border: "1px solid #8A8F98", borderRadius: 8, padding: "4px 8px", margin: 4 }}>면세채<br />({r0})</div>
+              </div>
+              <div style={{ border: `1px dashed ${F_OR}`, borderRadius: 6, padding: 6 }}>
+                {k12("d")}(1 − {t12})
+                <br />≦
+                <br />
+                {r0}
+                <div style={{ color: F_GR, marginTop: 4 }}>{k12("d")}(1 − {t12}) ≦ {r0}</div>
+              </div>
+              <div>
+                공급
+                <div style={{ border: "1px solid #8A8F98", borderRadius: 8, padding: "6px 14px", margin: "4px 0" }}>기업</div>
+                {c12(F_RD, <>{t12} = 단일세율</>)}
+              </div>
+            </div>
+            <div style={{ textAlign: "center", color: F_GR, marginTop: 8, ...F_MATH, fontStyle: "normal" }}>
+              <FFrac n={r0} d={<>(1 − {tb})</>} /> ≦ {k12("d")} ≦ <FFrac n={r0} d={<>(1 − {t12})</>} />
+            </div>
+          </FFig>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="4. 회사채시장의 균형과 기업가치">
+          <div style={F_P}>
+            ① 밀러모형에서 법인세는 모든 기업에게 단일세율({t12})인 반면, 개인소득세는 개인의 소득수준에 따른 차등세율로 가정하였다. 또한 개인소득세는 채권의 이자소득세에 대한 이자소득세({tb})와 주식투자소득에 대한 주식소득세({ts})로 구분되는데 주식소득세는 0%로 가정하였다.
+            <br />② 회사채 시장에서 수요와 공급이 일치하는 균형상태에서는 법인세율과 개인소득세율이 같게 되며, 회사채시장이 균형이 될 때까지 기업들이 발행한 부채량이 시장의 균형부채발행량이 된다.
+          </div>
+          <div style={F_EQ}>• 수요 = 공급 ➡ <FFrac n={r0} d={<>(1 − {tb})</>} /> = <FFrac n={r0} d={<>(1 − {t12})</>} /> ➡ {tb} = {t12}</div>
+          <div style={F_P}>
+            ③ 균형상태에서는 법인세율과 이자소득세율이 같아서 무부채기업과 부채기업의 가치에 차이가 나지 않는다.
+            <br />④ 밀러모형에서는 경제전체의 최적 부채발행량만 존재할 뿐 개별기업의 최적 부채발행량 또는 최적자본구조는 존재하지 않는다.
+          </div>
+          <FFig title="• 그림 20  밀러의 균형부채이론" minWidth={460}>
+            <div style={{ display: "flex", justifyContent: "center" }}>
+              <FG w={400} h={220} xl="부채량" yl="kd" ox={false} items={[
+                { t: "fn", f: (x) => 2 + 0.003 * Math.pow(x, 3.4), from: 0, to: 8.6, c: F_GR, label: "수요곡선" },
+                { t: "line", pts: [[0, 5.5], [9.5, 5.5]], c: F_RD, label: "공급곡선" },
+                { t: "line", pts: [[5.6, 0], [5.6, 5.5]], c: "#8A8F98", dash: true },
+                { t: "pt", x: 5.6, y: 5.5 },
+                { t: "yt", y: 2, s: "r0", line: false },
+                { t: "txt", x: 0.4, y: 3.2, s: "t > tb → VL > VU", c: "#C7C2B4", size: 9.5 },
+                { t: "txt", x: 6.6, y: 3.6, s: "t < tb → VL < VU", c: "#C7C2B4", size: 9.5 },
+                { t: "txt", x: 1.2, y: 6.3, s: "균형: r0/(1−t) = r0/(1−tb) → t = tb → VL = VU", c: F_OR, size: 9.5 },
+                { t: "xt", x: 5.6, s: "경제전체균형부채량" },
+              ]} />
+            </div>
+          </FFig>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="5. 세율의 변화와 시장균형">
+          <div style={F_P}>
+            ① 법인세율의 증가는 회사채 발행시 이자비용 절세효과를 증가시키므로 공급곡선을 수평 상승시킨다. 따라서 회사채의 전체 균형부채량이 증가하며 시장균형이자율도 상승한다.
+            <br />② 소득세율의 증가는 특정 세율의 투자자가 회사채에 대해서 요구하는 수익률을 증가시키므로 수요곡선의 기울기를 가파르게 한다. 그러나 공급곡선의 변화가 없으므로 시장균형이자율은 변화가 없으나 회사채의 전체 균형부채량은 감소한다.
+          </div>
+          <FFig title="• 그림 21  세율의 변화와 회사채시장의 균형" minWidth={520}>
+            <FGRow>
+              <FG w={250} h={180} xl="B*" yl="kd" ox={false} items={[
+                { t: "fn", f: (x) => 2 + 0.006 * Math.pow(x, 3.2), from: 0, to: 8.2, c: F_GR },
+                { t: "line", pts: [[0, 4], [9, 4]], c: F_RD, label: "t Low" },
+                { t: "line", pts: [[0, 7], [9, 7]], c: F_BL, label: "t High" },
+                { t: "arrow", from: [6.9, 4.3], to: [6.9, 6.6], c: F_OR },
+                { t: "pt", x: 4.9, y: 4 },
+                { t: "pt", x: 6.4, y: 7 },
+                { t: "yt", y: 2, s: "r0", line: false },
+              ]} />
+              <FG w={250} h={180} xl="B*" yl="kd" ox={false} items={[
+                { t: "fn", f: (x) => 2 + 0.006 * Math.pow(x, 3.2), from: 0, to: 8.2, c: F_GR, label: "tb Low" },
+                { t: "fn", f: (x) => 2 + 0.014 * Math.pow(x, 3.2), from: 0, to: 6.6, c: F_BL, label: "tb High" },
+                { t: "line", pts: [[0, 5], [9, 5]], c: F_RD },
+                { t: "pt", x: 4.6, y: 5 },
+                { t: "pt", x: 5.8, y: 5 },
+                { t: "yt", y: 2, s: "r0", line: false },
+              ]} />
+            </FGRow>
+            <div style={{ ...F_NOTE, textAlign: "center" }}>(a) 법인세율의 상승 — 균형부채량 · 이자율 모두 증가 &nbsp;&nbsp;&nbsp; (b) 소득세율의 상승 — 이자율 불변, 균형부채량 감소</div>
+          </FFig>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="6. DeAngelo & Masulis 모형">
+          <div style={F_P}>
+            ① 비부채성감세효과(감가상각비 절세효과, 투자세액공제 등)를 고려하여 단일법인세율하에서 각 기업의 유효법인세율은 달라질 수 있음을 가정하였다.
+            <br />② 유효법인세율이 달라짐에 따라서 수평의 공급곡선이 우하향하는 형태로 변하여 경제전체의 균형부채량뿐만 아니라 개별기업의 최적부채량도 존재할 수 있다.
+          </div>
+          <FFig title="• 그림 22  DeAngelo & Masulis 모형" minWidth={460}>
+            <div style={{ display: "flex", justifyContent: "center" }}>
+              <FG w={400} h={220} xl="부채량" yl="kd" ox={false} items={[
+                { t: "fn", f: (x) => 2 + 0.003 * Math.pow(x, 3.4), from: 0, to: 8.6, c: F_GR, label: "수요곡선" },
+                { t: "line", pts: [[0, 5.5], [9.5, 5.5]], c: F_RD, label: "Miller 공급" },
+                { t: "fn", f: (x) => 8 - 0.08 * x * x, from: 0, to: 7.4, c: F_BL, label: "D&M 공급곡선" },
+                { t: "line", pts: [[5.6, 0], [5.6, 5.5]], c: "#8A8F98", dash: true },
+                { t: "pt", x: 5.6, y: 5.5 },
+                { t: "yt", y: 2, s: "r0", line: false },
+                { t: "txt", x: 0.4, y: 3.0, s: "t > tb → VL > VU", c: "#C7C2B4", size: 9.5 },
+                { t: "xt", x: 5.6, s: "경제전체 · 개별기업 균형부채량" },
+              ]} />
+            </div>
+          </FFig>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin12-miller" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제6절 레버리지이득의 가치 (2차) ---------- */
+function Fin12GainContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const g = <Fi>g</Fi>;
+  const It = <Fi>It</Fi>;
+  const I1t = <><Fi>I<sub>1</sub></Fi><Fi>t</Fi></>;
+  const kdt = <>{k12("d")}{t12}</>;
+  const VU = (gr) => <>{V12("U")} = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={gr ? <>{rho} − {g}</> : rho} /></>;
+  const two = <span style={{ border: `1px solid ${F_RD}`, borderRadius: 4, padding: "0 4px", fontSize: 11, color: F_RD }}>2차</span>;
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F12_EYE} title={<>제6절 레버리지이득의 가치 {two}</>} />
+
+        <ContentBox accent={ACCENT} label="1. 이자비용 절세효과에 적용할 할인율">
+          <div style={F_P}>
+            <b>(1) MM모형 ({k12("d")}사용)</b>
+            <br />① <Fi>MM</Fi>모형에서는 이자비용 절세효과의 위험이 이자비용의 위험과 동일하므로 미래에 발생할 이자비용 절세효과의 현재가치를 구할 때 적용할 할인율로 {k12("d")}를 가정하나, 향후 부채규모가 불확실한 경우 이자비용 절세효과의 위험에 관해 언급하지 않는다.
+            <br />② 부채기업의 자본비용 및 기업가치는 다음과 같다.
+          </div>
+          <div style={F_EQ}>
+            • {b12("S", "L")} = {b12("S", "U")} + ({b12("S", "U")} − {b12("B")})(1 − {t12}){BS12}
+            <br />• {k12("e", "L")} = {rho} + ({rho} − {k12("d")})(1 − {t12}){BS12} = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("S", "L")}
+            <br />• {k12("0", "L")} = {k12("e", "L")}{SV12} + {k12("d")}(1 − {t12}){BV12} = {rho}(1 − {t12}{BV12}) = {rho} − {rho}{t12}{BV12}
+            <br />• {VU(false)}
+            <br />• {V12("L")} = {V12("U")} + {c12(F_RD, <FFrac n={It} d={k12("d")} />)} = {V12("U")} + <Fi>Bt</Fi> = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={k12("0", "L")} />
+          </div>
+          <div style={F_P}>
+            <b>(2) Harris and Pringle(1985) − HR모형 ({rho}사용)</b>
+            <br />① 기업이 부채비율을 항상 일정한 수준으로 유지하는 경우 부채조달액과 이에 따른 이자비용 절세효과는 기업의 향후 영업이익이나 현금흐름에 따라 유사하게 변동할 것이라고 주장한다. 즉 미래 영업이익이 변동하면 기업가치가 변동하고 일정한 부채비율을 유지하기 위해서는 부채조달액이 변동하여 이자비용과 이자비용 절세효과도 변동할 것이므로, 이자비용 절세효과의 변동위험은 영업이익의 변동위험과 동일할 것이라는 것이다.
+            <br />② 부채기업의 자본비용 및 기업가치는 다음과 같다.
+          </div>
+          <div style={F_EQ}>
+            • {b12("S", "L")} = {b12("S", "U")} + ({b12("S", "U")} − {b12("B")}){BS12}
+            <br />• {k12("e", "L")} = {rho} + ({rho} − {k12("d")}){BS12} = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("S", "L")}
+            <br />• {k12("0", "L")} = {k12("e", "L")}{SV12} + {k12("d")}(1 − {t12}){BV12} = {rho} − {kdt}{BV12}
+            <br />• {VU(false)}
+            <br />• {V12("L")} = {V12("U")} + {c12(F_RD, <FFrac n={It} d={rho} />)} = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={k12("0", "L")} />
+            <br />• <Fi>G</Fi> = <FFrac n={<><Fi>Ī<sub>1</sub></Fi><Fi>t</Fi></>} d={<>(1 + {rho})<sup>1</sup></>} /> + <FFrac n={<><Fi>Ī<sub>2</sub></Fi><Fi>t</Fi></>} d={<>(1 + {rho})<sup>2</sup></>} /> + <FFrac n={<><Fi>Ī<sub>3</sub></Fi><Fi>t</Fi></>} d={<>(1 + {rho})<sup>3</sup></>} /> + ⋯ = <FFrac n={It} d={rho} />
+          </div>
+          <div style={F_P}>③ <Fi>MM</Fi>58에서는 이자비용 절세효과에 대한 적절한 할인율로 {rho}를 주장한 셈이고, <Fi>MM</Fi>63에서는 이자비용 절세효과에 대한 적절한 할인율을 {k12("d")}로 수정한 것으로 볼 수 있다.</div>
+          <div style={F_P}>
+            <b>(3) Miles and Ezzell(1980) − ME모형 ({rho}와 {k12("d")}혼용)</b>
+            <br />① 첫해의 이자비용 절세효과는 현재 부채로 확인 가능하므로 {k12("d")}로 할인하고, 그 이후의 이자비용 절세효과는 향후 기업가치가 영업 현금흐름의 변동에 따라 변동할 것이므로, 부채비율을 일정하게 유지하기 위하여 부채조달액도 변하게 되므로 이자비용 절세효과의 위험을 {rho}로 보아 이를 할인할 수 있다. 즉 부채수준을 1년에 한번 조정하여 일정 부채비율을 유지하고자 하는 기업에서 첫해의 절세효과는 {k12("d")}로 이후의 절세효과는 {rho}로 할인하여야 한다고 주장하였다.
+            <br />② 부채기업의 자본비용 및 기업가치는 다음과 같다.
+          </div>
+          <div style={F_EQ}>
+            • {k12("e", "L")} = {rho} + ({rho} − {k12("d")})(1 − <FFrac n={kdt} d={<>1 + {k12("d")}</>} />){BS12}
+            <br />• {k12("0", "L")} = {k12("e", "L")}{SV12} + {k12("d")}(1 − {t12}){BV12} = {rho} − {kdt}{BV12}(<FFrac n={<>1 + {rho}</>} d={<>1 + {k12("d")}</>} />)
+            <br />• {VU(false)}
+            <br />• {V12("L")} = {V12("U")} + {c12(F_RD, <><FFrac n={It} d={rho} />(<FFrac n={<>1 + {rho}</>} d={<>1 + {k12("d")}</>} />)</>)} = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={k12("0", "L")} />
+            <br />• <Fi>G</Fi> = <FFrac n={<><Fi>Ī<sub>1</sub></Fi><Fi>t</Fi></>} d={<>(1 + {k12("d")})<sup>1</sup></>} /> + <FFrac n={<><Fi>Ī<sub>2</sub></Fi><Fi>t</Fi></>} d={<>(1 + {k12("d")})(1 + {rho})<sup>1</sup></>} /> + <FFrac n={<><Fi>Ī<sub>3</sub></Fi><Fi>t</Fi></>} d={<>(1 + {k12("d")})(1 + {rho})<sup>2</sup></>} /> + ⋯ = <FFrac n="1" d={<>(1 + {k12("d")})</>} />{"{"}<FFrac n={It} d={rho} />(1 + {rho}){"}"} = <FFrac n={It} d={rho} />(<FFrac n={<>1 + {rho}</>} d={<>1 + {k12("d")}</>} />)
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="2. 현금흐름의 성장">
+          <div style={F_P}>① <Fi>MM</Fi>모형은 무성장 영구현금흐름을 가정하여 도출된 모형이지만, 현금흐름은 매년 일정한 비율로 성장한다고 가정하는 것이 더 현실적인 경우도 있다.</div>
+          <div style={F_P}>
+            <b>(1) MM모형({k12("d")}사용)</b>
+            <br />① 현금흐름이 영구히 <Fi>g</Fi>%씩 성장한다고 가정할 때 부채기업의 자본비용 및 기업가치는 다음과 같다.
+          </div>
+          <div style={F_EQ}>
+            • {k12("e", "L")} = {rho} + ({rho} − {k12("d")}){"{"}1 − (<FFrac n={kdt} d={<>{k12("d")} − {g}</>} />){"}"}{BS12}
+            <br />• {k12("0", "L")} = {k12("e", "L")}{SV12} + {k12("d")}(1 − {t12}){BV12} = {rho} − {kdt}{BV12} − ({rho} − {k12("d")})(<FFrac n={kdt} d={<>{k12("d")} − {g}</>} />){BV12}
+            <br />• {VU(true)}
+            <br />• {V12("L")} = {V12("U")} + <FFrac n={I1t} d={<>{k12("d")} − {g}</>} /> = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={<>{k12("0", "L")} − {g}</>} />
+          </div>
+          <div style={F_P}>② 현금흐름의 성장여부에 따라 식이 달라진다.</div>
+          <div style={F_P}>
+            <b>(2) Harris and Pringle(1985) − HR모형 ({rho}사용)</b>
+            <br />① 현금흐름이 영구히 <Fi>g</Fi>%씩 성장한다고 가정할 때 부채기업의 자본비용 및 기업가치는 다음과 같다.
+          </div>
+          <div style={F_EQ}>
+            • {b12("S", "L")} = {b12("S", "U")} + ({b12("S", "U")} − {b12("B")}){BS12}
+            <br />• {k12("e", "L")} = {rho} + ({rho} − {k12("d")}){BS12} = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("S", "L")}
+            <br />• {k12("0", "L")} = {k12("e", "L")}{SV12} + {k12("d")}(1 − {t12}){BV12} = {rho} − {kdt}{BV12}
+            <br />• {VU(true)}
+            <br />• {V12("L")} = {V12("U")} + {c12(F_RD, <FFrac n={I1t} d={<>{rho} − {g}</>} />)} = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={<>{k12("0", "L")} − {g}</>} />
+          </div>
+          <div style={F_P}>② 현금흐름 성장여부와 관계없이 식이 동일하다.</div>
+          <div style={F_P}>
+            <b>(3) Miles and Ezzell(1980) − ME모형 ({rho}와 {k12("d")}혼용)</b>
+            <br />① 현금흐름이 영구히 <Fi>g</Fi>%씩 성장한다고 가정할 때 부채기업의 자본비용 및 기업가치는 다음과 같다.
+          </div>
+          <div style={F_EQ}>
+            • {k12("e", "L")} = {rho} + ({rho} − {k12("d")})(1 − <FFrac n={kdt} d={<>1 + {k12("d")}</>} />){BS12}
+            <br />• {k12("0", "L")} = {k12("e", "L")}{SV12} + {k12("d")}(1 − {t12}){BV12} = {rho} − {kdt}{BV12}(<FFrac n={<>1 + {rho}</>} d={<>1 + {k12("d")}</>} />)
+            <br />• {VU(true)}
+            <br />• {V12("L")} = {V12("U")} + {c12(F_RD, <><FFrac n={I1t} d={<>{rho} − {g}</>} />(<FFrac n={<>1 + {rho}</>} d={<>1 + {k12("d")}</>} />)</>)} = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={<>{k12("0", "L")} − {g}</>} />
+          </div>
+          <div style={F_P}>② 현금흐름 성장여부와 관계없이 식이 동일하다.</div>
+          <div style={F_SCROLL}>
+            <table style={{ ...F_TBL, minWidth: 600 }}>
+              <thead>
+                <tr>
+                  <th style={F_TH}></th>
+                  <th style={F_TH}>{k12("d")}로 할인(<Fi>MM</Fi>63)</th>
+                  <th style={F_TH}>{rho}로 할인(<Fi>HP</Fi>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style={F_TDC}>무성장 영구 <Fi>CF</Fi></td>
+                  <td style={F_TDC}>
+                    {b12("S", "L")} = {b12("S", "U")} + ({b12("S", "U")} − {b12("B")})(1 − {t12}){BS12}
+                    <br />{k12("e", "L")} = {rho} + ({rho} − {k12("d")})(1 − {t12}){BS12}
+                    <br />{k12("0", "L")} = {rho}(1 − {t12}{BV12}) = {rho} − {rho}{t12}{BV12}
+                  </td>
+                  <td style={F_TDC}>
+                    {b12("S", "L")} = {b12("S", "U")} + ({b12("S", "U")} − {b12("B")}){BS12}
+                    <br />{k12("e", "L")} = {rho} + ({rho} − {k12("d")}){BS12}
+                    <br />{k12("0", "L")} = {rho} − {kdt}{BV12}
+                  </td>
+                </tr>
+                <tr>
+                  <td style={F_TDC}>고정성장 영구 <Fi>CF</Fi></td>
+                  <td style={F_TDC}>
+                    {b12("S", "L")} : 공식도출이 어려움
+                    <br />{k12("e", "L")} = {rho} + ({rho} − {k12("d")}){"{"}1 − (<FFrac n={kdt} d={<>{k12("d")} − {g}</>} />){"}"}{BS12}
+                    <br />{k12("0", "L")} = {rho} − {kdt}{BV12} − ({rho} − {k12("d")})(<FFrac n={kdt} d={<>{k12("d")} − {g}</>} />){BV12}
+                  </td>
+                  <td style={F_TDC}>
+                    {b12("S", "L")} = {b12("S", "U")} + ({b12("S", "U")} − {b12("B")}){BS12}
+                    <br />{k12("e", "L")} = {rho} + ({rho} − {k12("d")}){BS12}
+                    <br />{k12("0", "L")} = {rho} − {kdt}{BV12}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin12-gain" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제7~10절 파산비용 · 대리비용 · 신호 · 자본조달순위 ---------- */
+function Fin12OtherContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const Bt = <><Fi>B</Fi><Fi>t</Fi></>;
+  const bv = <Fi>B/V</Fi>;
+  const sec = (t) => <div style={{ ...F_P, fontWeight: 700, color: ACCENT, fontSize: 15, marginTop: 4 }}>{t}</div>;
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F12_EYE} title="제7~10절 MM 이후의 자본구조이론" />
+
+        <ContentBox accent={ACCENT} label="제7절 파산비용이론">
+          <div style={F_P}>
+            ① 기업이 부채를 발행할수록 레버리지이득(<Fi>G</Fi>)이 증가하여 기업가치를 상승시키는 측면도 있지만, 채무를 제대로 상환하지 못하는 재무적 곤경상황(financial distress)에 처하게 되어 직간접적인 파산비용이 발생할 확률이 증가하여 기업가치를 하락시키는 측면도 고려해야 한다.
+            <br />② 기업가치가 상승하는 측면과 기업가치가 하락하는 측면을 동시에 고려하여 두 효과가 동일한 지점이 기업가치가 극대화되는 최적자본구조가 된다.
+            <br />③ 파산비용으로 인한 기업가치 감소분은 효율적시장에서 주가하락 또는 자기자본가치의 하락이 발생하므로 파산비용은 주주가 부담한다.
+          </div>
+          <div style={F_EQ}>④ {V12("L")} = {V12("U")} + {Bt} − <Fi>PV</Fi>(기대파산비용)</div>
+          <FFig title="• 그림 23  파산비용과 기업가치" minWidth={460}>
+            <div style={{ display: "flex", justifyContent: "center" }}>
+              <FG w={420} h={220} xl="B/V" yl="기업가치" ox={false} items={[
+                { t: "line", pts: [[0, 2], [9, 8]], c: F_BL, label: "VL = VU + Bt" },
+                { t: "fn", f: (x) => (x < 4 ? 2 + (6 / 9) * x : 2 + (6 / 9) * x - 0.16 * Math.pow(x - 4, 2.2)), from: 4, to: 9, c: F_RD, label: "VL − PV(파산비용)" },
+                { t: "line", pts: [[0, 2], [9, 2]], c: F_GR, label: "VU" },
+                { t: "line", pts: [[6, 2], [6, 6]], c: "#8A8F98", dash: true },
+                { t: "txt", x: 6.15, y: 6.4, s: "PV(기대파산비용)", c: F_OR, size: 9.5 },
+                { t: "txt", x: 6.15, y: 3.6, s: "Bt", c: F_OR, size: 9.5 },
+                { t: "yt", y: 2, s: "VU", line: false },
+                { t: "xt", x: 6, s: "최적자본구조" },
+              ]} />
+            </div>
+          </FFig>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="제8절 대리비용이론">
+          <div style={F_P}>
+            정보비대칭 상황에서 다음과 같은 대리비용이 발생할 수 있다.
+            <br />① 감시비용: 투자자가 경영자를 감시(monitoring)하는데 드는 비용이나 경영자의 행동유인을 변경시키기 위한 비용
+            <br />② 확증비용(구속비용): 경영자 스스로가 투자자의 이익에 반하는 의사결정을 하지 않는다는 것을 확신시키는데 드는 비용
+            <br />③ 잔여손실: 감시비용과 확증비용 이외에 경영자가 투자자의 이익을 최대화시키지 못하여 발생할 수 있는 투자자의 기회비용
+          </div>
+          {sec("1. 자본조달과 대리비용")}
+          <div style={F_P}>
+            <b>(1) 자기자본의 대리비용</b>
+            <br />① 외부주주와 소유경영자(또는 내부주주)간의 이해상충으로 인해 발생하는 대리비용이다.
+            <br />② 소유경영자 자신의 이익이나 효용을 증대시키기 위해 특권적 소비를 하거나 업무를 태만이 하여 발생하는 기업가치의 손실을 말한다.
+            <br />③ 외부주주의 지분율이 높을수록(소유경영자의 지분율이 낮을수록) 또는 지분의 분산정도가 심화될수록 더 크게 발생하는 경향이 있다.
+            <br />④ 자기자본의 대리비용을 방지하기 위하여 경영자에게 주가와 연동된 보상금(스톡옵션)을 지급하거나 외부감사나 사외이사제도를 도입한다. 또는 적대적 <Fi>M&amp;A</Fi>가 활발하게 이루어지거나 경영자 노동시장이 활성화된 경우 자기자본의 대리비용은 감소한다.
+          </div>
+          <div style={F_P}>
+            <b>(2) 부채의 대리비용</b>
+            <br />① 채권자와 주주(또는 소유경영자)간의 이해상충으로 인해 발생하는 대리비용이다.
+            <br />② 부채비율이 높은 기업의 소유경영자가 수익성이 없더라도 위험한 투자안이라면 채택하고(위험선호유인), 수익성이 있는 투자안이라고 하더라도 위험이 작다면 채택되지 않을 수 있으며(과소투자유인), 예상치 못한 갑작스러운 배당이나 자사주매입 등(재산도피유인)으로 채권자에게 손해를 끼치는 의사결정을 할 수 있다.
+            <br />③ 효율적시장에서 채권자들은 자신들이 손해를 입지 않기 위해 좀더 높은 이자율 등을 요구하게 되어 기업의 자본비용이 상승한다.
+            <br />④ 부채의 대리비용을 방지하기 위하여 채권자는 사채계약서를 작성하여 배당이나 투자, 추가적인 사채발행을 제한하거나 인적·물적 담보를 요구한다.
+          </div>
+          <table style={{ ...F_TBL }}>
+            <thead>
+              <tr>
+                <th style={F_TH}>대리비용</th>
+                <th style={F_TH}>자기자본대리비용</th>
+                <th style={F_TH}>타인자본대리비용</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style={F_TDC}>이해상충관계</td><td style={F_TDC}>소유경영자 vs 외부주주</td><td style={F_TDC}>주주 vs 채권자</td></tr>
+              <tr><td style={F_TDC}>발생상황</td><td style={F_TDC}>소유경영자 지분이 낮거나<br />지분 분산정도가 심할 때</td><td style={F_TDC}>부채비율이 높을 때</td></tr>
+              <tr><td style={F_TDC}>발생비용</td><td style={F_TDC}>특권적 소비<br />경영자 태만</td><td style={F_TDC}>위험선호유인(과다투자유인)<br />과소투자유인(수익 투자포기유인)<br />재산도피유인</td></tr>
+              <tr><td style={F_TDC}>방지수단</td><td style={F_TDC}>스톡옵션, 외부감사제도,<br />사외이사제도, 적대적<Fi>M&amp;A</Fi>활성화</td><td style={F_TDC}>사채계약서 작성,<br />인적·물적 담보요구</td></tr>
+            </tbody>
+          </table>
+          <FFig title="• 그림 24  과소투자유인과 위험선호유인" minWidth={560}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+              {[
+                ["과소투자유인", "+10", "+15", "−15", "−5", "수익성이 높은 투자안 ➡ 채무불이행위험 감소 ➡ 부채가치 증가 ➡ 주주 부의 감소 ➡ 수익성이 높은 투자안 기각"],
+                ["위험선호유인", "−10", "−15", "+15", "+5", "위험이 높은 투자안 ➡ 채무불이행위험 증가 ➡ 부채가치 감소 ➡ 주주 부의 증가 ➡ 위험이 높은 투자안 채택"],
+              ].map(([h, npv, db, ds, sn, cap]) => (
+                <div key={h}>
+                  <div style={{ textAlign: "center", ...F_P, fontWeight: 700 }}>{h}</div>
+                  <table style={{ ...F_TBL, fontSize: 12.5 }}>
+                    <tbody>
+                      <tr><td style={F_TD}><Fi>V</Fi> 100</td><td style={F_TD}>{c12(F_GR, <><Fi>B</Fi> 80</>)}<br /><span style={{ border: `1px solid ${F_RD}`, padding: "0 4px" }}>{db}</span> {c12(F_RD, h === "과소투자유인" ? "위험감소" : "")}</td></tr>
+                      <tr><td style={F_TD}>+<Fi>OA</Fi> +50<br />{c12(F_OR, <><Fi>NPV</Fi> {npv}</>)}</td><td style={F_TD}>{c12(F_BL, <><Fi>S</Fi> 20 · +<Fi>S</Fi> +50</>)}<br />{c12(F_OR, <><Fi>NPV</Fi> {npv}</>)} <span style={{ border: `1px solid ${F_RD}`, padding: "0 4px" }}>{ds}</span> {c12(F_RD, h === "위험선호유인" ? "위험감소" : "")}</td></tr>
+                    </tbody>
+                  </table>
+                  <div style={{ textAlign: "center", color: F_BL, ...F_MATH, fontStyle: "normal" }}>주주<Fi>NPV</Fi> = {sn}</div>
+                  <div style={{ ...F_NOTE, marginTop: 4 }}>{cap}</div>
+                </div>
+              ))}
+            </div>
+          </FFig>
+          {sec("2. 대리비용과 최적자본구조")}
+          <div style={F_P}>
+            ① 대리비용으로 인해 기업가치는 감소하고, 효율적시장에서는 기업가치의 감소분만큼 자기자본가치가 감소하므로 대리비용의 최종적인 부담자는 주주가 된다.
+            <br />② 기업이 부채를 더 사용하게 되면 부채의 대리비용은 증가하지만 자기자본의 대리비용이 감소하여 총대리비용이 최소화되어 기업가치가 극대화되는 최적자본구조가 존재하게 된다.
+          </div>
+          <FFig title="• 그림 25  대리비용과 최적자본구조" minWidth={460}>
+            <div style={{ display: "flex", justifyContent: "center" }}>
+              <FG w={420} h={210} xl="B/V" yl="대리비용" ox={false} items={[
+                { t: "fn", f: (x) => 1.2 + 9 / (x + 1.4), from: 0.6, to: 9, c: F_BL, label: "자기자본대리비용" },
+                { t: "fn", f: (x) => 1.2 + 0.012 * Math.pow(x, 3), from: 0.6, to: 8.4, c: F_GR, label: "부채대리비용" },
+                { t: "fn", f: (x) => 2.4 + 9 / (x + 1.4) + 0.012 * Math.pow(x, 3), from: 1, to: 8.2, c: F_RD, label: "총대리비용" },
+                { t: "line", pts: [[4.7, 0], [4.7, 6.4]], c: "#8A8F98", dash: true },
+                { t: "xt", x: 4.7, s: "최적투자규모" },
+              ]} />
+            </div>
+          </FFig>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="제9절 신호이론">
+          <div style={F_P}>
+            ① 경영자가 가진 정보에 기초한 기업의 가치가 시장가격보다 높을 때 기업은 과소평가된 것이고, 경영자는 기업의 진정한 가치를 외부투자자에게 알려 기업가치를 증가시키려 하며, 자본구조의 변경을 통해 외부투자자에게 기업가치에 관한 신호를 전달한다.
+            <br />② 기업의 전망이 양호한 경우 경영자는 이러한 사실을 알리기 위하여 부채발행에 따른 제반 비용에도 불구하고 부채비율을 증가시켜 기업가치에 관한 정보를 외부에 알리고자 노력한다.
+            <br />③ 부채발행을 통해 기업의 긍정적 내부정보를 간접적으로 시장에 알리게 되며, 내부정보에 의한 가격과 시장가격이 동일한 상태(신호균형)에 도달할 때까지 발행한 부채가 기업의 최적자본구조가 된다.
+            <br />④ 경영자가 잘못된 신호를 보내는 경우 엄중한 패널티가 적용된다고 가정한다.
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="제10절 자본조달순위이론">
+          <div style={F_P}>
+            ① <Fi>Myers</Fi>는 정보비대칭이 존재하는 경우 기업의 자본조달은 내부유보자금, 부채발행, 신주발행의 순서로 이루어짐을 주장하였다.
+            <br />② 기업은 내부자금 사용을 선호하며, 자신들의 투자기회에 맞춰서 목표배당성향을 조정한다.
+            <br />③ 외부자금이 필요하다면 가장 먼저 정보비대칭이 적은 증권인 부채를 이용할 것이며, 그 다음으로 전환사채와 같은 혼성증권, 마지막으로 주식을 발행할 것이다.
+            <br />④ 정보비대칭 상황하에서 기업에게 우호적인 내부정보가 있는 경우 부채를 발행하고, 비우호적인 내부정보가 있는 경우 신주를 발행하는 것이 기존주주에게 유리할 수 있다. 이러한 자금조달이 외부에 신호를 전달하여 기업이 부채를 발행하는 경우 외부주주는 이를 유리한 신호로 받아들여 기업가치는 상승할 수 있으며, 신주발행시는 외부주주들이 이를 외면하여 기업가치가 하락할 수 있으므로 기업은 자본조달순서를 따를 수밖에 없을 것이다.
+            <br />⑤ 내부유보자금과 외부 신주발행은 자본조달순위의 처음과 마지막이기 때문에 기업의 최적부채비율이 어떤 것인지에 대한 결론을 내리기 어렵다.
+            <br />⑥ 현실적으로 수익성이 높은 기업들의 부채비율이 낮은데 이러한 기업들이 이자비용 절세효과를 확실히 얻을 수 있음에도 불구하고 부채를 사용하지 않는 사실은 상충이론(trade−off theory)으로 설명이 불가능하다. 하지만 자본조달순위이론에 의하면 수익성이 높은 기업들이 주로 유보자금을 투자자금으로 사용하기 때문에 부채비율이 낮음을 설명할 수 있다.
+          </div>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin12-other" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ===================================================
    재무관리 CH.00 공식 모음 (2026-12-01 사용자 지시)
    - 강의노트 챕터마다 블록 하나. 공식 · 쓰이는 곳 · 의미 · 기호
    - 넣는 기준 (사용자 지시 2026-12-01) : 강의노트에서 형광펜(공식 또는 그 정의 문장) · ★ 표시된 공식만
@@ -10578,6 +12236,98 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
         </ContentBox>
         )}
+        {show("CH.12") && (
+        <ContentBox accent={ACCENT} label="CH.12 MM의 자본구조이론 (교재 Chapter 7)">
+          <F0
+            name="MM(1958) 제1명제 · 제2명제 (법인세 없음)"
+            hl
+            eq={<><Fi>V<sub>L</sub></Fi> = <Fi>V<sub>U</sub></Fi> = <FFrac n={<Fi>EBIT</Fi>} d={<Fi>ρ</Fi>} /> &nbsp;&nbsp; <Fi>k<sub>e</sub><sup>L</sup></Fi> = <Fi>ρ</Fi> + (<Fi>ρ</Fi> − <Fi>k<sub>d</sub></Fi>)<FFrac n={<Fi>B</Fi>} d={<Fi>S<sub>L</sub></Fi>} /> &nbsp;&nbsp; <Fi>k<sub>0</sub><sup>L</sup></Fi> = <Fi>k<sub>0</sub><sup>U</sup></Fi> = <Fi>ρ</Fi></>}
+            where="법인세 없는 완전자본시장에서 부채기업 · 무부채기업 비교"
+            mean="자본구조와 무관하게 기업가치 · WACC 일정 (자가레버리지 · 차익거래). 부채를 쓰면 재무위험만큼 자기자본비용이 선형 증가"
+            sym={[["ρ", "무부채기업 자기자본비용 = 영업위험만 반영한 할인율"]]}
+          />
+          <F0
+            name="MM(1963) 수정 제1명제"
+            hl
+            eq={<><Fi>V<sub>L</sub></Fi> = <Fi>V<sub>U</sub></Fi> + <Fi>B</Fi><Fi>t</Fi> &nbsp;&nbsp; <Fi>V<sub>U</sub></Fi> = <FFrac n={<><Fi>EBIT</Fi>(1 − <Fi>t</Fi>)</>} d={<Fi>ρ</Fi>} /></>}
+            where="법인세가 있을 때 부채기업 가치"
+            mean="이자비용 절세효과 It를 kd로 할인한 현가 Bt(레버리지이득)만큼 부채기업 가치가 큼 → 부채 100%가 최적"
+          />
+          <F0
+            name="MM(1963) 수정 제2명제"
+            hl
+            eq={<><Fi>k<sub>e</sub><sup>L</sup></Fi> = <Fi>ρ</Fi> + (<Fi>ρ</Fi> − <Fi>k<sub>d</sub></Fi>)(1 − <Fi>t</Fi>)<FFrac n={<Fi>B</Fi>} d={<Fi>S<sub>L</sub></Fi>} /></>}
+            where="법인세가 있을 때 부채기업 자기자본비용"
+            mean="법인세 없을 때보다 (1 − t)만큼 재무위험 프리미엄이 작음"
+          />
+          <F0
+            name="MM(1963) 부채기업 WACC"
+            hl
+            star
+            eq={<><Fi>k<sub>0</sub><sup>L</sup></Fi> = <Fi>ρ</Fi>(1 − <Fi>t</Fi><FFrac n={<Fi>B</Fi>} d={<Fi>V<sub>L</sub></Fi>} />) = <Fi>ρ</Fi> − <Fi>ρ</Fi><Fi>t</Fi><FFrac n={<Fi>B</Fi>} d={<Fi>V<sub>L</sub></Fi>} /> &nbsp;&nbsp; <Fi>V<sub>L</sub></Fi> = <FFrac n={<><Fi>EBIT</Fi>(1 − <Fi>t</Fi>)</>} d={<Fi>k<sub>0</sub><sup>L</sup></Fi>} /></>}
+            where="ρ와 부채비율(B/V)만으로 WACC · 기업가치 계산"
+            mean="부채비율 ↑ → WACC ↓ → 기업가치 ↑. B/V = 1이면 k0 = ρ(1 − t)"
+          />
+          <F0
+            name="하마다 모형 (무위험부채, βB = 0)"
+            hl
+            star
+            eq={<>법인세 없음 : <Fi>β<sub>S</sub><sup>L</sup></Fi> = <Fi>β<sub>S</sub><sup>U</sup></Fi>(1 + <FFrac n={<Fi>B</Fi>} d={<Fi>S<sub>L</sub></Fi>} />) &nbsp;&nbsp; 법인세 있음 : <Fi>β<sub>S</sub><sup>L</sup></Fi> = <Fi>β<sub>S</sub><sup>U</sup></Fi>{"{"}1 + (1 − <Fi>t</Fi>)<FFrac n={<Fi>B</Fi>} d={<Fi>S<sub>L</sub></Fi>} />{"}"}</>}
+            where="무부채 주식베타(영업위험) ↔ 부채기업 주식베타(영업 + 재무위험) 변환 · 대용기업 베타 조정"
+            mean="언레버(βL → βU) 후 목표 부채비율로 리레버(βU → βL), 그다음 CAPM으로 ke 계산"
+          />
+          <F0
+            name="위험부채 하마다 모형 (βB > 0)"
+            hl
+            star
+            eq={<><Fi>β<sub>S</sub><sup>L</sup></Fi> = <Fi>β<sub>S</sub><sup>U</sup></Fi> + (<Fi>β<sub>S</sub><sup>U</sup></Fi> − <Fi>β<sub>B</sub></Fi>)(1 − <Fi>t</Fi>)<FFrac n={<Fi>B</Fi>} d={<Fi>S<sub>L</sub></Fi>} /> &nbsp;&nbsp; <Fi>k<sub>d</sub></Fi> = <Fi>R<sub>f</sub></Fi> + {"{"}<Fi>E</Fi>(<Fi>R<sub>m</sub></Fi>) − <Fi>R<sub>f</sub></Fi>{"}"}<Fi>β<sub>B</sub></Fi></>}
+            where="부채베타가 주어진 문제 (kd > Rf)"
+            mean="MM2명제 ke 식의 ρ · kd 자리에 CAPM 식을 대입하면 그대로 도출. t = 0이면 (1 − t) 삭제"
+          />
+          <F0
+            name="자산베타 (법인세 있을 때)"
+            hl
+            eq={<><Fi>β<sub>A</sub><sup>L</sup></Fi> = <Fi>β<sub>S</sub><sup>U</sup></Fi><FFrac n={<Fi>V<sub>U</sub></Fi>} d={<Fi>V<sub>L</sub></Fi>} /> + <Fi>β<sub>B</sub></Fi><FFrac n={<Fi>Bt</Fi>} d={<Fi>V<sub>L</sub></Fi>} /> = <Fi>β<sub>S</sub><sup>L</sup></Fi><FFrac n={<Fi>S<sub>L</sub></Fi>} d={<Fi>V<sub>L</sub></Fi>} /> + <Fi>β<sub>B</sub></Fi><FFrac n={<Fi>B</Fi>} d={<Fi>V<sub>L</sub></Fi>} /></>}
+            where="차변(VU + Bt) · 대변(S + B) 가중평균으로 부채기업 자산베타 계산"
+            mean="법인세가 없으면 βAL = βAU = βSU (MM58 1명제)"
+          />
+          <F0
+            name="법인세율 상승의 효과 (MM63)"
+            hl
+            eq={<>법인세율 ↑ ⇒ <Fi>V<sub>L</sub></Fi> ↓ (<Fi>V<sub>U</sub></Fi> ↓ 폭 &gt; <Fi>Bt</Fi> ↑ 폭) · <Fi>k<sub>e</sub><sup>L</sup></Fi> 불변 · <Fi>WACC</Fi> ↓</>}
+            where="세율 변화가 기업가치 · 자본비용에 주는 영향 판단 (선지형)"
+            mean="ke는 (1 − t)B/S에서 (1 − t)와 S가 같이 줄어 상쇄 → 불변"
+          />
+          <F0
+            name="MM모형 · CCF법 · FCF법 기업가치"
+            hl
+            eq={<><Fi>V<sub>L</sub></Fi> = <Fi>V<sub>U</sub></Fi> + <Fi>B</Fi><Fi>t</Fi> = <FFrac n={<><Fi>FCFF</Fi> + <Fi>It</Fi></>} d={<>세전 <Fi>k<sub>0</sub><sup>L</sup></Fi></>} /> = <FFrac n={<Fi>FCFF</Fi>} d={<Fi>k<sub>0</sub><sup>L</sup></Fi>} /></>}
+            where="같은 기업가치를 세 가지 방식으로 계산"
+            mean="세전 k0 = ke·S/V + kd·B/V (CCF법), k0 = ke·S/V + kd(1 − t)·B/V (FCF법)"
+          />
+          <F0
+            name="밀러 균형부채 · 레버리지이득"
+            hl
+            eq={<><Fi>V<sub>L</sub></Fi> = <Fi>V<sub>U</sub></Fi> + <Fi>B</Fi>{"{"}1 − <FFrac n={<>(1 − <Fi>t</Fi>)(1 − <Fi>t<sub>s</sub></Fi>)</>} d={<>1 − <Fi>t<sub>b</sub></Fi></>} />{"}"} &nbsp;&nbsp; 이자소득세만 : <Fi>V<sub>L</sub></Fi> = <Fi>V<sub>U</sub></Fi> + <Fi>B</Fi><FFrac n={<><Fi>t</Fi> − <Fi>t<sub>b</sub></Fi></>} d={<>1 − <Fi>t<sub>b</sub></Fi></>} /></>}
+            where="개인소득세(이자소득세 tb, 주식소득세 ts)를 고려한 기업가치"
+            mean="회사채시장 균형 : r0/(1 − tb) = r0/(1 − t) → tb = t → VL = VU. 경제전체 균형부채량만 존재, 개별기업 최적자본구조 없음"
+            sym={[["r0", "면세이자율"], ["t*", "주주 총부담세율 = 1 − (1 − t)(1 − ts)"]]}
+          />
+          <F0
+            name="레버리지이득 할인율 (MM · HR · ME)"
+            eq={<>MM : <FFrac n={<Fi>It</Fi>} d={<Fi>k<sub>d</sub></Fi>} /> &nbsp;&nbsp; HR : <FFrac n={<Fi>It</Fi>} d={<Fi>ρ</Fi>} /> &nbsp;&nbsp; ME : <FFrac n={<Fi>It</Fi>} d={<Fi>ρ</Fi>} />(<FFrac n={<>1 + <Fi>ρ</Fi></>} d={<>1 + <Fi>k<sub>d</sub></Fi></>} />)</>}
+            where="절세효과 위험을 어떻게 보느냐에 따라 할인율 선택 (2차)"
+            mean="HR(부채비율 일정 유지) : ke = ρ + (ρ − kd)B/S, k0 = ρ − kd·t·B/V. 성장 g가 있으면 분모를 ρ − g 등으로"
+          />
+          <F0
+            name="파산비용이론"
+            hl
+            eq={<><Fi>V<sub>L</sub></Fi> = <Fi>V<sub>U</sub></Fi> + <Fi>B</Fi><Fi>t</Fi> − <Fi>PV</Fi>(기대파산비용)</>}
+            where="절세효과와 파산비용의 상충 → 최적자본구조"
+            mean="한계 절세효과 = 한계 기대파산비용인 지점이 최적. 파산비용은 주주가 부담"
+          />
+        </ContentBox>
+        )}
       </div>
     </div>
   );
@@ -10590,7 +12340,7 @@ const FIN0_BOOK = {
   4: { title: "Chapter 4 자본자산가격결정모형 (CAPM)", only: ["CH.08"] },
   5: { title: "Chapter 5 차익거래가격결정모형 (APT)", only: ["CH.09"] },
   6: { title: "Chapter 6 효율적 자본시장과 자본조달", only: ["CH.10"] },
-  7: { title: "Chapter 7 자본구조이론", only: ["CH.11"] },
+  7: { title: "Chapter 7 자본구조이론", only: ["CH.11", "CH.12"] },
 };
 const Fin0Book2Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[2]} />;
 const Fin0Book3Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[3]} />;
@@ -10673,6 +12423,15 @@ export const FIN_SUBSECTIONS = {
     { key: "현금흐름", label: "제3절 현금흐름의 분석", frame: "fin11-cf", frameBox: false },
     { key: "자본구조", label: "제4절 자본구조이론의 기초", frame: "fin11-theory", frameBox: false },
   ],
+  "재무관리-12": [
+    { key: "MM58", label: "제1절 MM(1958)의 자본구조이론", frame: "fin12-mm58", frameBox: false },
+    { key: "MM63", label: "제2절 MM(1963) 수정 제1·2명제", frame: "fin12-mm63", frameBox: false },
+    { key: "MM63b", label: "제2절 수정 제3명제 · 제3절 가치평가 비교", frame: "fin12-mm63b", frameBox: false },
+    { key: "CAPM", label: "제4절 MM의 자본구조이론과 CAPM", frame: "fin12-capm", frameBox: false },
+    { key: "Miller", label: "제5절 Miller 균형부채이론", frame: "fin12-miller", frameBox: false },
+    { key: "레버리지이득", label: "제6절 레버리지이득의 가치", frame: "fin12-gain", frameBox: false },
+    { key: "기타", label: "제7~10절 파산비용·대리비용·신호·자본조달순위", frame: "fin12-other", frameBox: false },
+  ],
 };
 
 export const FIN_SUBS_INTRO = {};
@@ -10729,6 +12488,13 @@ export const FIN_FRAMES = {
   "fin11-risk": Fin11RiskContent,
   "fin11-cf": Fin11CfContent,
   "fin11-theory": Fin11TheoryContent,
+  "fin12-mm58": Fin12Mm58Content,
+  "fin12-mm63": Fin12Mm63Content,
+  "fin12-mm63b": Fin12Mm63bContent,
+  "fin12-capm": Fin12CapmContent,
+  "fin12-miller": Fin12MillerContent,
+  "fin12-gain": Fin12GainContent,
+  "fin12-other": Fin12OtherContent,
 };
 
 export const FIN_START_AT = null;
