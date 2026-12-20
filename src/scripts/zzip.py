@@ -64,9 +64,16 @@ def stack(parts, gap=20):
 PW, PH, M = 1654, 2339, 90   # A4 @200dpi
 f_lab = ImageFont.truetype(FONT, 34, index=1); f_sm = ImageFont.truetype(FONT, 26, index=1)
 
-def page(label, sub, prob, sol):
-    """문제는 위, 해설은 맨 아래 (사이에 '해설' 구분선)"""
+f_cnt = ImageFont.truetype(FONT, 24, index=1)
+
+def page(label, sub, prob, sol, k=None, n=None):
+    """문제는 위, 해설은 맨 아래 (사이에 '해설' 구분선). 맨 위에 「전체 n문제 중 k번째」"""
     pg = Image.new("RGB", (PW, PH), "white"); d = ImageDraw.Draw(pg)
+    if k and n:
+        d.text((M, 14), f"전체 {n}문제 중 {k}번째", fill=(150, 150, 150), font=f_cnt)
+        bx0, bx1 = M + 300, PW - M
+        d.rounded_rectangle([bx0, 22, bx1, 32], radius=5, fill=(230, 233, 240))
+        d.rounded_rectangle([bx0, 22, bx0 + int((bx1 - bx0) * k / n), 32], radius=5, fill=(120, 150, 200))
     d.text((M, 50), label, fill=(30, 60, 120), font=f_lab)
     d.text((PW - M, 58), sub, fill=(110, 110, 110), font=f_sm, anchor="ra")
     d.line([(M, 108), (PW - M, 108)], fill=(30, 60, 120), width=3)
@@ -97,8 +104,9 @@ for (k, p), L in _seg.items():
 pages = []
 # 2) 문제 목록 — cfg["ITEMS"] = [(라벨, 문제구간들, 해설구간들, 오른쪽위 표기), ...]
 #    구간 = (원본키, 페이지, y0, y1[, x0, x1])
-for label, ps, ss, sub in cfg["ITEMS"]:
-    pages.append(page(label, sub, stack([crop(*x) for x in ps]), stack([crop(*x) for x in ss])))
+_N = len(cfg["ITEMS"])
+for _k, (label, ps, ss, sub) in enumerate(cfg["ITEMS"], 1):
+    pages.append(page(label, sub, stack([crop(*x) for x in ps]), stack([crop(*x) for x in ss]), _k, _N))
 if pages:
     os.makedirs("prev", exist_ok=True)
     os.makedirs("jp", exist_ok=True)
