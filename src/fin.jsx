@@ -9649,6 +9649,32 @@ const BS12box = (title, left, right) => (
 );
 
 /* ---------- 제1절 MM(1958)의 자본구조이론 ---------- */
+/* 기출 표시 (객잼관 기출 개념문제에 나온 지문) — 분홍 물결 밑줄 + 문제번호 */
+const GX_C = "#F07AA0";
+const gx = (t, k) => (
+  <>
+    <span style={{ textDecorationLine: "underline", textDecorationStyle: "wavy", textDecorationColor: GX_C, textDecorationThickness: 1.5, textUnderlineOffset: 4 }}>{t}</span>
+    <sup style={{ color: GX_C, fontSize: 9.5, fontWeight: 700, marginLeft: 2, whiteSpace: "nowrap" }}>기출 {k}</sup>
+  </>
+);
+const GxLegend = () => (
+  <div style={{ fontSize: 12, color: "#8A8F98", margin: "-6px 0 14px" }}>
+    <span style={{ textDecorationLine: "underline", textDecorationStyle: "wavy", textDecorationColor: GX_C, textUnderlineOffset: 4, color: "#C7C2B4" }}>분홍 물결 밑줄</span>
+    <sup style={{ color: GX_C, fontSize: 9.5, fontWeight: 700 }}> 기출 n</sup> = 객잼관 기출 · 실전 개념문제에 나온 지문 (n = 문제번호)
+  </div>
+);
+
+const GxExtra = ({ items }) => (
+  <div style={{ border: `1px dashed ${GX_C}`, borderRadius: 6, padding: "10px 14px", margin: "14px 0", background: "rgba(240,122,160,0.06)" }}>
+    <div style={{ fontSize: 12.5, fontWeight: 700, color: GX_C, marginBottom: 6 }}>기출 보충 — 교재 본문에는 없지만 기출 해설에서 나온 포인트</div>
+    {items.map(([k, t], i) => (
+      <div key={i} style={{ fontSize: 13.5, lineHeight: 1.85, color: "#C7C2B4" }}>
+        <span style={{ color: GX_C, fontWeight: 700, fontSize: 11.5, marginRight: 6 }}>기출 {k}</span>{t}
+      </div>
+    ))}
+  </div>
+);
+
 function Fin12Mm58Content({ crumbItems }) {
   const ACCENT = F_ACC;
   return (
@@ -9656,14 +9682,15 @@ function Fin12Mm58Content({ crumbItems }) {
       <div style={inner}>
         <Breadcrumb items={crumbItems} />
         <FrameHeader eyebrow={F12_EYE} title={F12_TITLE("제1절 MM(1958)의 자본구조이론")} />
+        <GxLegend />
         <div style={{ ...F_P, marginBottom: 10 }}>
-          <Fi>Modigliani</Fi>와 <Fi>Miller</Fi>(이하 <Fi>MM</Fi>)는 세금이 없는 완전자본시장의 가정하에 자본구조의 변화가 기업가치에 미치는 영향이 없음을 주장하였다.
+          <Fi>Modigliani</Fi>와 <Fi>Miller</Fi>(이하 <Fi>MM</Fi>)는 세금이 없는 완전자본시장의 가정하에 {gx("자본구조의 변화가 기업가치에 미치는 영향이 없음", "실19 가")}을 주장하였다.
         </div>
 
         <ContentBox accent={ACCENT} label="1. MM의 자본구조이론의 가정">
           <div style={F_P}>
             ① {fy("완전자본시장(perfect capital market)을 가정하므로 거래비용이나 세금과 같은 거래마찰적 요")}인이 없으며, 정보가 아무런 제한 없이 이용 가능하다.
-            <br />② 기업은 주식과 채권만 발행하며, 채{fy(<>권은 무위험채권({k12("d")} = <Fi>R<sub>f</sub></Fi>)이며 영구채권이다</>)}.
+            <br />② 기업은 주식과 채권만 발행하며, {gx(<>채{fy(<>권은 무위험채권({k12("d")} = <Fi>R<sub>f</sub></Fi>)</>)}</>, "12④")}{fy("이며 영구채권이다")}.
             <br />③ 기업가치와 자기자본비용의 관계를 분석하기 위해 현금흐름은 가장 단순한 형태인 무성장 영구현금흐름으로 가정한다. ➡ {fy(<><Fi>FCFF</Fi> = {EBIT12}(1 − {t12})</>)}
             <br />④ 개인투자자는 기업과 동일한 이자율로 차입 또는 대출이 가능하다.
             <br />⑤ 기업은 {fy("영업위험이 동일한 동질적 위험집단(homogeneous risk class)으로 구분 가능하다")}. 즉, 영업위험이 동일하면서 자본구조만 다른 기업들이 하나의 위험집단에 속한다.
@@ -9671,7 +9698,7 @@ function Fin12Mm58Content({ crumbItems }) {
         </ContentBox>
 
         <ContentBox accent={ACCENT} label="2. MM의 제1명제">
-          <div style={F_P}>{fy(c12(F_BL, <>기업의 가치는 그 기업의 자본구조와 무관하며, 동일한 영업위험을 부담하는 기업집단의 가중평균자본비용은 서로 다르지 않으며 단 하나의 자본비용({rho})이 존재한다.</>))}</div>
+          <div style={F_P}>{fy(c12(F_BL, <>{gx("기업의 가치는 그 기업의 자본구조와 무관", "44d")}하며, {gx("동일한 영업위험을 부담하는 기업집단의 가중평균자본비용은 서로 다르지 않으며", "12①")} 단 하나의 자본비용({rho})이 존재한다.</>))}</div>
           <div style={F_EQ}>➡ {fy(c12(F_RD, <>{k12("0", "L")} = {k12("0", "U")}</>))} ➡ {fy(c12(F_RD, <>{EBIT12}가 동일한 경우 {V12("L")} = {V12("U")}</>))}</div>
           <div style={F_P}>
             <b>(1) 자가레버리지와 차익거래</b>
@@ -9770,7 +9797,7 @@ function Fin12Mm58Content({ crumbItems }) {
         </ContentBox>
 
         <ContentBox accent={ACCENT} label="3. MM의 제2명제">
-          <div style={F_P}>{fy(c12(F_BL, <>부채사용기업의 자기자본비용은 무부채기업의 자기자본비용에 재무위험프리미엄을 더한 것이며, 재무위험프리미엄은 부채비율(<Fi>B</Fi>/<Fi>S</Fi>)에 비례하여 증가한다.</>))}</div>
+          <div style={F_P}>{fy(c12(F_BL, <>부채사용기업의 자기자본비용은 무부채기업의 자기자본비용에 {gx("재무위험프리미엄을 더한 것", "12③")}이며, 재무위험프리미엄은 부채비율(<Fi>B</Fi>/<Fi>S</Fi>)에 비례하여 증가한다.</>))}</div>
           <div style={F_EQ}>➡ {fy(c12(F_RD, <>{k12("e", "L")} = {rho} + ({rho} − {k12("d")}){BS12}</>))}</div>
           <div style={F_P}>① 자본구조가 다른 기업이라고 하더라도 가중평균자본비용은 동일하므로 이점을 이용하여 부채기업의 자기자본비용을 도출할 수 있다.</div>
           <div style={F_EQ}>
@@ -9984,11 +10011,16 @@ function Fin12Mm58Content({ crumbItems }) {
         <ContentBox accent={ACCENT} label="5. MM이론에 대한 비판">
           <div style={F_P}>
             ① 현실적으로 법인세가 존재한다.
-            <br />② 파산비용, 대리비용, 정보의 비대칭성 등과 같은 시장불완전 요소를 고려하지 못하였다.
+            <br />② 파산비용, 대리비용, 정보의 비대칭성 등과 같은 시장불완전 요소를 고려하지 못하였다. <span style={F_NOTE}>(→ 제7~10절)</span>
             <br />③ 개인과 기업의 차입능력은 현실적으로 다르므로, 기업의 레버리지(firm−made leverage)를 개인의 자가레버리지(home−made leverage)로 완벽히 대체할 수 없다.
             <br />④ 현실적으로 거래비용 등의 거래마찰적 요인으로 차익거래 동기가 작을 수 있다.
           </div>
         </ContentBox>
+        <GxExtra items={[
+          ["12②", "순이익 = (EBIT − I) → 법인세가 없어도 이자비용(부채 크기)에 따라 순이익이 달라진다."],
+          ["12⑤", "부채비율↑ → 이자비용(재무고정비)↑ → 재무레버리지(DFL)↑ → 순이익 · EPS 변동성↑."],
+          ["12④", "MM은 무위험부채 가정 → 부채비율이 올라도 k_d = R_f로 일정 (k_e만 상승, WACC 일정)."],
+        ]} />
         <NotesSection storageKey="notes-fin12-mm58" accent={ACCENT} />
       </div>
     </div>
@@ -10004,12 +10036,13 @@ function Fin12Mm63Content({ crumbItems }) {
       <div style={inner}>
         <Breadcrumb items={crumbItems} />
         <FrameHeader eyebrow={F12_EYE} title={<>제2절 MM(1963)의 수정자본구조이론 <span style={{ color: CRITICAL_COLOR, fontSize: "0.8em" }}>★★★</span></>} />
+        <GxLegend />
         <div style={{ ...F_P, marginBottom: 10 }}>
           <Fi>MM</Fi>은 법인세가 존재할 때 기업이 차입하는 경우에는 이자비용이 법인세를 감소시키는 효과가 존재하나, 개인이 차입하는 자가레버리지를 이용하는 경우에는 세금감소효과가 존재하지 않아 {fy("부채기업과 무부채기업의 가치는 이러한 이자비용의 세금감소효과만큼 차이가 발생")}한다는 것으로 1958년의 연구를 일부 수정하였다.
         </div>
 
         <ContentBox accent={ACCENT} label="1. MM의 수정 제1명제">
-          <div style={F_P}>{fy(c12(F_BL, <>법인세를 고려하는 경우 부채사용기업의 가치는 무부채기업의 가치보다 이자비용 절세효과의 현재가치(<Fi>Bt</Fi>)만큼 더 크다.</>))}</div>
+          <div style={F_P}>{fy(c12(F_BL, <>법인세를 고려하는 경우 {gx(<>부채사용기업의 가치는 무부채기업의 가치보다 이자비용 절세효과의 현재가치(<Fi>Bt</Fi>)만큼 더 크다</>, "01① · 33① · 44a")}.</>))}</div>
           <div style={F_EQ}>➡ {fy(c12(F_RD, <>{V12("L")} = {V12("U")} + {Bt}</>))}</div>
           <div style={F_P}>
             <b>(1) 법인세와 수정 제1명제의 관계</b>
@@ -10244,6 +10277,10 @@ function Fin12Mm63Content({ crumbItems }) {
             </table>
           </div>
         </ContentBox>
+        <GxExtra items={[
+          ["40⑤", "B/V → 1이면 k_0^L = ρ(1 − tB/V) → ρ(1 − t)로 수렴한다. k_d(1 − t)가 아님 (k_d = R_f ≠ ρ)."],
+          ["33①", "V_L = V_U + Bt → 부채를 최대한(100%) 사용하는 것이 최적자본구조."],
+        ]} />
         <NotesSection storageKey="notes-fin12-mm63" accent={ACCENT} />
       </div>
     </div>
@@ -10261,6 +10298,7 @@ function Fin12Mm63bContent({ crumbItems }) {
       <div style={inner}>
         <Breadcrumb items={crumbItems} />
         <FrameHeader eyebrow={F12_EYE} title={<>제2절 MM(1963) — 수정 제3명제 · 법인세율의 변화 / 제3절 기업가치평가 방법의 비교</>} />
+        <GxLegend />
 
         <ContentBox accent={ACCENT} label="3. MM의 수정 제3명제">
           <div style={F_P}>{c12(F_BL, <>신{fy(<>규투자안에 대한 거부율은 {k12("0", "L")}이 되며, 이는 부채사용의 증가로 점차 감소한다</>)}.</>)}</div>
@@ -10360,7 +10398,7 @@ function Fin12Mm63bContent({ crumbItems }) {
           <div style={F_EQ}>• <Fi>k<sub>e</sub></Fi> = {rho} + ({rho} − {k12("d")})(1 − {t12}){BS12} ➡ (1 − {t12}){dn} = <FFrac n={B12} d={<>{S12("L")}{dn}</>} />{up} ➡ <Fi>k<sub>e</sub><sup>L</sup></Fi> 불변</div>
           <div style={F_P}>
             <b>(3) 가중평균자본비용</b>
-            <br />① {fy("이자비용 절세효과가 커지는 효과로 인해 가중평균자본비용이 감소하게 된다")}.
+            <br />① {fy(<>{gx("이자비용 절세효과가 커지는 효과로 인해", "실19 나")} 가중평균자본비용이 감소하게 된다</>)}.
           </div>
           <div style={F_EQ}>• {k12("0", "L")} = {k12("e", "L")}{SV12} + {k12("d")}{c12(F_RD, <>(1 − {t12})↓</>)}{BV12} ➡ {k12("0", "L")}{dn}</div>
           <div style={F_P}>② 정부귀속분의 증가로 인해 {V12("L")}이 감소하므로 <FFrac n={B12} d={V12("L")} />이 증가하여 부채기업의 가중평균자본비용은 감소한다.</div>
@@ -10419,6 +10457,7 @@ function Fin12CapmContent({ crumbItems }) {
       <div style={inner}>
         <Breadcrumb items={crumbItems} />
         <FrameHeader eyebrow={F12_EYE} title="제4절 MM의 자본구조이론과 CAPM" />
+        <GxLegend />
 
         <ContentBox accent={ACCENT} label="1. 법인세가 없는 경우의 하마다 모형">
           <div style={F_P}>
@@ -10694,6 +10733,7 @@ function Fin12MillerContent({ crumbItems }) {
       <div style={inner}>
         <Breadcrumb items={crumbItems} />
         <FrameHeader eyebrow={F12_EYE} title="제5절 Miller 균형부채이론" />
+        <GxLegend />
 
         <ContentBox accent={ACCENT} label="1. 소득세의 과세구조">
           <div style={F_P}>① 이자소득세({tb}): 채권자의 소득인 이자에 대한 소득세</div>
@@ -10907,12 +10947,12 @@ function Fin12MillerContent({ crumbItems }) {
         <ContentBox accent={ACCENT} label="4. 회사채시장의 균형과 기업가치">
           <div style={F_P}>
             ① 밀러모형에서 법인세는 모든 기업에게 단일세율({t12})인 반면, 개인소득세는 개인의 소득수준에 따른 차등세율로 가정하였다. 또한 개인소득세는 채권의 이자소득세에 대한 이자소득세({tb})와 주식투자소득에 대한 주식소득세({ts})로 구분되는데 주식소득세는 0%로 가정하였다.
-            <br />② 회사채 시장에서 수요와 공급이 일치하는 균형상태에서는 법인세율과 개인소득세율이 같게 되며, 회사채시장이 균형이 될 때까지 기업들이 발행한 부채량이 시장의 균형부채발행량이 된다.
+            <br />② {gx("회사채 시장에서 수요와 공급이 일치하는 균형상태에서는 법인세율과 개인소득세율이 같게 되며", "01③ · 40②")}, 회사채시장이 균형이 될 때까지 기업들이 발행한 부채량이 시장의 균형부채발행량이 된다.
           </div>
           <div style={F_EQ}>• 수요 = 공급 ➡ <FFrac n={r0} d={<>(1 − {tb})</>} /> = <FFrac n={r0} d={<>(1 − {t12})</>} /> ➡ {tb} = {t12}</div>
           <div style={F_P}>
             ③ 균형상태에서는 법인세율과 이자소득세율이 같아서 무부채기업과 부채기업의 가치에 차이가 나지 않는다.
-            <br />④ 밀러모형에서는 경제전체의 최적 부채발행량만 존재할 뿐 개별기업의 최적 부채발행량 또는 최적자본구조는 존재하지 않는다.
+            <br />④ 밀러모형에서는 {gx("경제전체의 최적 부채발행량만 존재할 뿐 개별기업의 최적 부채발행량 또는 최적자본구조는 존재하지 않는다", "33④")}.
           </div>
           <FFig title="• 그림 20  밀러의 균형부채이론" minWidth={460}>
             <div style={{ display: "flex", justifyContent: "center" }}>
@@ -10961,8 +11001,8 @@ function Fin12MillerContent({ crumbItems }) {
         </ContentBox>
         <ContentBox accent={ACCENT} label="6. DeAngelo & Masulis 모형">
           <div style={F_P}>
-            ① 비부채성감세효과(감가상각비 절세효과, 투자세액공제 등)를 고려하여 단일법인세율하에서 각 기업의 유효법인세율은 달라질 수 있음을 가정하였다.
-            <br />② 유효법인세율이 달라짐에 따라서 수평의 공급곡선이 우하향하는 형태로 변하여 경제전체의 균형부채량뿐만 아니라 개별기업의 최적부채량도 존재할 수 있다.
+            ① {gx("비부채성감세효과", "실27④")}(감가상각비 절세효과, 투자세액공제 등)를 고려하여 단일법인세율하에서 각 기업의 유효법인세율은 달라질 수 있음을 가정하였다.
+            <br />② 유효법인세율이 달라짐에 따라서 수평의 공급곡선이 우하향하는 형태로 변하여 경제전체의 균형부채량뿐만 아니라 {gx("개별기업의 최적부채량도 존재할 수 있다", "01④ · 33⑤")}.
           </div>
           <FFig title="• 그림 22  DeAngelo & Masulis 모형" minWidth={460}>
             <div style={{ display: "flex", justifyContent: "center" }}>
@@ -10999,6 +11039,7 @@ function Fin12GainContent({ crumbItems }) {
       <div style={inner}>
         <Breadcrumb items={crumbItems} />
         <FrameHeader eyebrow={F12_EYE} title={<>제6절 레버리지이득의 가치 {two}</>} />
+        <GxLegend />
 
         <ContentBox accent={ACCENT} label="1. 이자비용 절세효과에 적용할 할인율">
           <div style={F_P}>
@@ -11134,11 +11175,12 @@ function Fin12OtherContent({ crumbItems }) {
       <div style={inner}>
         <Breadcrumb items={crumbItems} />
         <FrameHeader eyebrow={F12_EYE} title="제7~10절 MM 이후의 자본구조이론" />
+        <GxLegend />
 
         <ContentBox accent={ACCENT} label="제7절 파산비용이론">
           <div style={F_P}>
             ① 기업이 부채를 발행할수록 레버리지이득(<Fi>G</Fi>)이 증가하여 기업가치를 상승시키는 측면도 있지만, 채무를 제대로 상환하지 못하는 재무적 곤경상황(financial distress)에 처하게 되어 직간접적인 파산비용이 발생할 확률이 증가하여 기업가치를 하락시키는 측면도 고려해야 한다.
-            <br />② 기업가치가 상승하는 측면과 기업가치가 하락하는 측면을 동시에 고려하여 두 효과가 동일한 지점이 기업가치가 극대화되는 최적자본구조가 된다.
+            <br />② {gx("기업가치가 상승하는 측면과 기업가치가 하락하는 측면을 동시에 고려", "29① · 33③ · 44b")}하여 두 효과가 동일한 지점이 기업가치가 극대화되는 최적자본구조가 된다.
             <br />③ 파산비용으로 인한 기업가치 감소분은 효율적시장에서 주가하락 또는 자기자본가치의 하락이 발생하므로 파산비용은 주주가 부담한다.
           </div>
           <div style={F_EQ}>④ {V12("L")} = {V12("U")} + {Bt} − <Fi>PV</Fi>(기대파산비용)</div>
@@ -11161,22 +11203,22 @@ function Fin12OtherContent({ crumbItems }) {
         <ContentBox accent={ACCENT} label="제8절 대리비용이론">
           <div style={F_P}>
             정보비대칭 상황에서 다음과 같은 대리비용이 발생할 수 있다.
-            <br />① 감시비용: 투자자가 경영자를 감시(monitoring)하는데 드는 비용이나 경영자의 행동유인을 변경시키기 위한 비용
-            <br />② 확증비용(구속비용): 경영자 스스로가 투자자의 이익에 반하는 의사결정을 하지 않는다는 것을 확신시키는데 드는 비용
+            <br />① {gx("감시비용", "44c")}: 투자자가 경영자를 감시(monitoring)하는데 드는 비용이나 경영자의 행동유인을 변경시키기 위한 비용
+            <br />② {gx("확증비용(구속비용)", "44c")}: 경영자 스스로가 투자자의 이익에 반하는 의사결정을 하지 않는다는 것을 확신시키는데 드는 비용
             <br />③ 잔여손실: 감시비용과 확증비용 이외에 경영자가 투자자의 이익을 최대화시키지 못하여 발생할 수 있는 투자자의 기회비용
           </div>
           {sec("1. 자본조달과 대리비용")}
           <div style={F_P}>
             <b>(1) 자기자본의 대리비용</b>
             <br />① 외부주주와 소유경영자(또는 내부주주)간의 이해상충으로 인해 발생하는 대리비용이다.
-            <br />② 소유경영자 자신의 이익이나 효용을 증대시키기 위해 특권적 소비를 하거나 업무를 태만이 하여 발생하는 기업가치의 손실을 말한다.
-            <br />③ 외부주주의 지분율이 높을수록(소유경영자의 지분율이 낮을수록) 또는 지분의 분산정도가 심화될수록 더 크게 발생하는 경향이 있다.
+            <br />② 소유경영자 자신의 이익이나 효용을 증대시키기 위해 {gx("특권적 소비", "실19 라")}를 하거나 업무를 태만이 하여 발생하는 기업가치의 손실을 말한다.
+            <br />③ {gx("외부주주의 지분율이 높을수록(소유경영자의 지분율이 낮을수록) 또는 지분의 분산정도가 심화될수록 더 크게 발생", "14① · 29⑤ · 40①")}하는 경향이 있다.
             <br />④ 자기자본의 대리비용을 방지하기 위하여 경영자에게 주가와 연동된 보상금(스톡옵션)을 지급하거나 외부감사나 사외이사제도를 도입한다. 또는 적대적 <Fi>M&amp;A</Fi>가 활발하게 이루어지거나 경영자 노동시장이 활성화된 경우 자기자본의 대리비용은 감소한다.
           </div>
           <div style={F_P}>
             <b>(2) 부채의 대리비용</b>
             <br />① 채권자와 주주(또는 소유경영자)간의 이해상충으로 인해 발생하는 대리비용이다.
-            <br />② 부채비율이 높은 기업의 소유경영자가 수익성이 없더라도 위험한 투자안이라면 채택하고(위험선호유인), 수익성이 있는 투자안이라고 하더라도 위험이 작다면 채택되지 않을 수 있으며(과소투자유인), 예상치 못한 갑작스러운 배당이나 자사주매입 등(재산도피유인)으로 채권자에게 손해를 끼치는 의사결정을 할 수 있다.
+            <br />② {gx("부채비율이 높은 기업", "14 · 40④")}의 소유경영자가 {gx("수익성이 없더라도 위험한 투자안이라면 채택하고(위험선호유인)", "29③ · 실19 다")}, {gx("수익성이 있는 투자안이라고 하더라도 위험이 작다면 채택되지 않을 수 있으며(과소투자유인)", "29④ · 실19 다")}, 예상치 못한 갑작스러운 배당이나 자사주매입 등(재산도피유인)으로 채권자에게 손해를 끼치는 의사결정을 할 수 있다.
             <br />③ 효율적시장에서 채권자들은 자신들이 손해를 입지 않기 위해 좀더 높은 이자율 등을 요구하게 되어 기업의 자본비용이 상승한다.
             <br />④ 부채의 대리비용을 방지하기 위하여 채권자는 사채계약서를 작성하여 배당이나 투자, 추가적인 사채발행을 제한하거나 인적·물적 담보를 요구한다.
           </div>
@@ -11218,7 +11260,7 @@ function Fin12OtherContent({ crumbItems }) {
           {sec("2. 대리비용과 최적자본구조")}
           <div style={F_P}>
             ① 대리비용으로 인해 기업가치는 감소하고, 효율적시장에서는 기업가치의 감소분만큼 자기자본가치가 감소하므로 대리비용의 최종적인 부담자는 주주가 된다.
-            <br />② 기업이 부채를 더 사용하게 되면 부채의 대리비용은 증가하지만 자기자본의 대리비용이 감소하여 총대리비용이 최소화되어 기업가치가 극대화되는 최적자본구조가 존재하게 된다.
+            <br />② 기업이 부채를 더 사용하게 되면 부채의 대리비용은 증가하지만 자기자본의 대리비용이 감소하여 {gx("총대리비용이 최소화되어 기업가치가 극대화되는 최적자본구조", "01② · 33②")}가 존재하게 된다.
           </div>
           <FFig title="• 그림 25  대리비용과 최적자본구조" minWidth={460}>
             <div style={{ display: "flex", justifyContent: "center" }}>
@@ -11236,7 +11278,7 @@ function Fin12OtherContent({ crumbItems }) {
         <ContentBox accent={ACCENT} label="제9절 신호이론">
           <div style={F_P}>
             ① 경영자가 가진 정보에 기초한 기업의 가치가 시장가격보다 높을 때 기업은 과소평가된 것이고, 경영자는 기업의 진정한 가치를 외부투자자에게 알려 기업가치를 증가시키려 하며, 자본구조의 변경을 통해 외부투자자에게 기업가치에 관한 신호를 전달한다.
-            <br />② 기업의 전망이 양호한 경우 경영자는 이러한 사실을 알리기 위하여 부채발행에 따른 제반 비용에도 불구하고 부채비율을 증가시켜 기업가치에 관한 정보를 외부에 알리고자 노력한다.
+            <br />② {gx("기업의 전망이 양호한 경우", "실19 마")} 경영자는 이러한 사실을 알리기 위하여 부채발행에 따른 제반 비용에도 불구하고 {gx("부채비율을 증가시켜", "실19 마")} 기업가치에 관한 정보를 외부에 알리고자 노력한다.
             <br />③ 부채발행을 통해 기업의 긍정적 내부정보를 간접적으로 시장에 알리게 되며, 내부정보에 의한 가격과 시장가격이 동일한 상태(신호균형)에 도달할 때까지 발행한 부채가 기업의 최적자본구조가 된다.
             <br />④ 경영자가 잘못된 신호를 보내는 경우 엄중한 패널티가 적용된다고 가정한다.
           </div>
@@ -11244,14 +11286,23 @@ function Fin12OtherContent({ crumbItems }) {
 
         <ContentBox accent={ACCENT} label="제10절 자본조달순위이론">
           <div style={F_P}>
-            ① <Fi>Myers</Fi>는 정보비대칭이 존재하는 경우 기업의 자본조달은 내부유보자금, 부채발행, 신주발행의 순서로 이루어짐을 주장하였다.
+            ① <Fi>Myers</Fi>는 정보비대칭이 존재하는 경우 기업의 자본조달은 {gx("내부유보자금, 부채발행, 신주발행의 순서", "10b · 29② · 실19 바")}로 이루어짐을 주장하였다.
             <br />② 기업은 내부자금 사용을 선호하며, 자신들의 투자기회에 맞춰서 목표배당성향을 조정한다.
             <br />③ 외부자금이 필요하다면 가장 먼저 정보비대칭이 적은 증권인 부채를 이용할 것이며, 그 다음으로 전환사채와 같은 혼성증권, 마지막으로 주식을 발행할 것이다.
             <br />④ 정보비대칭 상황하에서 기업에게 우호적인 내부정보가 있는 경우 부채를 발행하고, 비우호적인 내부정보가 있는 경우 신주를 발행하는 것이 기존주주에게 유리할 수 있다. 이러한 자금조달이 외부에 신호를 전달하여 기업이 부채를 발행하는 경우 외부주주는 이를 유리한 신호로 받아들여 기업가치는 상승할 수 있으며, 신주발행시는 외부주주들이 이를 외면하여 기업가치가 하락할 수 있으므로 기업은 자본조달순서를 따를 수밖에 없을 것이다.
-            <br />⑤ 내부유보자금과 외부 신주발행은 자본조달순위의 처음과 마지막이기 때문에 기업의 최적부채비율이 어떤 것인지에 대한 결론을 내리기 어렵다.
-            <br />⑥ 현실적으로 수익성이 높은 기업들의 부채비율이 낮은데 이러한 기업들이 이자비용 절세효과를 확실히 얻을 수 있음에도 불구하고 부채를 사용하지 않는 사실은 상충이론(trade−off theory)으로 설명이 불가능하다. 하지만 자본조달순위이론에 의하면 수익성이 높은 기업들이 주로 유보자금을 투자자금으로 사용하기 때문에 부채비율이 낮음을 설명할 수 있다.
+            <br />⑤ 내부유보자금과 외부 신주발행은 자본조달순위의 처음과 마지막이기 때문에 {gx("기업의 최적부채비율이 어떤 것인지에 대한 결론을 내리기 어렵다", "01⑤ · 10c · 40③")}.
+            <br />⑥ 현실적으로 수익성이 높은 기업들의 부채비율이 낮은데 이러한 기업들이 이자비용 절세효과를 확실히 얻을 수 있음에도 불구하고 부채를 사용하지 않는 사실은 {gx("상충이론(trade−off theory)으로 설명이 불가능", "10a")}하다. 하지만 자본조달순위이론에 의하면 {gx("수익성이 높은 기업들이 주로 유보자금을 투자자금으로 사용하기 때문에 부채비율이 낮음", "실19 바 · 실27⑤")}을 설명할 수 있다.
           </div>
         </ContentBox>
+        <GxExtra items={[
+          ["44e", "영업현금흐름이 불변이면 V = FCFF / WACC → 최적자본구조에서 WACC가 극소(= 기업가치 최대)."],
+          ["14②④⑤", "부채비율이 높은 기업 : 위험선호 · 과소투자 · 재산도피 유인 → 채권자가 부담하는 부채 대리비용이 높다 (낮은 기업은 반대)."],
+          ["실19 다", "파산가능성이 높은 기업은 NPV < 0이라도 충분히 위험하면 채권자 부를 빼앗아 주주 부가 증가할 수 있다(위험선호유인)."],
+          ["실27①", "성장성이 큰 기업은 채권자가 위험(성장)투자를 막을 수 있어 낮은 부채비율을 유지한다."],
+          ["실27②", "담보자산 가치가 작은 기업은 부채조달비용이 높아 부채비율을 낮게 유지한다."],
+          ["실27③", "고도로 특화된 제품을 생산하는 기업은 파산시 자산 처분가치가 낮아 파산비용이 크므로 부채를 적게 쓴다."],
+          ["실27⑤", "유보이익이 많은 기업은 부채를 적게 사용한다 (자본조달순위이론)."],
+        ]} />
         <NotesSection storageKey="notes-fin12-other" accent={ACCENT} />
       </div>
     </div>
