@@ -628,46 +628,215 @@ function FrameHeader({ eyebrow, title, sub, badge }) {
    화면 1: 과목 선택 (홈)
 =================================================== */
 
+/* CPA 1차 교시별 구성 · 시간 배분 · 풀이 전략 (2025 개편 기준, 사용자 제공 자료) */
+const EXAM_PERIODS = [
+  {
+    no: 1, time: "10:00 ~ 11:40", min: 100, q: 64,
+    parts: [
+      { name: "경영학", q: 32, pt: 80, alloc: 45, subjects: ["경영학", "재무관리"] },
+      { name: "경제원론", q: 32, pt: 80, alloc: 50, subjects: ["경제학"] },
+    ],
+    tips: [
+      ["1교시 시간 잠식 주의", "문항당 평균 약 94초(1.56분)지만 재무관리 · 미시 · 거시 계산문제가 섞여 있어 방심하면 시간이 부족하다."],
+      ["일반경영학 18~20분 컷", "인사 · 조직 · 마케팅 등 일반경영학을 18~20분 안에 빠르게 끊어야 재무관리와 경제원론 계산문제에 시간을 줄 수 있다."],
+    ],
+  },
+  {
+    no: 2, time: "13:40 ~ 15:40", min: 120, q: 80,
+    parts: [
+      { name: "기업법", q: 40, pt: 100, alloc: 35, subjects: ["상법", "외부감사법", "공인회계사법"], note: "최대 40분" },
+      { name: "세법개론", q: 40, pt: 100, alloc: 80, subjects: ["세무회계"] },
+    ],
+    tips: [
+      ["기업법 35분 컷", "상법(총칙 · 상행위 · 회사) + 공인회계사법 · 외부감사법 40문항 — 아는 지문은 즉시 고르고 헷갈리는 지문은 표시만 해두고 넘어가 35분(최대 40분) 안에 끝낸다. 기업법에서 10분을 더 쓰면 세법 계산문제 3~4개를 통째로 날리는 셈."],
+      ["세법 풀이 순서 (국기 · 상증 · 말문제 우선)", "1번부터 순서대로 풀면 앞쪽 법인세 세무조정 · 소득세 · 부가세 계산에서 멘탈과 시간을 소진한다. ① 국세기본법 · 상증세법 · 지방세법 등 단문 · 말문제 ② 법인세 · 소득세 · 부가세 말문제를 20~25분 안에 훑어 기본 점수 확보 → 남은 55분여 동안 계산문제를 난이도 순으로."],
+    ],
+  },
+  {
+    no: 3, time: "16:30 ~ 18:00", min: 90, q: 50,
+    parts: [
+      { name: "회계학 — 재무 · 고급회계", q: 35, approx: true, pt: 150, alloc: 55, subjects: ["재무회계"] },
+      { name: "회계학 — 원가 · 정부회계", q: 15, approx: true, alloc: 30, subjects: ["원가관리회계"], note: "원가 약 10 · 정부 약 5" },
+    ],
+    tips: [
+      ["승부처", "총점 510점 중 150점(약 29.4%). 문항당 평균 108초(1.8분)뿐인 가장 가혹한 교시 — 과락 면하기를 넘어 105~120점(100점 환산 70~80점)을 확보해야 안정권."],
+      ["1단계 — 정부회계 · 말문제 15~20분 선점", "시험지를 받으면 뒷부분 정부회계(5문항 내외)와 재무 · 원가 말문제부터 풀어 15~20분 안에 12~15문항 정답 확정."],
+      ["2단계 — 원가 표준원가 · CVP 공략", "원가관리회계(약 10문항)는 자료 해석이 꼬인 종합문제를 빼면 정형화된 공식 문항이 많다 → 재무회계 고난도 계산보다 먼저."],
+      ["3단계 — 재무 · 고급회계 단원별 선별", "지문 5줄 이하 · 자료가 단순한 단원(재고자산, 유형 · 무형자산, 금융부채, 주당이익 등)부터. 지배력 변동 연결 · 복합금융상품 · 파생상품처럼 자료가 방대한 문항은 마지막 20분에."],
+    ],
+  },
+];
+
+const EXAM_COMMON = {
+  summary: [
+    ["경영학", "32문항", "80점"], ["경제원론", "32문항", "80점"], ["기업법", "40문항", "100점"],
+    ["세법개론", "40문항", "100점"], ["회계학", "50문항", "150점"], ["합계", "194문항", "510점"],
+  ],
+  facts: ["영어는 공인영어시험 성적으로 대체", "회계학 = 전체 배점의 약 29.4%", "회계학 + 세법개론 = 전체 배점의 약 49%"],
+  omr: [
+    ["OMR 마킹 마지노선", "종료 5분 전 알림이 울리기 전에 최소 1차 마킹을 끝낸다. 끝까지 붙잡던 미해결 문항은 종료 2분 전에 과감히 한 번호로 통일해 마킹."],
+  ],
+  skip: [
+    ["<자료> 박스 조건이 5개 이상인 계산문제", "함정이 다층적이라 3분 안에 정확히 풀 확률이 낮고 검산도 어렵다."],
+    ["'옳은 것을 모두 고른 것(ㄱ, ㄴ, ㄷ, ㄹ)' 조합형 말문제", "보기를 100% 알아야 답이 나온다. 확실히 아는 보기 1~2개로 소거되지 않으면 즉시 건너뛴다."],
+    ["90초가 지나도 식의 방향이 안 잡히는 문제", "\"조금만 더 하면 나올 것 같은데\"라는 미련을 버리는 것이 1차 합격의 핵심."],
+    ["중간 계산 숫자가 깔끔하지 않고 끝자리 오차가 생긴 문제", "이미 계산 실수가 난 문제를 처음부터 다시 풀면 최소 3분. 넘기고 새 문제 두 개를 푸는 편이 기대점수가 높다."],
+  ],
+  train: [
+    ["실전 타임테이블 적응", "매주 1회 이상 실제 시간표(10:00 시작 · 18:00 회계학 종료)대로 OMR 마킹까지 포함해 모의고사."],
+    ["과목별 풀이 순서 고정", "'먼저 풀 단원'과 '나중에 풀 단원' 순서를 고정해 시험장에서 고민하는 시간을 없앤다."],
+    ["90초 손절 타이머 훈련", "계산문제를 풀다 90초가 지나면 미련 없이 별표(★) 치고 넘어가는 습관."],
+    ["시간 낭비 오답 별도 관리", "맞힌 문제보다 '3분 이상 쓰고 틀린 문제'를 오답 노트에 따로 기록해 다음 회독에서 먼저 정리."],
+  ],
+};
+
+const fmtSec = (min, q) => {
+  const s = Math.round((min * 60) / q);
+  return s >= 90 ? `${s}초 (${(s / 60).toFixed(1)}분)` : `${s}초`;
+};
+
+function TipList({ items, color }) {
+  return (
+    <div style={{ display: "grid", gap: 8 }}>
+      {items.map(([h, b], i) => (
+        <div key={i} style={{ fontSize: 13.5, lineHeight: 1.75, color: "#C7C2B4" }}>
+          <span style={{ color: color || "#EDE7D9", fontWeight: 700 }}>✔ {h}</span>
+          <span style={{ color: "#5B6470" }}> — </span>
+          {b}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Fold({ title, children, open: init = false, accent = "#8A8F98" }) {
+  const [open, setOpen] = useState(init);
+  return (
+    <div style={{ border: "1px solid #2A3038", borderRadius: 4, background: "#151B22", marginTop: 10 }}>
+      <button
+        onClick={() => setOpen((v) => !v)}
+        style={{ width: "100%", textAlign: "left", cursor: "pointer", background: "transparent", border: "none", padding: "11px 14px", display: "flex", alignItems: "center", gap: 8, color: "#EDE7D9", fontSize: 13.5, fontWeight: 700 }}
+      >
+        <span style={{ color: accent, fontFamily: mono, width: 12 }}>{open ? "▾" : "▸"}</span>
+        {title}
+      </button>
+      {open && <div style={{ padding: "0 14px 14px" }}>{children}</div>}
+    </div>
+  );
+}
+
+function SubjectCard({ s, onSelect }) {
+  const accent = s.color;
+  return (
+    <button
+      onClick={() => onSelect(s)}
+      style={{ textAlign: "left", cursor: "pointer", background: "#171D24", border: "1px solid #2A3038", borderLeft: `4px solid ${accent}`, borderRadius: 4, padding: "14px 16px" }}
+    >
+      <div style={{ fontFamily: mono, fontSize: 11.5, color: accent, marginBottom: 5, letterSpacing: 1 }}>ACCT {s.code}</div>
+      <div style={{ fontFamily: serif, fontSize: 18, fontWeight: 700, color: "#EDE7D9", marginBottom: 3 }}>{s.name}</div>
+      <div style={{ fontSize: 12.5, color: "#8A8F98", lineHeight: 1.5 }}>{s.desc}</div>
+    </button>
+  );
+}
+
 function SubjectScreen({ onSelect }) {
+  const byName = Object.fromEntries(SUBJECTS.map((s) => [s.name, s]));
+  const th = { padding: "7px 8px", fontSize: 12, color: "#8A8F98", fontWeight: 600, borderBottom: "1px solid #3A4048", textAlign: "center", whiteSpace: "nowrap" };
+  const td = { padding: "8px 8px", fontSize: 13, color: "#EDE7D9", borderBottom: "1px solid #22282F", textAlign: "center" };
   return (
     <div style={pageWrap}>
       <div style={inner}>
-        <div style={{ marginBottom: 36 }}>
+        <div style={{ marginBottom: 26 }}>
           <div style={{ fontFamily: mono, fontSize: 12, letterSpacing: 3, color: "#8A8F98", marginBottom: 8 }}>
-            ACCOUNTING STUDY APP
+            ACCOUNTING STUDY APP · CPA 1차
           </div>
           <h1 style={{ fontFamily: serif, fontSize: 24, fontWeight: 700, margin: 0, letterSpacing: -0.3 }}>
-            과목을 선택하세요
+            교시별 과목
           </h1>
           <div style={divider} />
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))", gap: 14 }}>
-          {SUBJECTS.map((s) => {
-            const accent = s.color;
-            return (
-              <button
-                key={s.code}
-                onClick={() => onSelect(s)}
-                style={{
-                  textAlign: "left",
-                  cursor: "pointer",
-                  background: "#171D24",
-                  border: "1px solid #2A3038",
-                  borderLeft: `4px solid ${accent}`,
-                  borderRadius: 4,
-                  padding: "16px 18px",
-                }}
-              >
-                <div style={{ fontFamily: mono, fontSize: 12, color: accent, marginBottom: 6, letterSpacing: 1 }}>
-                  ACCT {s.code}
-                </div>
-                <div style={{ fontFamily: serif, fontSize: 19, fontWeight: 700, color: "#EDE7D9", marginBottom: 4 }}>{s.name}</div>
-                <div style={{ fontSize: 13, color: "#8A8F98", lineHeight: 1.5 }}>{s.desc}</div>
-              </button>
-            );
-          })}
-        </div>
+        {EXAM_PERIODS.map((p) => {
+          const marking = p.min - p.parts.reduce((a, x) => a + x.alloc, 0);
+          const colorOf = byName[p.parts[0].subjects[0]].color;
+          return (
+            <section key={p.no} style={{ marginBottom: 30 }}>
+              <div style={{ display: "flex", alignItems: "baseline", gap: 10, flexWrap: "wrap", marginBottom: 10 }}>
+                <span style={{ fontFamily: serif, fontSize: 20, fontWeight: 700, color: "#EDE7D9" }}>{p.no}교시</span>
+                <span style={{ fontFamily: mono, fontSize: 13, color: colorOf }}>{p.time}</span>
+                <span style={{ fontSize: 12.5, color: "#8A8F98" }}>
+                  {p.min}분 · {p.q}문항 · 문항당 평균 {fmtSec(p.min, p.q)}
+                </span>
+              </div>
+
+              <div style={{ overflowX: "auto", border: "1px solid #2A3038", borderRadius: 4, background: "#151B22", marginBottom: 12 }}>
+                <table style={{ borderCollapse: "collapse", width: "100%", minWidth: 520 }}>
+                  <thead>
+                    <tr>
+                      <th style={{ ...th, textAlign: "left" }}>과목</th>
+                      <th style={th}>문항</th>
+                      <th style={th}>배점</th>
+                      <th style={th}>배분 시간</th>
+                      <th style={th}>문항당</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {p.parts.map((x, i) => (
+                      <tr key={i}>
+                        <td style={{ ...td, textAlign: "left" }}>
+                          {x.name}
+                          {x.note && <span style={{ fontSize: 11.5, color: "#8A8F98" }}> ({x.note})</span>}
+                        </td>
+                        <td style={td}>{x.approx ? "약 " : ""}{x.q}</td>
+                        {x.pt != null && <td style={td} rowSpan={p.parts.filter((y) => y.pt == null).length + 1}>{x.pt}점</td>}
+                        <td style={{ ...td, color: "#E0A050", fontWeight: 700 }}>{x.alloc}분</td>
+                        <td style={td}>{x.approx ? "약 " : ""}{fmtSec(x.alloc, x.q)}</td>
+                      </tr>
+                    ))}
+                    <tr>
+                      <td style={{ ...td, textAlign: "left", color: "#8A8F98" }}>OMR 마킹</td>
+                      <td style={td}>—</td>
+                      <td style={td}>—</td>
+                      <td style={{ ...td, color: "#E0A050", fontWeight: 700 }}>{marking}분</td>
+                      <td style={td}>—</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: 12 }}>
+                {p.parts.flatMap((x) => x.subjects).map((n) => byName[n] && <SubjectCard key={n} s={byName[n]} onSelect={onSelect} />)}
+              </div>
+
+              <Fold title={`${p.no}교시 풀이 꿀팁`} accent={colorOf}>
+                <TipList items={p.tips} color={colorOf} />
+              </Fold>
+            </section>
+          );
+        })}
+
+        <section style={{ marginBottom: 20 }}>
+          <div style={{ fontFamily: serif, fontSize: 20, fontWeight: 700, color: "#EDE7D9", marginBottom: 10 }}>시험 운영 전략</div>
+          <Fold title="시험 구성 · 배점 (2025 개편)">
+            <table style={{ borderCollapse: "collapse", width: "100%", maxWidth: 420 }}>
+              <tbody>
+                {EXAM_COMMON.summary.map((r, i) => (
+                  <tr key={i}>
+                    {r.map((c, j) => (
+                      <td key={j} style={{ ...td, textAlign: j ? "center" : "left", fontWeight: i === EXAM_COMMON.summary.length - 1 ? 700 : 400 }}>{c}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div style={{ marginTop: 10, fontSize: 13, color: "#C7C2B4", lineHeight: 1.8 }}>
+              {EXAM_COMMON.facts.map((f, i) => <div key={i}>· {f}</div>)}
+            </div>
+          </Fold>
+          <Fold title="OMR 마킹 마지노선"><TipList items={EXAM_COMMON.omr} /></Fold>
+          <Fold title="즉시 넘길 '버릴 문제' 4가지 기준 (별표 ★ 치고 다음 문제로)"><TipList items={EXAM_COMMON.skip} /></Fold>
+          <Fold title="시험 전 실전 모의고사 훈련 체크포인트"><TipList items={EXAM_COMMON.train} /></Fold>
+        </section>
       </div>
     </div>
   );
