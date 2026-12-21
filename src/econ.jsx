@@ -112,6 +112,87 @@ const ECONOMICS_CATEGORIES = {
 /* ===================================================
    화면: 경제학 챕터 목록 (미시경제/거시경제 탭 + Part별 그룹)
 =================================================== */
+/* 경제학 주요문제 한 달 문제풀이 계획 (2026-12-22 ~ 2027-01-20, 짜집기 PDF 「k번째」 기준) */
+const ECON_PLAN = [["2026-12-22", "화", "미시1장 · 미시2장 · 미시3장", "32"], ["2026-12-23", "수", "미시4장 · 미시5장 · 미시6장 1~10번째", "37"], ["2026-12-24", "목", "미시6장 11~44번째", "34"], ["2026-12-25", "금", "미시6장 45~57번째 · 미시7장 · 미시8장 1~13번째", "35"], ["2026-12-26", "토", "미시8장 14~19번째 · 미시9장 · 미시10장", "35"], ["2026-12-27", "일", "미시11장 · 미시12장 1~9번째", "34"], ["2026-12-28", "월", "주간 복습 — 이번 주 ★ 표시 · 틀린 문제 재풀이", "—"], ["2026-12-29", "화", "미시12장 10~21번째 · 미시13장 1~22번째", "34"], ["2026-12-30", "수", "미시13장 23~38번째 · 거시1장", "31"], ["2026-12-31", "목", "거시2장 · 거시3장 · 거시4장", "41"], ["2027-01-01", "금", "거시5장 · 미시14장 · 미시15장", "32"], ["2027-01-02", "토", "미시16장 · 거시6장 · 거시7장", "37"], ["2027-01-03", "일", "거시8장 · 거시9장", "30"], ["2027-01-04", "월", "주간 복습 — 이번 주 ★ 표시 · 틀린 문제 재풀이", "—"], ["2027-01-05", "화", "거시10장", "34"], ["2027-01-06", "수", "미시17장 · 미시18장 · 미시19장 · 거시11장 1~6번째", "36"], ["2027-01-07", "목", "거시11장 7~32번째 · 거시12장 1~9번째", "35"], ["2027-01-08", "금", "거시12장 10~17번째 · 거시13장", "36"], ["2027-01-09", "토", "거시14장 · 미시20장 1~9번째", "33"], ["2027-01-10", "일", "미시20장 10~22번째 · 미시21장 · 미시22장 1~13번째", "34"], ["2027-01-11", "월", "주간 복습 — 이번 주 ★ 표시 · 틀린 문제 재풀이", "—"], ["2027-01-12", "화", "미시22장 14~37번째 · 미시24장 1~11번째", "35"], ["2027-01-13", "수", "미시24장 12~16번째 · 거시15장 · 거시16장 · 거시17장 · 거시18장", "35"], ["2027-01-14", "목", "거시19장 · 거시20장 1~23번째", "34"], ["2027-01-15", "금", "거시20장 24~42번째 · 거시21장 1~15번째", "34"], ["2027-01-16", "토", "거시21장 16~32번째 · 거시22장 1~18번째", "35"], ["2027-01-17", "일", "거시22장 19~29번째 · 거시23장", "34"], ["2027-01-18", "월", "주간 복습 — 이번 주 ★ 표시 · 틀린 문제 재풀이", "—"], ["2027-01-19", "화", "최종 복습 — 전체 ★ 문제 · 3분 넘게 쓰고 틀린 문제 재풀이", "—"], ["2027-01-20", "수", "최종 복습 — 오답 2회차 · 앱 퀴즈 전체 돌리기", "—"]];
+function EconPlan({ accent }) {
+  const KEY = "econ-plan-2612";
+  const [open, setOpen] = useState(false);
+  const [done, setDone] = useState({});
+  const ok = typeof window !== "undefined" && window.storage && typeof window.storage.get === "function";
+  useEffect(() => {
+    if (!ok) return;
+    (async () => {
+      try {
+        const r = await window.storage.get(KEY, false);
+        if (r && r.value) setDone(JSON.parse(r.value));
+      } catch (e) {}
+    })();
+  }, []);
+  const toggle = (d) => {
+    const next = { ...done, [d]: !done[d] };
+    setDone(next);
+    if (ok) window.storage.set(KEY, JSON.stringify(next), false).catch(() => {});
+  };
+  const t = new Date();
+  const today = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+  const todayRow = ECON_PLAN.find((r) => r[0] === today);
+  const isNum = (c) => /^\d+$/.test(c);
+  const solved = ECON_PLAN.filter((r) => done[r[0]] && isNum(r[3])).reduce((a, r) => a + Number(r[3]), 0);
+  const td = { padding: "7px 8px", fontSize: 13, color: "#EDE7D9", borderBottom: "1px solid #22282F", verticalAlign: "top" };
+  return (
+    <div style={{ border: `1px solid ${accent}`, borderRadius: 4, background: "#151B22", marginBottom: 20 }}>
+      <button
+        onClick={() => setOpen((v) => !v)}
+        style={{ width: "100%", textAlign: "left", cursor: "pointer", background: "transparent", border: "none", padding: "12px 14px", color: "#EDE7D9" }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14.5, fontWeight: 700, flexWrap: "wrap" }}>
+          <span style={{ color: accent, fontFamily: mono, width: 12 }}>{open ? "▾" : "▸"}</span>
+          한 달 문제풀이 계획표
+          <span style={{ fontSize: 12, color: "#8A8F98", fontWeight: 400 }}>12/22 ~ 1/20 · 주요문제 827 · 완료 {solved}문제</span>
+        </div>
+        {todayRow && (
+          <div style={{ fontSize: 13, color: "#C7C2B4", marginTop: 6, paddingLeft: 20 }}>
+            오늘 <b style={{ color: "#9BD08A" }}>{todayRow[2]}</b>
+            {isNum(todayRow[3]) && ` (${todayRow[3]}문제)`}
+            {done[today] && <span style={{ color: "#7DBB6A" }}> ✓ 완료</span>}
+          </div>
+        )}
+      </button>
+      {open && (
+        <div style={{ padding: "0 14px 14px" }}>
+          <div style={{ overflowX: "auto" }}>
+            <table style={{ borderCollapse: "collapse", width: "100%", minWidth: 520 }}>
+              <tbody>
+                {ECON_PLAN.map(([d, w, s, c]) => {
+                  const rev = s.includes("복습");
+                  const isToday = d === today;
+                  return (
+                    <tr key={d} style={{ background: isToday ? "rgba(125,187,106,0.10)" : "transparent", opacity: done[d] ? 0.5 : 1 }}>
+                      <td style={{ ...td, width: 28 }}>
+                        <input type="checkbox" checked={!!done[d]} onChange={() => toggle(d)} style={{ cursor: "pointer" }} />
+                      </td>
+                      <td style={{ ...td, whiteSpace: "nowrap", color: isToday ? "#9BD08A" : "#8A8F98", fontFamily: mono, fontSize: 12.5 }}>
+                        {d.slice(5).replace("-", "/")} {w}
+                      </td>
+                      <td style={{ ...td, color: rev ? "#E0A050" : "#EDE7D9", fontWeight: rev ? 700 : 400, textDecoration: done[d] ? "line-through" : "none" }}>{s}</td>
+                      <td style={{ ...td, textAlign: "right", whiteSpace: "nowrap", color: "#8A8F98" }}>{isNum(c) ? `${c}문제` : ""}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <div style={{ fontSize: 12.5, color: "#8A8F98", lineHeight: 1.8, marginTop: 10 }}>
+            · 「k~m번째」 = 짜집기 PDF 위 「전체 N문제 중 k번째」 기준 · 미시 23장은 주요문제 리스트에 없음
+            <br />· 문제당 약 90초 — 넘으면 ★ 치고 넘어가기 · ★ 문제와 3분 넘게 쓰고 틀린 문제는 월요일 복습에서 다시
+            <br />· 미시 1~9장 · 거시 1~2장은 풀기 전에 앱 주요문제 OX 퀴즈 먼저 · 밀리면 그 주 월요일 복습일에 채우기
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function EconomicsChapterScreen({ onHome, onOpen, search, quiz = {}, onQuiz, QuizButton }) {
   const [tab, setTab] = useState("미시경제");
   const ACCENT = SUBJECT_COLOR["경제학"];
@@ -133,6 +214,8 @@ function EconomicsChapterScreen({ onHome, onOpen, search, quiz = {}, onQuiz, Qui
         </div>
 
         {search}
+
+        <EconPlan accent={ACCENT} />
 
         <div style={{ display: "flex", gap: 8, marginBottom: 20 }}>
           {Object.keys(ECONOMICS_CATEGORIES).map((t) => {
