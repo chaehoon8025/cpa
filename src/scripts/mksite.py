@@ -9,7 +9,7 @@
 import os, sys, subprocess, datetime
 
 ESBUILD = "/opt/npm-tools/node_modules/@esbuild/linux-x64/bin/esbuild"
-NEED = ["app.jsx", "common.jsx", "tax.jsx", "fa.jsx", "econ.jsx", "law.jsx", "biz.jsx", "cost.jsx", "fin.jsx", "quiz.jsx", "quiz_tax.js"]
+NEED = ["app.jsx", "common.jsx", "tax.jsx", "fa.jsx", "econ.jsx", "law.jsx", "biz.jsx", "cost.jsx", "fin.jsx", "audit.jsx", "quiz.jsx", "quiz_tax.js"]
 
 src = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "/home/claude/full")
 repo = os.path.abspath(sys.argv[2] if len(sys.argv) > 2 else "/home/claude/cpa")

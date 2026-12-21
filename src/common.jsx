@@ -36,6 +36,8 @@ const CATEGORY_SUBJECT = {
   회사편: { label: "상법", screen: "law" },
   상행위편: { label: "상법", screen: "law" },
   재무관리: { label: "재무관리", screen: "finance" },
+  외감법: { label: "외부감사법", screen: "audit" },
+  공회법: { label: "공인회계사법", screen: "cpalaw" },
 };
 
 const CHAPTER_WORKSHEETS = {

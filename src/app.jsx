@@ -54,6 +54,8 @@ import {
 import { COST_SUBSECTIONS, COST_SUBS_INTRO, COST_FRAMES } from "./cost.jsx";
 import { QuizScreen, QuizButton } from "./quiz.jsx";
 import { TAX_QUIZ } from "./quiz_tax.js";
+import { AUDIT_CATEGORIES, AUDIT_WORKSHEETS, AUDIT_FRAMES, AuditChapterScreen } from "./audit.jsx";
+Object.assign(CHAPTER_WORKSHEETS, AUDIT_WORKSHEETS);
 import { FIN_CATEGORIES, FIN_SUBSECTIONS, FIN_SUBS_INTRO, FIN_FRAMES, FinanceChapterScreen } from "./fin.jsx";
 
 /* ===================================================
@@ -89,6 +91,7 @@ const FRAMES = {
   ...LAW_FRAMES,
   ...COST_FRAMES,
   ...FIN_FRAMES,
+  ...AUDIT_FRAMES,
 };
 
 /* ===================================================
@@ -101,6 +104,7 @@ function chapterTitle(category, num) {
   if (LAW_CATEGORIES[category]) return num === 0 ? "두문자 모음" : LAW_CATEGORIES[category][num - 1];
   if (category === "경영학") return BUSINESS_PARTS.flatMap((p) => p.chapters)[num - 1];
   if (FIN_CATEGORIES[category]) return num === 0 ? "공식 모음" : FIN_CATEGORIES[category][num - 1];
+  if (AUDIT_CATEGORIES[category]) return AUDIT_CATEGORIES[category][num - 1];
   return null;
 }
 
@@ -177,6 +181,8 @@ function resolveStartRoute() {
       title = BUSINESS_PARTS.flatMap((p) => p.chapters)[num - 1];
     } else if (FIN_CATEGORIES[category]) {
       title = FIN_CATEGORIES[category][num - 1];
+    } else if (AUDIT_CATEGORIES[category]) {
+      title = AUDIT_CATEGORIES[category][num - 1];
     }
     if (!title) return { screen: "home" };
     const chapter = { category, num, title };
@@ -278,6 +284,8 @@ function CpaExamAppRouter({ route, setRoute }) {
           else if (s.name === "경영학") setRoute({ screen: "business" });
           else if (s.name === "상법") setRoute({ screen: "law" });
           else if (s.name === "재무관리") setRoute({ screen: "finance" });
+          else if (s.name === "외부감사법") setRoute({ screen: "audit" });
+          else if (s.name === "공인회계사법") setRoute({ screen: "cpalaw" });
           else setRoute({ screen: "soon-subject", subject: s });
         }}
       />
@@ -338,6 +346,27 @@ function CpaExamAppRouter({ route, setRoute }) {
             backScreen: "economics",
             backLabel: "경제학",
           });
+        }}
+      />
+    );
+  }
+
+  if (route.screen === "audit" || route.screen === "cpalaw") {
+    const law = route.screen === "audit" ? "외감법" : "공회법";
+    const label = route.screen === "audit" ? "외부감사법" : "공인회계사법";
+    return (
+      <AuditChapterScreen
+        key={law}
+        law={law}
+        search={subjectSearch(label)}
+        quiz={TAX_QUIZ}
+        QuizButton={QuizButton}
+        onQuiz={(ch) => setRoute({ screen: "quiz", chapter: ch })}
+        onHome={goHome}
+        onOpen={(ch) => {
+          const direct = CHAPTER_WORKSHEETS[`${ch.category}-${ch.num}`];
+          if (direct) setRoute({ screen: "frame", chapter: ch, sub: { label: ch.title, frame: direct }, direct: true });
+          else setRoute({ screen: "soon-chapter", chapter: ch, backScreen: route.screen, backLabel: label });
         }}
       />
     );
