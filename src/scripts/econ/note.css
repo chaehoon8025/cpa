@@ -1,0 +1,10 @@
+body{margin:0;font-family:'Noto Sans CJK KR',sans-serif;background:#fff}
+.b{width:1440px;border:3px solid #6E8FC9;border-radius:14px;padding:18px 26px;box-sizing:border-box;font-size:27px;line-height:1.55;color:#222}
+.t{font-weight:700;color:#3F63A8;margin-bottom:8px;font-size:28px}
+table{border-collapse:collapse;width:100%;margin:4px 0}
+td,th{border:1px solid #C9D3E6;padding:7px 12px;vertical-align:top}
+th{background:#EEF3FB;color:#3F63A8;white-space:nowrap;font-weight:700}
+.f{font-family:'Noto Serif CJK KR',serif;font-weight:700;white-space:nowrap}
+.tip{margin-top:8px;padding:8px 14px;background:#FFF7E0;border-left:6px solid #E0A050;border-radius:6px}
+.a{float:right;color:#D9785F;font-weight:700}
+i{font-family:'Noto Serif CJK KR',serif}

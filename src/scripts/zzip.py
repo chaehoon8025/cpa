@@ -66,29 +66,34 @@ f_lab = ImageFont.truetype(FONT, 34, index=1); f_sm = ImageFont.truetype(FONT, 2
 
 f_cnt = ImageFont.truetype(FONT, 24, index=1)
 
-def page(label, sub, prob, sol, k=None, n=None):
-    """문제는 위, 해설은 맨 아래 (사이에 '해설' 구분선). 맨 위에 「전체 n문제 중 k번째」"""
-    pg = Image.new("RGB", (PW, PH), "white"); d = ImageDraw.Draw(pg)
+def _head(pg, label, sub, k, n, sol=False):
+    d = ImageDraw.Draw(pg)
     if k and n:
         d.text((M, 14), f"전체 {n}문제 중 {k}번째", fill=(150, 150, 150), font=f_cnt)
         bx0, bx1 = M + 300, PW - M
         d.rounded_rectangle([bx0, 22, bx1, 32], radius=5, fill=(230, 233, 240))
         d.rounded_rectangle([bx0, 22, bx0 + int((bx1 - bx0) * k / n), 32], radius=5, fill=(120, 150, 200))
-    d.text((M, 50), label, fill=(30, 60, 120), font=f_lab)
+    col = (200, 70, 70) if sol else (30, 60, 120)
+    d.text((M, 50), label + (" · 해설" if sol else ""), fill=col, font=f_lab)
     d.text((PW - M, 58), sub, fill=(110, 110, 110), font=f_sm, anchor="ra")
-    d.line([(M, 108), (PW - M, 108)], fill=(30, 60, 120), width=3)
-    top, bot, gap = 130, PH - 60, 80
-    sc = min(1.0, (PW - 2 * M) / max(prob.size[0], sol.size[0]))
-    if (prob.size[1] + sol.size[1]) * sc + gap > bot - top:
-        sc = (bot - top - gap) / (prob.size[1] + sol.size[1])
-    pr = prob.resize((int(prob.size[0] * sc), int(prob.size[1] * sc)), Image.LANCZOS)
-    so = sol.resize((int(sol.size[0] * sc), int(sol.size[1] * sc)), Image.LANCZOS)
-    pg.paste(pr, (M, top))
-    y = bot - so.size[1]; ly = y - 35
-    d.line([(M, ly), (PW - M, ly)], fill=(180, 180, 180), width=2)
-    d.text((M, ly - 42), "해설", fill=(200, 70, 70), font=f_sm)
-    pg.paste(so, (M, y))
-    return pg
+    d.line([(M, 108), (PW - M, 108)], fill=col, width=3)
+    return d
+
+def _put(pg, im, top, bot):
+    sc = min(1.0, (PW - 2 * M) / im.size[0])
+    if im.size[1] * sc > bot - top: sc = (bot - top) / im.size[1]
+    r = im.resize((int(im.size[0] * sc), int(im.size[1] * sc)), Image.LANCZOS)
+    pg.paste(r, (M, top)); return top + r.size[1]
+
+def page(label, sub, prob, sol, k=None, n=None):
+    """(2026-12-21 사용자 지시) 문제 쪽은 문제만 + 아래 풀이공간, 해설은 다음 쪽"""
+    p1 = Image.new("RGB", (PW, PH), "white"); d = _head(p1, label, sub, k, n)
+    y = _put(p1, prob, 130, int(130 + (PH - 180) * 0.62))
+    d.text((M, y + 10), "풀이", fill=(190, 190, 190), font=f_sm)
+    d.line([(M, y + 50), (PW - M, y + 50)], fill=(225, 225, 225), width=2)
+    p2 = Image.new("RGB", (PW, PH), "white"); _head(p2, label, sub, k, n, sol=True)
+    _put(p2, sol, 130, PH - 50)
+    return [p1, p2]
 
 # 같은 쪽의 앞뒤 구간까지만 늘어나도록 한계 계산
 EXT = {}
@@ -105,8 +110,10 @@ pages = []
 # 2) 문제 목록 — cfg["ITEMS"] = [(라벨, 문제구간들, 해설구간들, 오른쪽위 표기), ...]
 #    구간 = (원본키, 페이지, y0, y1[, x0, x1])
 _N = len(cfg["ITEMS"])
+GROUP = []
 for _k, (label, ps, ss, sub) in enumerate(cfg["ITEMS"], 1):
-    pages.append(page(label, sub, stack([crop(*x) for x in ps]), stack([crop(*x) for x in ss]), _k, _N))
+    GROUP.append(page(label, sub, stack([crop(*x) for x in ps]), stack([crop(*x) for x in ss]), _k, _N))
+pages = [p for g in GROUP for p in g]
 if pages:
     os.makedirs("prev", exist_ok=True)
     os.makedirs("jp", exist_ok=True)
@@ -127,8 +134,9 @@ if pages:
 if pages and os.path.isdir("ex") and glob.glob("ex/*.pdf"):
     import pypdf
     w = pypdf.PdfWriter(); base = pypdf.PdfReader("out.pdf")
-    for i, pg in enumerate(base.pages):
-        w.add_page(pg)
+    bi = 0
+    for i, g in enumerate(GROUP):
+        for _ in g: w.add_page(base.pages[bi]); bi += 1
         f = f"ex/{i:02d}.pdf"
         if os.path.exists(f):
             for q in pypdf.PdfReader(f).pages: w.add_page(q)
