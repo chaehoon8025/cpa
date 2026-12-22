@@ -6197,4 +6197,4 @@ export const ECON_FRAMES = {
 =================================================== */
 export const ECON_START_AT = null;
 
-export { EconomicsChapterScreen, ECONOMICS_CATEGORIES };
+export { EconomicsChapterScreen, ECONOMICS_CATEGORIES, ECON_PLAN };

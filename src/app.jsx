@@ -54,6 +54,7 @@ import {
 import { COST_SUBSECTIONS, COST_SUBS_INTRO, COST_FRAMES } from "./cost.jsx";
 import { QuizScreen, QuizButton } from "./quiz.jsx";
 import { TAX_QUIZ } from "./quiz_tax.js";
+import { StudyTimetable } from "./plan.jsx";
 import { AUDIT_CATEGORIES, AUDIT_WORKSHEETS, AUDIT_FRAMES, AuditChapterScreen } from "./audit.jsx";
 Object.assign(CHAPTER_WORKSHEETS, AUDIT_WORKSHEETS);
 import { FIN_CATEGORIES, FIN_SUBSECTIONS, FIN_SUBS_INTRO, FIN_FRAMES, FinanceChapterScreen } from "./fin.jsx";
@@ -277,6 +278,7 @@ function CpaExamAppRouter({ route, setRoute }) {
   if (route.screen === "home") {
     return (
       <SubjectScreen
+        top={<StudyTimetable />}
         onSelect={(s) => {
           if (s.name === "세무회계") setRoute({ screen: "tax" });
           else if (s.name === "재무회계") setRoute({ screen: "financial" });

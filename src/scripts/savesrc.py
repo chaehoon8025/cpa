@@ -6,7 +6,7 @@
 import os, sys, shutil, subprocess, datetime
 w, repo, files = sys.argv[1], sys.argv[2], sys.argv[3:]
 if not files:
-    files = ["app.jsx", "common.jsx", "tax.jsx", "fa.jsx", "econ.jsx", "law.jsx", "biz.jsx", "cost.jsx", "fin.jsx", "audit.jsx", "quiz.jsx", "quiz_tax.js", "ask.jsx"]
+    files = ["app.jsx", "common.jsx", "tax.jsx", "fa.jsx", "econ.jsx", "law.jsx", "biz.jsx", "cost.jsx", "fin.jsx", "audit.jsx", "plan.jsx", "quiz.jsx", "quiz_tax.js", "ask.jsx"]
     import glob
     files += [os.path.relpath(x, w) for x in sorted(glob.glob(os.path.join(w, "qz", "*.js*")) + glob.glob(os.path.join(w, "qz", "*.py")))]
 def git(*a, check=True):

@@ -739,7 +739,7 @@ function SubjectCard({ s, onSelect }) {
   );
 }
 
-function SubjectScreen({ onSelect }) {
+function SubjectScreen({ onSelect, top = null }) {
   const byName = Object.fromEntries(SUBJECTS.map((s) => [s.name, s]));
   const th = { padding: "7px 8px", fontSize: 12, color: "#8A8F98", fontWeight: 600, borderBottom: "1px solid #3A4048", textAlign: "center", whiteSpace: "nowrap" };
   const td = { padding: "8px 8px", fontSize: 13, color: "#EDE7D9", borderBottom: "1px solid #22282F", textAlign: "center" };
@@ -755,6 +755,8 @@ function SubjectScreen({ onSelect }) {
           </h1>
           <div style={divider} />
         </div>
+
+        {top}
 
         {EXAM_PERIODS.map((p) => {
           const marking = p.min - p.parts.reduce((a, x) => a + x.alloc, 0);
