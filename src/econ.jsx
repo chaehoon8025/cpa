@@ -215,8 +215,6 @@ function EconomicsChapterScreen({ onHome, onOpen, search, quiz = {}, onQuiz, Qui
 
         {search}
 
-        <EconPlan accent={ACCENT} />
-
         <div style={{ display: "flex", gap: 8, marginBottom: 20 }}>
           {Object.keys(ECONOMICS_CATEGORIES).map((t) => {
             const active = t === tab;
