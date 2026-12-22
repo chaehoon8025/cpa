@@ -121,7 +121,7 @@ export function StudyTimetable({ defaultOpen = false } = {}) {
     <section style={{ border: "1px solid #2A3038", borderRadius: 4, background: "#151B22", padding: "14px 16px", marginBottom: 28 }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: 10, flexWrap: "wrap", marginBottom: 10 }}>
         <span style={{ fontFamily: serif, fontSize: 19, fontWeight: 700, color: "#EDE7D9" }}>공부 타임테이블</span>
-        <span style={{ fontSize: 12, color: "#8A8F98" }}>12/26 ~ 1/20 (12/28 제외) · 06:30 ~ 22:00 · 원가 제외</span>
+        <span style={{ fontSize: 12, color: "#8A8F98" }}>12/26 ~ 1/20 (12/28 제외) · 06:30 ~ 22:00 · 원가 제외 · 완료 {Object.values(done).filter(Boolean).length}/{dayList.length * 6}</span>
       </div>
       <div style={{ fontSize: 13, color: "#EDE7D9", marginBottom: 8, fontWeight: 700 }}>
         {isToday ? "오늘" : "시작일"} {show.iso.slice(5).replace("-", "/")} ({DOW[show.dow]})
@@ -177,15 +177,20 @@ export function StudyTimetable({ defaultOpen = false } = {}) {
                   <tr key={d.iso} style={{ background: d.iso === todayIso ? "rgba(224,160,80,0.10)" : "transparent" }}>
                     <td style={{ ...td, fontFamily: mono, whiteSpace: "nowrap", color: d.iso === todayIso ? "#E0A050" : rev ? "#E0A050" : "#8A8F98" }}>
                       {d.iso.slice(5).replace("-", "/")} {DOW[d.dow]}
+                      <div style={{ fontSize: 10.5, marginTop: 3, color: studyCols.every((ci) => done[`${d.iso}|${bl[ci].t}`]) ? "#8DB255" : "#5B6470" }}>
+                        {studyCols.filter((ci) => done[`${d.iso}|${bl[ci].t}`]).length}/{studyCols.length}
+                      </div>
                     </td>
                     {studyCols.map((ci) => {
                       const b = bl[ci];
                       const k = `${d.iso}|${b.t}`;
                       const short = b.txt.replace(/^(재무회계|세법|경제학|상법|재무관리|경영학) /, "");
                       return (
-                        <td key={ci} style={{ ...td, color: done[k] ? "#5B6470" : rev && ci !== 5 ? "#E0A050" : "#C7C2B4", textDecoration: done[k] ? "line-through" : "none" }}>
-                          <span style={{ display: "inline-block", width: 6, height: 6, borderRadius: 3, background: C[b.s] || C.기타, marginRight: 5, verticalAlign: "middle" }} />
-                          {short}
+                        <td key={ci} onClick={() => toggle(k)} style={{ ...td, cursor: "pointer", background: done[k] ? "rgba(120,160,110,0.08)" : "transparent" }}>
+                          <label style={{ display: "flex", gap: 6, alignItems: "flex-start", cursor: "pointer" }} onClick={(e) => e.stopPropagation()}>
+                            <input type="checkbox" checked={!!done[k]} onChange={() => toggle(k)} style={{ marginTop: 2, flexShrink: 0, accentColor: C[b.s] || C.기타, cursor: "pointer" }} />
+                            <span style={{ color: done[k] ? "#5B6470" : rev && ci !== 5 ? "#E0A050" : "#C7C2B4", textDecoration: done[k] ? "line-through" : "none" }}>{short}</span>
+                          </label>
                         </td>
                       );
                     })}
