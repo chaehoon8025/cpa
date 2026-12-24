@@ -256,7 +256,8 @@
     "점 a는 점 c보다 X재의 한계비용이 상대적으로 크다"
    ],
    3,
-   "생산요소 유출 → 생산능력 감소 → 곡선 위 이동이 아니라 <b>PPC 자체가 안쪽으로 이동</b>. ⑤ c → a로 가면 MRT<sub>XY</sub> = MC<sub>X</sub>/MC<sub>Y</sub> 증가."
+   "생산요소 유출 → 생산능력 감소 → 곡선 위 이동이 아니라 <b>PPC 자체가 안쪽으로 이동</b>. ⑤ c → a로 가면 MRT<sub>XY</sub> = MC<sub>X</sub>/MC<sub>Y</sub> 증가.",
+   "<svg viewBox=\"0 0 300 220\" width=\"100%\" style=\"display:block\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"serif\" font-style=\"italic\" font-size=\"15\" fill=\"#C7C2B4\"><path d=\"M40 10 V190 H280\" stroke=\"#C7C2B4\" stroke-width=\"1.4\" fill=\"none\"/><text x=\"8\" y=\"22\">Y재</text><text x=\"252\" y=\"212\">X재</text><text x=\"26\" y=\"208\">O</text><path d=\"M40 40 C150 40 230 90 238 190\" stroke=\"#5B8FD9\" stroke-width=\"3\" fill=\"none\"/><circle cx=\"95\" cy=\"44\" r=\"5\" fill=\"#171D24\" stroke=\"#C7C2B4\" stroke-width=\"1.5\"/><text x=\"88\" y=\"32\">c</text><circle cx=\"225\" cy=\"128\" r=\"5\" fill=\"#171D24\" stroke=\"#C7C2B4\" stroke-width=\"1.5\"/><text x=\"234\" y=\"134\">a</text><circle cx=\"90\" cy=\"135\" r=\"5\" fill=\"#171D24\" stroke=\"#C7C2B4\" stroke-width=\"1.5\"/><text x=\"72\" y=\"140\">b</text><circle cx=\"190\" cy=\"50\" r=\"5\" fill=\"#171D24\" stroke=\"#C7C2B4\" stroke-width=\"1.5\"/><text x=\"172\" y=\"55\">d</text></svg>"
   ],
   [
    "Y",

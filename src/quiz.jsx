@@ -235,6 +235,7 @@ function QuizScreen({ crumbItems, eyebrow, title, data, storageKey, accent }) {
             <div style={{ fontSize: 16, fontWeight: 500, lineHeight: 1.65, marginBottom: 12, color: "#EDE7D9" }}>
               <Html h={q[1]} />
             </div>
+            {q[5] ? <div style={{ margin: "-2px 0 14px", maxWidth: 320 }}><Html h={q[5]} /></div> : null}
             <div style={{ display: "grid", gap: 8 }}>
               {cur.order.map((o, k) => {
                 const picked = cur.picked !== null;

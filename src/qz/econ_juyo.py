@@ -14,6 +14,8 @@ for f, items in by.items():
         if q.startswith('['):
             i = q.index(']'); q = f"<span style='opacity:.6;font-size:12px'>{q[:i+1]}</span><br>" + q[i+1:].strip()
         opts = ['O (옳다)', 'X (틀리다)'] if s['opts'] == ['O', 'X'] else s['opts']
-        d['Q'].append([s['sec'], q, opts, s['ans'], ('⭕ ' if s['sec'] == 'X' and s['ans'] == 0 else '❌ ' if s['sec'] == 'X' else '') + s['expl']])
+        row = [s['sec'], q, opts, s['ans'], ('⭕ ' if s['sec'] == 'X' and s['ans'] == 0 else '❌ ' if s['sec'] == 'X' else '') + s['expl']]
+        if s.get('fig'): row.append(s['fig'])  # 그래프(SVG) — 문제 아래 표시, 진도 ID(문제 텍스트)와 무관
+        d['Q'].append(row)
     json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f, sum(q[0] == 'X' for q in d['Q']), sum(q[0] == 'Y' for q in d['Q']), len(d['Q']))

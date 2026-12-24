@@ -82,6 +82,7 @@ SRC = json.loads(r"""[
   "file": "미시경제-1",
   "sec": "Y",
   "q": "[미시 1장 문제8] 생산가능곡선에 대한 설명으로 옳지 않은 것은?",
+  "fig": "<svg viewBox=\"0 0 300 220\" width=\"100%\" style=\"display:block\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"serif\" font-style=\"italic\" font-size=\"15\" fill=\"#C7C2B4\"><path d=\"M40 10 V190 H280\" stroke=\"#C7C2B4\" stroke-width=\"1.4\" fill=\"none\"/><text x=\"8\" y=\"22\">Y\uc7ac</text><text x=\"252\" y=\"212\">X\uc7ac</text><text x=\"26\" y=\"208\">O</text><path d=\"M40 40 C150 40 230 90 238 190\" stroke=\"#5B8FD9\" stroke-width=\"3\" fill=\"none\"/><circle cx=\"95\" cy=\"44\" r=\"5\" fill=\"#171D24\" stroke=\"#C7C2B4\" stroke-width=\"1.5\"/><text x=\"88\" y=\"32\">c</text><circle cx=\"225\" cy=\"128\" r=\"5\" fill=\"#171D24\" stroke=\"#C7C2B4\" stroke-width=\"1.5\"/><text x=\"234\" y=\"134\">a</text><circle cx=\"90\" cy=\"135\" r=\"5\" fill=\"#171D24\" stroke=\"#C7C2B4\" stroke-width=\"1.5\"/><text x=\"72\" y=\"140\">b</text><circle cx=\"190\" cy=\"50\" r=\"5\" fill=\"#171D24\" stroke=\"#C7C2B4\" stroke-width=\"1.5\"/><text x=\"172\" y=\"55\">d</text></svg>",
   "opts": [
    "PPC 위의 점 a에서 생산의 효율성이 달성된다",
    "독점기업이 있으면 PPC 내부의 점 b에서 생산된다",
