@@ -52,6 +52,7 @@ export const FIN_CATEGORIES = {
     "효율적 자본시장과 자본조달",
     "자본구조이론의 기초",
     "MM의 자본구조이론",
+    "자본조달을 고려한 투자의사결정과 경영성과 분석",
   ],
 };
 
@@ -87,7 +88,7 @@ export const FIN_PARTS = [
     chapters: [
       { no: 6, title: "효율적 자본시장과 자본조달", nums: [10] },
       { no: 7, title: "자본구조이론", nums: [11, 12] },
-      { no: 8, title: "자본조달을 고려한 투자의사결정과 경영성과 분석", nums: [] },
+      { no: 8, title: "자본조달을 고려한 투자의사결정과 경영성과 분석", nums: [13] },
       { no: 9, title: "배당정책", nums: [] },
       { no: 10, title: "합병", nums: [] },
     ],
@@ -12400,6 +12401,1100 @@ const Fin0Book5Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[5]} />
 const Fin0Book6Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[6]} />;
 const Fin0Book7Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[7]} />;
 
+
+/* ===================================================
+   재무관리 CH.13 자본조달을 고려한 투자의사결정과 경영성과 분석 (강의노트 13-1 ~ 13-22, 교재 Chapter 8)
+   - 형광펜(노랑)은 교재 그대로 fy, 손글씨는 FMe (빨간 별 · ✗ · 「시험X」 · 「= 영업자산」), 빨간 별은 F_STAR
+   - 인쇄 색글씨(빨강 EVA 식 · 파랑 성장률 식)는 F_RD · F_BL
+=================================================== */
+const F13_EYE = "재무관리 · CH.13 자본조달을 고려한 투자의사결정과 경영성과 분석";
+const F13_TITLE = (t) => <>{t}</>;
+const s13 = (b, sub, sup) => (
+  <Fi>
+    {b}
+    {sub && <sub>{sub}</sub>}
+    {sup && <sup>{sup}</sup>}
+  </Fi>
+);
+const ke13 = s13("k", "e", "L");
+const ko13 = s13("k", "0", "L");
+const kd13 = s13("k", "d");
+const bSL13 = (w) => s13("β", w ? <>S({w})</> : "S", "L");
+const bSU13 = s13("β", "S", "U");
+const bB13 = s13("β", "B");
+const SL13 = s13("S", "L");
+const VL13 = s13("V", "L");
+const c13 = (col, t) => <span style={{ color: col }}>{t}</span>;
+const X13 = <span style={{ color: CRITICAL_COLOR, fontWeight: 700, marginLeft: 6 }}>✗</span>;
+const BR13 = { borderLeft: "3px solid rgba(232,208,90,0.75)", paddingLeft: 10 };
+const T13 = { ...F_TDC, ...F_MATH, fontStyle: "normal", whiteSpace: "nowrap" };
+const TH13 = { ...F_TH, background: "rgba(232,208,90,0.12)" };
+const hama13 = (w) => (
+  <>
+    {bSL13(w)} = {bSU13} + ({bSU13} − {bB13})(1 − <Fi>t</Fi>)<FFrac n={<><Fi>B</Fi><sub>({w})</sub></>} d={<><Fi>S</Fi><sub>L({w})</sub></>} />
+  </>
+);
+
+/* 그림 : 재무상태표 상자 비교 (WACC · FTE · APV) */
+const BX13 = { IC: "rgba(224,160,80,0.30)", NPV: "rgba(150,110,200,0.32)", B: "rgba(125,187,106,0.30)", S: "rgba(111,168,199,0.30)" };
+function F13Box({ label, bg, h, red }) {
+  return (
+    <div style={{ height: h, background: bg, display: "flex", alignItems: "center", justifyContent: "center", ...F_MATH, fontSize: 13, color: "#EDE7D9", outline: red ? `2px solid ${F_RD}` : "none", outlineOffset: -2, textAlign: "center", lineHeight: 1.3 }}>
+      {label}
+    </div>
+  );
+}
+function F13BS({ title, left, right, redL, redR, disc, cf, cfSide = "L" }) {
+  const col = (items, red) => (
+    <div style={{ width: 120, outline: red ? `2px solid ${F_RD}` : "none", outlineOffset: 0 }}>
+      {items.map((x, i) => (
+        <F13Box key={i} {...x} />
+      ))}
+    </div>
+  );
+  return (
+    <div style={{ display: "inline-block", verticalAlign: "top", margin: "0 18px", textAlign: "center" }}>
+      <div style={{ ...F_MATH, fontSize: 13, color: "#C7C2B4", borderBottom: "1px solid #5B6470", paddingBottom: 4, marginBottom: 6 }}>{title}</div>
+      <div style={{ display: "flex", gap: 10 }}>
+        {col(left, redL)}
+        <div style={{ width: 1, background: "#5B6470" }} />
+        {col(right, redR)}
+      </div>
+      <div style={{ display: "flex", justifyContent: cfSide === "L" ? "flex-start" : "flex-end", marginTop: 6 }}>
+        <div style={{ width: 120 }}>
+          <div style={{ color: F_RD, fontSize: 12.5, margin: "2px 0 4px" }}>↑ {disc}로 할인</div>
+          {cf}
+        </div>
+      </div>
+    </div>
+  );
+}
+const CF13 = (t, bg = BX13.IC) => <div style={{ background: bg, ...F_MATH, fontSize: 13, color: "#EDE7D9", padding: "6px 0" }}>{t}</div>;
+
+/* ---------- 제1절 · 제2절 ---------- */
+function Fin13WaccContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F13_EYE} title={F13_TITLE("제1절 가중평균자본비용법(WACC) · 제2절 주주현금흐름법(FTE)")} />
+        <div style={{ ...F_NOTE, marginBottom: 10 }}>
+          {F_STAR}
+          {F_STAR}
+          <span style={{ marginLeft: 2 }}>(챕터 제목 옆 손글씨 빨간 별 두 개)</span>
+        </div>
+
+        <ContentBox accent={ACCENT} label="제1절 1. 현금흐름">
+          <div style={F_P}>① 영업활동을 통해 유입 또는 유출되는 영업현금흐름에 영업관련 투자금액을 차감한 기업잉여현금흐름(<Fi>FCFF</Fi>)을 이용한다.</div>
+          <div style={F_EQ}>
+            ② <Fi>FCFF</Fi> = <Fi>EBIT</Fi>(1 − <Fi>t</Fi>) + <Fi>Dep</Fi> − 영업자산 재투자
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= <Fi>EBIT</Fi>(1 − <Fi>t</Fi>) + <Fi>Dep</Fi> − (<Fi>Dep</Fi> + <Fi>ΔOA</Fi>)
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= <Fi>EBIT</Fi>(1 − <Fi>t</Fi>) + <Fi>Dep</Fi> − (<Fi>Dep</Fi> + <Fi>ΔFA</Fi> + <Fi>ΔNWC</Fi>)
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= <Fi>EBIT</Fi>(1 − <Fi>t</Fi>) + <Fi>Dep</Fi> − (자본적지출 + 추가순운전자본)
+          </div>
+          <div style={F_P}>
+            ③ 무성장 영구현금흐름을 가정 : <Fi>FCFF</Fi> = <Fi>EBIT</Fi>(1 − <Fi>t</Fi>)
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="제1절 2. 할인율">
+          <div style={F_P}>① 대용기업의 베타를 이용하여 영업위험을 계산한다. (하마다모형 이용)</div>
+          <div style={F_EQ}>• {hama13("대용")} ➡ {bSU13} 도출</div>
+          <div style={F_P}>② 영업위험 베타에 신규투자안의 목표부채비율을 고려하여 재무위험을 가산한다.</div>
+          <div style={F_EQ}>• {hama13("목표")}</div>
+          <div style={F_P}>③ 재무위험까지 고려된 베타를 이용하여 자기자본비용을 계산한다.</div>
+          <div style={F_EQ}>
+            • {ke13} = {s13("R", "f")} + {"{"}
+            <Fi>E</Fi>({s13("R", "m")}) − {s13("R", "f")}
+            {"}"}
+            {bSL13()}
+          </div>
+          <div style={F_P}>④ 목표부채비율을 이용하여 가중평균자본비용을 계산한다.</div>
+          <div style={F_EQ}>
+            • {ko13} = {ke13}
+            <FFrac n={SL13} d={VL13} /> + {kd13}(1 − <Fi>t</Fi>)
+            <FFrac n={<Fi>B</Fi>} d={VL13} />
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="제1절 3. NPV계산">
+          <div style={F_P}>① 투자금액(<Fi>IC</Fi>; invested capital)은 주주와 채권자로부터 조달한 총 자본으로 <Fi>NPV</Fi>계산시 현금유출로 보아 차감하여야 한다.</div>
+          <div style={F_EQ}>
+            ② <Fi>NPV</Fi> = <FSum top="N" bot="n=1" />
+            <FFrac n={s13("FCFF", "n")} d={<>(1 + {ko13})<sup>n</sup></>} /> − <Fi>IC</Fi>&nbsp;&nbsp;&nbsp;&nbsp;
+            <span style={{ fontStyle: "normal", fontFamily: "inherit", fontSize: 12 }}>(유한 투자기간 가정시)</span>
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="제2절 1. 현금흐름">
+          <div style={F_P}>① 채권자와 관련된 부분은 현금흐름에 고려하지 않고, 주주관련 현금흐름(<Fi>FCFE</Fi>)만을 측정한다.</div>
+          <div style={F_EQ}>
+            ② <Fi>FCFE</Fi> = 기업잉여현금흐름(<Fi>FCFF</Fi>) − 세후 채권자 현금흐름
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= {"{"}
+            <Fi>EBIT</Fi>(1 − <Fi>t</Fi>) + <Fi>Dep</Fi> − (<Fi>Dep</Fi> + <Fi>ΔOA</Fi>){"}"} − {"{"}
+            <Fi>I</Fi>(1 − <Fi>t</Fi>) − <Fi>ΔB</Fi>
+            {"}"}
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= <Fi>EBIT</Fi>(1 − <Fi>t</Fi>) − <Fi>I</Fi>(1 − <Fi>t</Fi>) − (<Fi>ΔOA</Fi> − <Fi>ΔB</Fi>)
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= (<Fi>EBIT</Fi> − <Fi>I</Fi>)(1 − <Fi>t</Fi>) − <Fi>ΔS</Fi> = <Fi>NI</Fi> − <Fi>ΔS</Fi>
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 배당액 − 유상증자액 + 자사주매입액
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="제2절 2. 할인율">
+          <div style={F_P}>① 대용기업의 베타를 이용하여 영업위험을 계산한다. (하마다모형 이용)</div>
+          <div style={F_EQ}>• {hama13("대용")} ➡ {bSU13} 도출</div>
+          <div style={F_P}>② 영업위험 베타에 신규투자안의 목표부채비율을 고려하여 재무위험을 가산한다.</div>
+          <div style={F_EQ}>• {hama13("목표")}</div>
+          <div style={F_P}>③ 재무위험까지 고려된 베타를 이용하여 자기자본비용을 계산한다.</div>
+          <div style={F_EQ}>
+            • {ke13} = {s13("R", "f")} + {"{"}
+            <Fi>E</Fi>({s13("R", "m")}) − {s13("R", "f")}
+            {"}"}
+            {bSL13()}
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="제2절 3. NPV계산">
+          <div style={F_P}>① 투자금액(<Fi>IC</Fi>; invested capital)중 채권자로부터 차입한 부분을 제외한 주주조달자금만을 <Fi>NPV</Fi>계산시 현금유출로 보아 차감하여야 한다.</div>
+          <div style={F_EQ}>
+            ② <Fi>NPV</Fi> = <FSum top="N" bot="n=1" />
+            <FFrac n={s13("FCFE", "n")} d={<>(1 + {ke13})<sup>n</sup></>} /> − {s13("IC", "S")}&nbsp;&nbsp;&nbsp;&nbsp;
+            <span style={{ fontStyle: "normal", fontFamily: "inherit", fontSize: 12 }}>(유한 투자기간 가정시)</span>
+          </div>
+          <FFig title="• 그림 01  WACC법과 FTE법의 비교" minWidth={620}>
+            <div style={{ textAlign: "center", whiteSpace: "nowrap" }}>
+              <F13BS
+                title="WACC"
+                left={[{ label: "IC", bg: BX13.IC, h: 70 }, { label: "NPV", bg: BX13.NPV, h: 36 }]}
+                right={[{ label: "B", bg: BX13.B, h: 34 }, { label: SL13, bg: BX13.S, h: 36 }, { label: "NPV", bg: BX13.NPV, h: 36 }]}
+                redL
+                disc={ko13}
+                cf={CF13("FCFF")}
+              />
+              <F13BS
+                title="FTE"
+                left={[{ label: "IC", bg: BX13.IC, h: 70 }, { label: "NPV", bg: BX13.NPV, h: 36 }]}
+                right={[{ label: "B", bg: BX13.B, h: 34 }, { label: SL13, bg: BX13.S, h: 36, red: true }, { label: "NPV", bg: BX13.NPV, h: 36, red: true }]}
+                disc={ke13}
+                cfSide="R"
+                cf={
+                  <>
+                    {CF13("세후채권자CF", BX13.B)}
+                    {CF13("FCFE", BX13.S)}
+                  </>
+                }
+              />
+            </div>
+          </FFig>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin13-wacc" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제3절 · 제4절 ---------- */
+function Fin13ApvContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const r0 = s13("r", "0");
+  const rho = <Fi>ρ</Fi>;
+  const cfRow = (cells, top) => (
+    <tr>
+      {cells.map((c, i) => (
+        <td key={i} style={{ ...T13, ...(top ? { borderTop: "1px solid #5B6470" } : {}) }}>
+          {c}
+        </td>
+      ))}
+    </tr>
+  );
+  const head = ["구분", "0", "1", "2", "3"].map((h, i) => (
+    <th key={i} style={{ ...F_TH, fontWeight: 600 }}>
+      {h}
+    </th>
+  ));
+  const I1t = (
+    <>
+      −<Fi>I</Fi>(1 − <Fi>t</Fi>)
+    </>
+  );
+  const It = (
+    <>
+      +<Fi>It</Fi>
+    </>
+  );
+  const node = (t, col) => <div style={{ ...F_NODE, borderColor: col, minWidth: 130 }}>{t}</div>;
+  const line = (col) => <div style={{ width: 22, height: 1, background: col, alignSelf: "center" }} />;
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F13_EYE} title={F13_TITLE("제3절 수정현재가치법(APV) · 제4절 WACC vs FTE vs APV")} />
+        <div style={{ ...F_P, marginBottom: 10 }}>
+          {fy(<>수정현재가치법 또는 조정현가법(<Fi>APV</Fi>; adjusted present value)은 부채사용이 없음을 가정하여 투자안의 순현재가치를 구한 후 부채사용효과를 가산하여 투자안의 가치를 평가하는 방법이다.</>)}
+        </div>
+
+        <ContentBox accent={ACCENT} label="제3절 1. 현금흐름">
+          <div style={F_P}>① 영업활동을 통해 유입 또는 유출되는 영업현금흐름에 영업관련 투자금액을 차감한 기업잉여현금흐름(<Fi>FCFF</Fi>)을 이용한다.</div>
+          <div style={F_EQ}>
+            ② <Fi>FCFF</Fi> = <Fi>EBIT</Fi>(1 − <Fi>t</Fi>) + <Fi>Dep</Fi> − 영업자산 재투자
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= <Fi>EBIT</Fi>(1 − <Fi>t</Fi>) + <Fi>Dep</Fi> − (<Fi>Dep</Fi> + <Fi>ΔOA</Fi>)
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= <Fi>EBIT</Fi>(1 − <Fi>t</Fi>) + <Fi>Dep</Fi> − (<Fi>Dep</Fi> + <Fi>ΔFA</Fi> + <Fi>ΔNWC</Fi>)
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= <Fi>EBIT</Fi>(1 − <Fi>t</Fi>) + <Fi>Dep</Fi> − (자본적지출 + 추가순운전자본)
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="제3절 2. 할인율">
+          <div style={F_P}>① 부채를 사용하지 않음을 가정하면 주주들은 영업위험만 부담하므로 재무위험을 고려하지 않은 자기자본비용을 할인율로 사용한다.</div>
+          <div style={F_P}>② 대용기업의 베타를 이용하여 영업위험을 계산한다. (하마다모형 이용)</div>
+          <div style={F_EQ}>• {hama13("대용")} ➡ {bSU13} 도출</div>
+          <div style={F_P}>③ 영업위험만 고려된 베타를 이용하여 자기자본비용을 계산한다.</div>
+          <div style={F_EQ}>
+            • {s13("k", "e", "U")} = {rho} = {s13("R", "f")} + {"{"}
+            <Fi>E</Fi>({s13("R", "m")}) − {s13("R", "f")}
+            {"}"}
+            {bSU13}
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="제3절 3. 기본순현가">
+          <div style={F_P}>① 기본순현가(base−case <Fi>NPV</Fi>) : 투자안에 투자될 총액을 자기자본만으로 조달하였다고 가정하여 구한 투자안의 순현재가치</div>
+          <div style={F_P}>② {fy("투자금액 중 일부를 부채로 조달했다고 하더라도 전액을 자기자본만으로 조달하였다고 가정하므로 부채조달 여부와 관계없이 동일하게 계산된다.")}</div>
+          <div style={F_EQ}>
+            ③ {s13("NPV", "U")} = <FSum top="N" bot="n=1" />
+            <FFrac n={s13("FCFF", "n")} d={<>(1 + {rho})<sup>n</sup></>} /> − <Fi>IC</Fi>&nbsp;&nbsp;&nbsp;&nbsp;
+            <span style={{ fontStyle: "normal", fontFamily: "inherit", fontSize: 12 }}>(유한 투자기간 가정시)</span>
+          </div>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="제3절 4. 부채사용효과">
+          <div style={F_P}>① 부채사용효과는 기업이 부채를 사용하여 추가적으로 얻는 <Fi>NPV</Fi>를 말하며, 차입에 따른 법인세 후 현금흐름을 세전 타인자본비용({kd13})으로 할인하여 구할 수 있다.</div>
+          <div style={{ ...F_P, ...BR13 }}>
+            ② 부채사용효과의 대부분은 이자비용 절세효과인데 이를 구하기 위해서는 면세이자율({r0})로 할인하는 것이 원칙이다. 그러나 균형상태에서 면세이자율({r0})은 채권자의 세후 수익률({kd13}(1 − {s13("t", "b")}))과 같고, 이자소득세가 없는 경우를 가정한다면 세전 타인자본비용({kd13})으로 할인할 수 있다. 이자소득세가 있는 경우에는 면세이자율({r0})이나 세후 수익률({kd13}(1 − {s13("t", "b")}))로 할인해야 한다.
+            <span style={{ ...F_NOTE, marginLeft: 6 }}>(왼쪽 노란 손글씨 괄호)</span>
+          </div>
+          <div style={F_EQ}>
+            ③ 부채사용효과({s13("NPV", "부채")}) = <FFrac n="차입에 따른 기업의 법인세 후 현금흐름" d={kd13} />
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 차입액 − <FSum top="N" bot="n=1" />
+            <FFrac n={<><Fi>I</Fi>(1 − <Fi>t</Fi>)</>} d={<>(1 + {r0})<sup>n</sup></>} /> − <FFrac n="상환액" d={<>(1 + {r0})<sup>N</sup></>} />
+          </div>
+          <div style={F_P}>
+            ④ 적정가로 발행되는 회사채의 부채사용효과는 모두 이자비용 절세효과로 구성되어 있다.
+            <br />⑤ 시장이자율보다 낮은 금리로 발행되는 특혜금융이나 사채발행경비가 발생하는 경우 부채사용효과는 이자비용 절세효과 이외에 특혜금융효과 및 사채발행경비의 효과도 반영된다.
+          </div>
+          <FFig title="• 그림 02  부채사용효과의 계산" minWidth={600}>
+            <table style={{ ...F_TBL }}>
+              <thead>
+                <tr>{head}</tr>
+              </thead>
+              <tbody>
+                {cfRow(["차입", <>+<Fi>B</Fi></>, "", "", ""])}
+                {cfRow([I1t, "", I1t, I1t, I1t])}
+                {cfRow(["상환", "", "", "", <>−<Fi>B</Fi></>])}
+                {cfRow(["합계", <>+<Fi>B</Fi></>, I1t, I1t, <>{I1t} − <Fi>B</Fi></>], true)}
+              </tbody>
+            </table>
+            <div style={{ ...F_EQ, border: "none", background: "transparent" }}>
+              부채사용효과 = +<Fi>B</Fi> − <FFrac n={<><Fi>I</Fi>(1 − <Fi>t</Fi>)</>} d={<>(1 + {r0})<sup>1</sup></>} /> − <FFrac n={<><Fi>I</Fi>(1 − <Fi>t</Fi>)</>} d={<>(1 + {r0})<sup>2</sup></>} /> − <FFrac n={<>(<Fi>I</Fi>(1 − <Fi>t</Fi>) + <Fi>B</Fi>)</>} d={<>(1 + {r0})<sup>3</sup></>} />
+              <br />
+              영구채 = +<Fi>B</Fi> − <FFrac n={<><Fi>I</Fi>(1 − <Fi>t</Fi>)</>} d={r0} /> = +<Fi>B</Fi> − <Fi>B</Fi>(1 − <Fi>t</Fi>) = <Fi>Bt</Fi>
+            </div>
+            <div style={{ ...F_NOTE, textAlign: "center", marginBottom: 10 }}>(a) 차입에 따른 기업의 법인세 후 현금흐름</div>
+            <table style={{ ...F_TBL }}>
+              <thead>
+                <tr>{head}</tr>
+              </thead>
+              <tbody>
+                {cfRow([It, "", It, It, It])}
+                {cfRow(["합계", "", It, It, It], true)}
+              </tbody>
+            </table>
+            <div style={{ ...F_EQ, border: "none", background: "transparent" }}>
+              부채사용효과 = +<FFrac n={<Fi>It</Fi>} d={<>(1 + {r0})<sup>1</sup></>} /> + <FFrac n={<Fi>It</Fi>} d={<>(1 + {r0})<sup>2</sup></>} /> + <FFrac n={<Fi>It</Fi>} d={<>(1 + {r0})<sup>3</sup></>} />
+              <br />
+              영구채 = +<FFrac n={<Fi>It</Fi>} d={r0} /> = <Fi>Bt</Fi>
+            </div>
+            <div style={{ ...F_NOTE, textAlign: "center" }}>(b) 이자비용 절세효과 현금흐름</div>
+          </FFig>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="제3절 5. 수정현재가치">
+          <div style={F_P}>① 부채를 사용하지 않음을 가정하여 구한 기본순현가에 부채사용효과를 더하면 수정현재가치를 구할 수 있다.</div>
+          <div style={F_EQ}>② {fy(<><Fi>APV</Fi> = 기본순현가({s13("NPV", "U")}) + 부채사용효과</>)}</div>
+          <FFig title="• 그림 03  WACC법과 APV법의 비교" minWidth={620}>
+            <div style={{ textAlign: "center", whiteSpace: "nowrap" }}>
+              <F13BS
+                title="WACC"
+                left={[{ label: "IC", bg: BX13.IC, h: 70 }, { label: "NPV", bg: BX13.NPV, h: 36 }]}
+                right={[{ label: "B", bg: BX13.B, h: 34 }, { label: SL13, bg: BX13.S, h: 36 }, { label: "NPV", bg: BX13.NPV, h: 36 }]}
+                redL
+                disc={ko13}
+                cf={CF13("FCFF")}
+              />
+              <F13BS
+                title="APV"
+                left={[
+                  { label: "IC", bg: BX13.IC, h: 62, red: true },
+                  { label: s13("NPV", "U"), bg: BX13.NPV, h: 22, red: true },
+                  { label: "부채사용효과", bg: BX13.NPV, h: 22 },
+                ]}
+                right={[{ label: "B", bg: BX13.B, h: 34 }, { label: SL13, bg: BX13.S, h: 36 }, { label: "NPV", bg: BX13.NPV, h: 36 }]}
+                disc={rho}
+                cf={CF13("FCFF")}
+              />
+            </div>
+          </FFig>
+        </ContentBox>
+
+        <ContentBox accent={ACCENT} label="제4절 WACC vs FTE vs APV">
+          <div style={F_P}>
+            ① 이론적으로 어느 방법을 이용하여도 동일한 결과를 얻을 수 있다.
+            <br />② 목표부채비율이 존재하여 부채비율이 안정적인 경우 자기자본비용과 가중평균자본비용이 안정적이다. 따라서 <Fi>FCFF</Fi>의 측정이 용이하다면 <Fi>WACC</Fi>법을 이용하는 것이 간편하고, <Fi>FCFE</Fi>의 측정이 용이하다면 <Fi>FTE</Fi>법을 이용하는 것이 간편하다. ➡ 부채비율은 변동이 없음을 가정하는 것이 일반적이다.
+            <br />③ 부채비율을 유지하지 않거나 일정한 상환 스케쥴을 가지고 있는 경우, 또는 목표부채비율이 없으나 부채조달액을 알 수 있는 경우에는 <Fi>APV</Fi>법을 이용하는 것이 간편하다.
+            <br />④ 가중평균자본비용(<Fi>WACC</Fi>)법을 사용하는 경우 하마다 모형이나 가중평균자본비용을 구할 때의 부채비율은 전부 시장가치기준이므로 <Fi>NPV</Fi>가 포함되어 있다. 즉, 목표부채비율을 유지하기 위한 부채조달액을 구할 경우에 <Fi>NPV</Fi>를 포함한 투자안의 가치를 이용해야 한다.
+            <br />⑤ 주주잉여현금흐름(<Fi>FTE</Fi>)법을 사용하는 경우 부채비율이 투자기간동안 고정되어 있으므로 할인율의 측정은 매우 간단하나, 부채조달액에 <Fi>NPV</Fi>가 고려되어야 하므로 <Fi>NPV</Fi>를 구하기 위해서 <Fi>NPV</Fi>를 미리 알아야 하는 순환의 문제가 발생할 수 있다.
+            <br />⑥ 수정현재가치(<Fi>APV</Fi>)법을 사용하는 경우 기본순현가를 구함에 있어 부채비율을 전혀 고려하지 않아도 되므로 목표부채비율이 존재하지 않아도 적용이 가능하다. 다만 목표부채비율이 주어진 경우 부채조달액을 구하기 위해서 <Fi>NPV</Fi>를 사전에 알아야 하는 문제가 발생할 수 있다.
+          </div>
+          <FFig title="• 그림 04  가치평가방법의 적용" minWidth={640}>
+            <div style={{ display: "grid", gap: 14 }}>
+              <div style={{ display: "flex", alignItems: "center" }}>
+                {node(<>부채비율이 안정적<br />(목표부채비율 존재)</>, F_OR)}
+                {line(F_OR)}
+                {node(<>{ke13}, {ko13} 안정적</>, F_OR)}
+                {line(F_OR)}
+                <div style={{ display: "grid", gap: 8 }}>
+                  <div style={{ display: "flex" }}>
+                    {node(<><Fi>FCFF</Fi>측정 용이</>, F_OR)}
+                    {line(F_OR)}
+                    {node(<><Fi>WACC</Fi>법</>, F_OR)}
+                  </div>
+                  <div style={{ display: "flex" }}>
+                    {node(<><Fi>FCFE</Fi>측정 용이</>, F_BL)}
+                    {line(F_BL)}
+                    {node(<><Fi>FTE</Fi>법</>, F_BL)}
+                  </div>
+                </div>
+              </div>
+              <div style={{ display: "flex", alignItems: "center" }}>
+                {node(<>부채비율이 불안정<br />(목표부채비율 없음)</>, F_GR)}
+                {line(F_GR)}
+                {node(<>{ke13}, {ko13} 변동</>, F_GR)}
+                {line(F_GR)}
+                {node(<>영업위험 안정적<br />({rho} 안정적)</>, F_GR)}
+                {line(F_GR)}
+                {node(<><Fi>APV</Fi>법</>, F_GR)}
+              </div>
+            </div>
+          </FFig>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin13-apv" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제5절 확실성등가법 ---------- */
+function Fin13CeqContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const Rf = s13("R", "f");
+  const RP = c13(F_OR, <Fi>RP</Fi>);
+  const at = s13("α", "t");
+  const cell = { ...T13, padding: "6px 10px" };
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F13_EYE} title={F13_TITLE("제5절 확실성등가법(CEQ)")} />
+        <div style={{ ...F_P, marginBottom: 10 }}>
+          확실성등가법(<Fi>CEQ</Fi>; certainty equivalent method)은 불확실한 기대현금흐름에서 위험프리미엄 금액({s13("RP", "₩")})을 차감하여 확실한 현금흐름(확실성 등가 현금흐름)으로 조정한 후 이를 무위험이자율로 할인하여 투자안 가치를 평가하는 방법이다.
+        </div>
+        <ContentBox accent={ACCENT} label="1. 현금흐름">
+          <div style={F_EQ}>
+            ① {s13("CEQ", "t")} = <Fi>E</Fi>({s13("CF", "t")}) − {s13("RP", "₩")}
+            <br />② {s13("CEQ", "t")} = <Fi>E</Fi>({s13("CF", "t")}) × {at} ➡ {at} = (<FFrac n={<>1 + {Rf}</>} d={<>1 + <Fi>k</Fi></>} />)<sup>t</sup>
+          </div>
+          <FFig title="• 그림 05  확실성등가계수의 가정" minWidth={600}>
+            <table style={{ ...F_TBL }}>
+              <thead>
+                <tr>
+                  {["", "0", "1", "2", "3"].map((h, i) => (
+                    <th key={i} style={{ ...F_TH, fontWeight: 600 }}>
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style={cell}><Fi>E</Fi>(<Fi>CF</Fi>)</td>
+                  <td style={cell} />
+                  <td style={cell}>100</td>
+                  <td style={cell}>100</td>
+                  <td style={cell}>100</td>
+                </tr>
+                <tr>
+                  <td style={{ ...cell, color: F_OR }}>할인 (<Fi>RP</Fi> 포함)</td>
+                  <td style={cell} />
+                  <td style={cell}>÷(1 + {Rf} + {RP})</td>
+                  <td style={cell}>÷(1 + {Rf} + {RP})<sup>2</sup></td>
+                  <td style={cell}>÷(1 + {Rf} + {RP})<sup>3</sup></td>
+                </tr>
+                <tr>
+                  <td style={cell}>
+                    {at} = (<FFrac n={<>1 + {Rf}</>} d={<>1 + <Fi>k</Fi></>} />)<sup>n</sup>
+                  </td>
+                  <td style={cell} />
+                  <td style={cell}>×0.9</td>
+                  <td style={cell}>×0.9<sup>2</sup></td>
+                  <td style={cell}>×0.9<sup>3</sup></td>
+                </tr>
+                <tr>
+                  <td style={{ ...cell, borderTop: "1px solid #5B6470" }}><Fi>CEQ</Fi></td>
+                  <td style={{ ...cell, borderTop: "1px solid #5B6470" }} />
+                  <td style={{ ...cell, borderTop: "1px solid #5B6470" }}>90</td>
+                  <td style={{ ...cell, borderTop: "1px solid #5B6470" }}>81</td>
+                  <td style={{ ...cell, borderTop: "1px solid #5B6470" }}>73</td>
+                </tr>
+              </tbody>
+            </table>
+            <div style={{ ...F_NOTE, marginTop: 6 }}>※ 교재 그림 : 위험프리미엄({RP}) 만큼 매기 일정 비율(× 0.9)로 깎인 금액이 확실성등가 현금흐름 — 녹색 화살표(기대현금흐름 할인) · 빨간 화살표(<Fi>CEQ</Fi>를 무위험이자율로 할인)</div>
+          </FFig>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="2. 할인율">
+          <div style={F_P}>① 확실성 등가 현금흐름은 이미 위험이 조정된 무위험 현금흐름이므로 이를 할인할 적절한 할인율은 무위험이자율({Rf})이다.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="3. NPV계산">
+          <div style={F_P}>① 확실성 등가 현금흐름을 무위험이자율로 할인한 투자안의 가치에 투자금액을 차감하여 순현재가치를 구할 수 있다.</div>
+          <div style={F_EQ}>
+            ② <Fi>NPV</Fi> = <FSum top="N" bot="t=1" />
+            <FFrac n={s13("CEQ", "t")} d={<>(1 + {Rf})<sup>t</sup></>} /> − <Fi>IC</Fi>&nbsp;&nbsp;&nbsp;&nbsp;
+            <span style={{ fontStyle: "normal", fontFamily: "inherit", fontSize: 12 }}>(유한 투자기간 가정시)</span>
+          </div>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin13-ceq" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제6절 리스 ---------- */
+function Fin13LeaseContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const kdt = <>{kd13}(1 − <Fi>t</Fi>)</>;
+  const tbl = (rows, total) => (
+    <table style={{ ...F_TBL, marginTop: 6 }}>
+      <thead>
+        <tr>
+          <th style={TH13}>구분</th>
+          <th style={TH13}><Fi>t</Fi> = 0</th>
+          <th style={TH13}>매년</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style={{ ...F_TD }}>{rows.map((r, i) => <div key={i}>{r[0]}</div>)}</td>
+          <td style={{ ...T13 }}>{total[1]}</td>
+          <td style={{ ...T13 }}>{rows.map((r, i) => <div key={i}>{r[2] || "\u00a0"}</div>)}</td>
+        </tr>
+        <tr>
+          <td style={{ ...F_TDC }}>증분현금흐름</td>
+          <td style={T13}>{total[1]}</td>
+          <td style={T13}>{total[2]}</td>
+        </tr>
+      </tbody>
+    </table>
+  );
+  const npv = (sgn) => (
+    <div style={F_EQ}>
+      • <Fi>NPV</Fi> = {sgn}구입대가 {sgn === "+" ? "−" : "+"} <FSum top="N" bot="n=1" />
+      <FFrac n={<><Fi>L</Fi>(1 − <Fi>t</Fi>) + <Fi>Dep</Fi> × <Fi>t</Fi></>} d={<>{"{"}1 + {kdt}{"}"}<sup>n</sup></>} />
+    </div>
+  );
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F13_EYE} title={F13_TITLE("제6절 리스")} />
+        <div style={{ ...F_P, marginBottom: 10 }}>
+          <span style={{ color: CRITICAL_COLOR, fontWeight: 700, marginRight: 6 }}>✗</span>
+          <span style={{ textDecoration: `line-through ${CRITICAL_COLOR}` }}>리스의사결정은 투자시 자금을 차입하여 고정자산을 구입할 수도 있고, 리스회사로부터 운용리스의 형태로 빌릴 수도 있다. 여기서는 차입을 통한 구입과 리스를 비교하여 유리한 자본조달의사결정을 판단한다.</span>
+          <div style={F_NOTE}>(절 제목 · 도입 문단 위에 손글씨 빨간 ✗ — 교재 그대로 표시)</div>
+        </div>
+        <ContentBox accent={ACCENT} label="1. 리스의 증분현금흐름">
+          <div style={F_P}>① 리스이용자</div>
+          {tbl(
+            [["세후리스료지급", "", <>−<Fi>L</Fi>(1 − <Fi>t</Fi>)</>], ["고정자산구입포기", "", ""], ["감가상각비절세효과포기", "", <>−<Fi>Dep</Fi> × <Fi>t</Fi></>]],
+            ["", "+구입대가", <>−<Fi>L</Fi>(1 − <Fi>t</Fi>) − <Fi>Dep</Fi> × <Fi>t</Fi></>]
+          )}
+          <div style={{ ...F_P, marginTop: 10 }}>② 리스회사</div>
+          {tbl(
+            [["세후리스료수입", "", <>+<Fi>L</Fi>(1 − <Fi>t</Fi>)</>], ["고정자산구입", "", ""], ["감가상각비절세효과", "", <>+<Fi>Dep</Fi> × <Fi>t</Fi></>]],
+            ["", "−구입대가", <>+<Fi>L</Fi>(1 − <Fi>t</Fi>) + <Fi>Dep</Fi> × <Fi>t</Fi></>]
+          )}
+          <div style={{ ...F_P, marginTop: 8 }}>③ 리스회사의 현금흐름은 리스이용자의 증분현금흐름과 정반대이다.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="2. 균형 리스료의 계산">
+          <div style={F_P}>① 리스이용자의 증분현금흐름을 할인할 적절한 할인율은 기업의 차입비용인 세후 타인자본비용({kdt})이 된다. 리스의 기회비용은 차입을 통한 구매이므로 리스이용자의 가중평균자본비용이 세후 타인자본비용임을 의미한다.</div>
+          <div style={F_EQ}>
+            ➡ {ko13} = {ke13}
+            <FFrac n={SL13} d={VL13} /> + {kdt}
+            <FFrac n={<Fi>B</Fi>} d={VL13} /> ➡ {ko13} = {ke13} × 0 + {kdt} × 1 ➡ {ko13} = {kdt}
+          </div>
+          <div style={F_P}>② 리스이용자 입장에서는 리스에 따른 <Fi>NPV</Fi>가 0보다 크다면 리스를 채택하고, 0보다 작다면 차입하여 자산을 구입하는 의사결정을 한다.</div>
+          {npv("+")}
+          <div style={F_P}>
+            ③ 리스회사의 증분현금흐름을 할인할 적절한 할인율은 리스회사의 자금조달비용인 세후 타인자본비용이 된다.
+            <br />④ 리스회사 입장에서는 리스에 따른 <Fi>NPV</Fi>가 0보다 크다면 리스를 채택하고, 0보다 작다면 기각하는 의사결정을 한다.
+          </div>
+          {npv("−")}
+          <div style={F_P}>⑤ 리스이용자와 리스회사에 적용되는 이자율과 법인세율이 동일한 상황에서 리스이용자 입장의 <Fi>NPV</Fi>가 0보다 크면 리스회사입장의 <Fi>NPV</Fi>는 0보다 작아진다. 따라서 <Fi>NPV</Fi>를 0으로 만드는 리스료가 균형리스료가 된다. 만약 두 회사에 적용되는 이자율이나 법인세율에 차이가 있다면 균형리스료는 범위로 나타난다.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label={<>3. 리스의 부채등가액과 APV <FBadge>2차</FBadge></>}>
+          <div style={F_P}>
+            ① 리스로 인하여 유출되는 연간 현금흐름의 현재가치는 리스이용자 입장에서 사실상의 차입액이다. 따라서 이를 차입으로 간주하여 차입안의 순현가를 평가하는 것은 리스의 효과를 평가하는 것과 동일하다.
+            <br />② 부채등가액(debt equivalent) : 리스로 인한 미래 증분현금유출액의 현재가치
+            <br />③ 리스<Fi>NPV</Fi> = 차입의 <Fi>NPV</Fi> = 기계취득액 − 부채등가액
+            <br />④ 리스를 부채차입으로 볼 수 있다면 결국 리스에 대한 의사결정은 차입액이 결정된 투자의사결정이 되어 이를 기본순현가에 부채사용효과를 합하는 방식의 수정현재가치법(<Fi>APV</Fi>)으로도 평가할 수 있다.
+            <br />⑤ 기본순현가를 구함에 있어 리스로 인한 현금유출액을 세전이자율로 할인함에 주의해야 한다. 자기자본으로 자금을 조달한다고 가정하는 경우 이자비용 절세효과를 얻을 수 없으므로 세전이자율로 할인하게 된다.
+            <br />⑥ 영업위험을 고려하지 않는 이유는 리스의 현금흐름이 증분기준이므로 영업위험과 관련된 부분은 이미 제거되어 있다.
+            <br />⑦ 리스 이용시 부채등가액 만큼을 차입하지 못하여 이자비용 절세효과를 포기하는 것이 되므로 부채사용효과는 기본순현가에서 차감해야 한다.
+          </div>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin13-lease" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제7절 경제적 부가가치 ---------- */
+function Fin13EvaContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const k0 = s13("k", "0");
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F13_EYE} title={F13_TITLE("제7절 경제적 부가가치")} />
+        <div style={{ ...F_P, marginBottom: 10 }}>
+          경제적 부가가치(<Fi>EVA</Fi>; economic value added)는 손익계산서상 순이익이 타인자본비용에 따른 기회비용(이자비용)은 고려하나 자기자본의 기회비용은 고려하지 못하는 단점이 있어 이를 보완하기 위하여 자기자본 기회비용까지도 고려한 경제적이익(economic profit)의 개념이다.
+        </div>
+        <ContentBox accent={ACCENT} label="1. 경제적 부가가치의 의미">
+          <div style={F_P}>① 영업활동을 통해 벌어들인 이익에서 정상이익을 차감한 초과이익으로 구할 수 있으며, 채권자와 주주가 시장에 투자하지 않고 기업에 투자하여 얻을 수 있는 초과이익을 의미한다.</div>
+          <div style={F_EQ}>
+            • {fy(c13(F_RD, <><Fi>EVA</Fi> = <Fi>EBIT</Fi>(1 − <Fi>t</Fi>) − 투하자본({s13("IC", "0")}) × <Fi>WACC</Fi> = 투하자본({s13("IC", "0")}) × (<Fi>ROIC</Fi> − <Fi>WACC</Fi>)</>))}
+            <br />
+            &nbsp;&nbsp;➡ 투하자본수익률(<Fi>ROIC</Fi>) = <FFrac n="세후영업이익" d="투하자본" />
+          </div>
+          <div style={F_P}>② {fy(<>투하자본(<Fi>IC</Fi>; invested capital) : 채권자와 주주가 기업에 투자한 자금</>)}</div>
+          <div style={F_EQ}>
+            • 투하자본 = 순운전자본 + 영업고정자산 <FMe>= 영업자산</FMe>
+            <br />
+            &nbsp;&nbsp;➡ 순운전자본 = 영업관련 유동자산 − 비이자발생부채
+          </div>
+          <div style={F_P}>
+            ③ 세후영업이익(<Fi>NOPAT</Fi>; net operating profit after tax) : 채권자와 주주가 기업에 투자한 자금을 운용하여 벌어들인 이익
+            <br />④ {fy(<>가중평균자본비용(<Fi>WACC</Fi>)은 채권자와 주주의 기회비용을 의미한다.</>)}
+            <br />⑤ (<Fi>ROIC</Fi> − <Fi>WACC</Fi>)는 정상수익률을 넘어서는 비정상수익률을 의미하는 것으로 이익의 질을 나타내고, 투하자본은 양적인 지표로서의 의미를 갖고 있어 <Fi>EVA</Fi>는 이익의 양적인 측면과 질적인 측면을 동시에 고려한 이익의 개념이라 할 수 있다.
+          </div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="2. 투하자본의 측정">
+          <div style={{ ...F_P, fontWeight: 600 }}>(1) 운용접근법</div>
+          <div style={F_P}>① 조달된 자금의 운용(차변)에 중점을 두어 투하자본을 측정하는 방법</div>
+          <div style={F_EQ}>• 투하자본 = (총자산 − 비이자발생부채) − 비영업자산</div>
+          <div style={{ ...F_P, fontWeight: 600, marginTop: 8 }}>(2) 조달접근법</div>
+          <div style={F_P}>① 자금의 조달원천을 중점(대변)에 두고 투하자본을 산출하는 방법</div>
+          <div style={F_EQ}>
+            • 투하자본 = (이자발생부채 + 자기자본) − 비영업자산
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= (타인자본조달액 + 자기자본조달액) − 비영업자산
+          </div>
+          <div style={{ ...F_P, fontWeight: 600, marginTop: 8 }}>(3) 비영업자산</div>
+          <div style={F_P}>① 비영업자산은 고유 영업활동목적이 아닌 투자목적으로 운용된 자산을 의미한다.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="3. 시장 부가가치">
+          <div style={F_P}>① {fy(<>시장부가가치(<Fi>MVA</Fi>; market value added) : 미래 발생할 <Fi>EVA</Fi>의 현재가치를 합한 것으로 <Fi>NPV</Fi>와 동일한 개념이며, 투자원금을 나타내는 장부가액과 시장가치의 차이가 된다.</>)}</div>
+          <div style={F_EQ}>
+            ② <Fi>MVA</Fi> = <FSum top="N" bot="t=1" />
+            <FFrac n={s13("EVA", "t")} d={<>(1 + <Fi>WACC</Fi>)<sup>t</sup></>} />&nbsp;&nbsp;➡&nbsp;
+            <FFrac n={<Fi>EVA</Fi>} d={k0} /> = <FFrac n={<><Fi>EBIT</Fi>(1 − <Fi>t</Fi>)</>} d={k0} /> − <FFrac n={<><Fi>IC</Fi> × {k0}</>} d={k0} /> ➡ <Fi>MVA</Fi> = <Fi>V</Fi> − <Fi>IC</Fi> = <Fi>NPV</Fi>
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 영업자산 시장가치 − 영업자산 장부가치
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 자기자본 시장가치 − 자기자본 장부가치
+          </div>
+          <div style={F_EQ}>
+            ③ 기업가치 = 영업자산의 가치 + 비영업자산의 가치
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= (투하자본 + <Fi>MVA</Fi>) + 비영업자산의 가치
+          </div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="4. EVA 기준에 의한 성과평가시 발생할 수 있는 문제점">
+          <div style={{ ...F_P, fontWeight: 600 }}>(1) 부외자산의 이용</div>
+          <div style={F_P}>① 투하자본을 줄여 <Fi>EVA</Fi>를 증가시키고자 할 수 있다.</div>
+          <div style={{ ...F_P, fontWeight: 600, marginTop: 8 }}>(2) 단기성과중시</div>
+          <div style={F_P}>① 경영자의 성과를 현존하는 자산으로부터의 <Fi>EVA</Fi>로 평가하는 경우 미래의 투자안을 포기하는 대신 당장 <Fi>EVA</Fi>를 창출하는 투자안을 선택하도록 강요할 수 있다.</div>
+          <div style={{ ...F_P, fontWeight: 600, marginTop: 8 }}>(3) 위험투자유인</div>
+          <div style={F_P}>① 위험한투자안 선택으로 인해 투자자들의 요구수익률이 상승하여 <Fi>EVA</Fi>는 증가하나 <Fi>EVA</Fi>들의 현재가치 합인 <Fi>MVA</Fi>는 오히려 하락하여 기업가치가 하락할 수 있다.</div>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin13-eva" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제8절 재무비율분석 ---------- */
+function Fin13RatioContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const SBV = s13("S", "BV");
+  const VBV = s13("V", "BV");
+  const SMV = s13("S", "MV");
+  const P0 = s13("P", "0");
+  const H = ({ children }) => <div style={{ ...F_P, fontWeight: 600, marginTop: 8 }}>{children}</div>;
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F13_EYE} title={F13_TITLE("제8절 재무비율분석")} />
+        <ContentBox accent={ACCENT} label="1. 유동성비율 (단기지급능력에 관한 정보)">
+          <H>(1) 유동비율</H>
+          <div style={F_EQ}>유동비율 = <FFrac n="유동자산" d="유동부채" /></div>
+          <H>(2) 당좌비율</H>
+          <div style={F_EQ}>당좌비율 = <FFrac n="유동자산 − 재고자산" d="유동부채" /></div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="2. 안정성비율 (장기지급능력에 관한 정보)">
+          <H>(1) 부채비율</H>
+          <div style={F_EQ}>부채비율 = <FFrac n="부채총액" d="자기자본총액" /></div>
+          <H>(2) 이자보상비율</H>
+          <div style={F_EQ}>
+            ① 이자보상비율 = <FFrac n={<>영업이익(<Fi>EBIT</Fi>)</>} d="이자비용" />
+            <br />② 이자보상비율 = <FFrac n={<>상각비 차감전 영업이익(<Fi>EBITDA</Fi>)</>} d="이자비용" />
+          </div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="3. 수익성비율">
+          <H>(1) 매출총이익률</H>
+          <div style={F_EQ}>
+            ① 매출총이익률 = <FFrac n="매출총이익" d="매출" /> = <FFrac n="매출 − 매출원가" d="매출" />
+            <br />② 매출영업이익률 = <FFrac n="영업이익" d="매출" /> = <FFrac n="매출총이익 − 판매관리비" d="매출" /> = <FFrac n={<Fi>EBIT</Fi>} d={<Fi>R</Fi>} />
+            <br />③ 매출순이익률 = <FFrac n="순이익" d="매출" /> = <FFrac n={<Fi>NI</Fi>} d={<Fi>R</Fi>} />
+          </div>
+          <H>(2) 총자산순이익률</H>
+          <div style={F_EQ}>
+            ① 총자산순이익률(<Fi>ROI</Fi>) = <FFrac n="순이익" d="총자산(평균)" /> = <FFrac n={<Fi>NI</Fi>} d={VBV} />
+            <br />② 투하자본수익률(<Fi>ROIC</Fi>) = <FFrac n="세후영업이익" d="투하자본" /> = <FFrac n={<><Fi>EBIT</Fi>(1 − <Fi>t</Fi>)</>} d={<Fi>IC</Fi>} />
+            <br />③ 총자산영업이익률(<Fi>ROC</Fi>) = <FFrac n="세전영업이익" d="총자산(평균)" /> = <FFrac n={<Fi>EBIT</Fi>} d={VBV} />
+          </div>
+          <H>
+            {F_STAR}(3) 자기자본이익률
+          </H>
+          <div style={F_EQ}>
+            ① {fy(<>자기자본이익률(<Fi>ROE</Fi>)</>)} = <FFrac n="순이익" d="자기자본" /> = <FFrac n={<Fi>NI</Fi>} d={SBV} />
+            <br />② <Fi>ROE</Fi> = <FFrac n={<>순이익(<Fi>NI</Fi>)</>} d={<>자기자본({SBV})</>} /> = <FFrac n={<>순이익(<Fi>NI</Fi>)</>} d={<>자기자본({SBV})</>} /> × <FFrac n={<>매출액(<Fi>R</Fi>)</>} d={<>매출액(<Fi>R</Fi>)</>} /> × <FFrac n={<>총자산({VBV})</>} d={<>총자산({VBV})</>} />
+            <br />
+            &nbsp;&nbsp;&nbsp;➡{" "}
+            <span style={{ border: "2px solid rgba(232,208,90,0.8)", borderRadius: 4, padding: "2px 6px", display: "inline-block" }}>
+              <Fi>ROE</Fi> = <FFrac n={<>순이익(<Fi>NI</Fi>)</>} d={<>매출액(<Fi>R</Fi>)</>} /> × <FFrac n={<>매출액(<Fi>R</Fi>)</>} d={<>총자산({VBV})</>} /> × <FFrac n={<>총자산({VBV})</>} d={<>자기자본({SBV})</>} />
+            </span>
+            <br />
+            &nbsp;&nbsp;&nbsp;➡ {fy(<><Fi>ROE</Fi> = </>)}
+            <FUnder cap="(영업효율성)">{fy("매출액순이익률")}</FUnder> {fy("×")} <FUnder cap="(자산사용의 효율성)">{fy("총자산회전율")}</FUnder> {fy("×")} <FUnder cap="(재무레버리지)">{fy("자기자본승수")}</FUnder>
+            <br />③ <Fi>ROE</Fi> = {"{"}
+            <Fi>ROE</Fi> + (<Fi>ROC</Fi> − {kd13})
+            <FFrac n={<Fi>B</Fi>} d={<Fi>S</Fi>} />
+            {"}"}(1 − <Fi>t</Fi>)
+          </div>
+          <div style={F_NOTE}>※ (3) 앞 빨간 별 · 박스(노란 테두리)는 교재 손글씨 그대로 · ③ 식은 교재 인쇄 그대로 옮김</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="4. 활동성비율">
+          <H>(1) 매출채권회전율</H>
+          <div style={F_EQ}>
+            ① 매출채권회전율 = <FFrac n="매출액" d="매출채권(평균)" />
+            <br />② 매출채권회수기간 = <FFrac n="365" d="매출채권회전율" />
+          </div>
+          <H>(2) 재고자산회전율</H>
+          <div style={F_EQ}>
+            ① 재고자산회전율 = <FFrac n="매출원가" d="재고자산(평균)" />
+            <br />② 재고자산회수기간 = <FFrac n="365" d="재고자산회전율" />
+          </div>
+          <H>(3) 총자산회전율</H>
+          <div style={F_EQ}>① 총자산회전율 = <FFrac n="매출액" d="총자산(평균)" /> = <FFrac n={<Fi>R</Fi>} d={VBV} /></div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="5. 시장가치비율">
+          <H>(1) 주가수익비율</H>
+          <div style={F_EQ}>
+            주가수익비율(<Fi>PER</Fi>) = <FFrac n={<>주가({P0})</>} d={<>주당순이익({s13("EPS", "1")})</>} /> = <FFrac n={<>주가({P0})</>} d={<>주당순이익({s13("EPS", "1")})</>} /> × <FFrac n={<Fi>n</Fi>} d={<Fi>n</Fi>} /> = <FFrac n={SMV} d={s13("NI", "1")} />
+          </div>
+          <H>(2) 주가장부가치비율</H>
+          <div style={F_EQ}>
+            주가장부가치비율(<Fi>PBR</Fi>) = <FFrac n={<>주가({P0})</>} d={<>주당장부가치({s13("BPS", "0")})</>} /> = <FFrac n={<>주가({P0})</>} d={<>주당장부가치({s13("BPS", "0")})</>} /> × <FFrac n={<Fi>n</Fi>} d={<Fi>n</Fi>} /> = <FFrac n={SMV} d={SBV} />
+          </div>
+          <H>(3) 토빈의 q비율</H>
+          <div style={F_EQ}>
+            ① <Fi>q</Fi>비율 = <FFrac n="자산 시장가치" d="자산 대체원가" /> = <FFrac n="부채 + 자기자본의 시장가치" d="총자산의 대체원가" />
+          </div>
+          <div style={F_P}>
+            ② <Fi>q</Fi>비율이 1보다 크면 기업은 적은 비용으로 더 큰 시장가치를 만들어 낼 수 있으므로 실물자산에 대한 투자를 더할 가능성이 높다.
+            <br />③ <Fi>q</Fi>비율이 1보다 작으면 기업은 신규투자에 대한 유인이 없는 것으로 볼 수 있다.
+          </div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="6. 재무비율분석의 한계점">
+          <div style={F_P}>
+            ① 이론적 근거 없음
+            <br />② 상이한 회계처리기준
+            <br />③ 규제환경의 차이
+            <br />④ 회계연도의 차이
+            <br />⑤ 일회성 사건의 발생
+            <br />⑥ 과거 자료 사용
+          </div>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin13-ratio" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제9절 외부자금조달과 성장 ---------- */
+function F13BSFig({ sus }) {
+  const W = 650, y0 = sus ? 70 : 40;
+  const H = y0 + 300;
+  const OR = F_OR, BL = F_BL, RD = F_RD, GR = F_GR, TX = "#C7C2B4";
+  const box = (x, y, t, c) => (
+    <g>
+      <rect x={x - 14} y={y - 13} width={28} height={22} fill="none" stroke={c} strokeWidth={1.4} />
+      <text x={x} y={y + 3} fill={c} fontSize={13} fontStyle="italic" textAnchor="middle" fontFamily="Times New Roman, serif">{t}</text>
+    </g>
+  );
+  const T = (x, y, s, c = TX, a = "start", it) => (
+    <text x={x} y={y} fill={c} fontSize={12.5} textAnchor={a} fontStyle={it ? "italic" : "normal"} fontFamily={it ? "Times New Roman, serif" : "inherit"}>{s}</text>
+  );
+  return (
+    <svg width={W} height={H} style={{ display: "block", margin: "0 auto" }}>
+      <defs>
+        {[["o", OR], ["b", BL], ["g", GR]].map(([k, c]) => (
+          <marker key={k} id={`f13a${k}${sus ? 1 : 0}`} markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 z" fill={c} />
+          </marker>
+        ))}
+      </defs>
+      {/* 기초 재무상태표 */}
+      {T(170, y0, "기초 재무상태표", TX, "middle")}
+      <line x1={40} y1={y0 + 10} x2={300} y2={y0 + 10} stroke="#5B6470" />
+      <line x1={170} y1={y0 + 10} x2={170} y2={y0 + 80} stroke="#5B6470" />
+      {T(50, y0 + 38, "자산")}
+      {box(150, y0 + 34, "V₀", OR)}
+      {T(182, y0 + 38, "부채")}
+      {sus ? box(270, y0 + 34, "B₀", GR) : T(270, y0 + 38, "B₀", TX, "middle", true)}
+      {T(182, y0 + 66, "자본")}
+      {T(270, y0 + 66, "S₀", TX, "middle", true)}
+      {/* 기말 재무상태표 */}
+      {T(470, y0, "기말 재무상태표", TX, "middle")}
+      <line x1={340} y1={y0 + 10} x2={600} y2={y0 + 10} stroke="#5B6470" />
+      <line x1={470} y1={y0 + 10} x2={470} y2={y0 + 80} stroke="#5B6470" />
+      {T(350, y0 + 38, "자산")}
+      {box(450, y0 + 34, "V₁", OR)}
+      {T(482, y0 + 38, "부채")}
+      {sus ? box(580, y0 + 34, "B₁", GR) : T(580, y0 + 38, "B₁", TX, "middle", true)}
+      {T(482, y0 + 66, "자본")}
+      {box(580, y0 + 62, "S₁", BL)}
+      {/* 자산 증가 */}
+      <polyline points={`150,${y0 + 45} 150,${y0 + 100} 450,${y0 + 100} 450,${y0 + 50}`} fill="none" stroke={OR} strokeWidth={1.4} markerEnd={`url(#f13ao${sus ? 1 : 0})`} />
+      {T(260, y0 + 118, "+V₀ × g", OR, "middle", true)}
+      {T(370, y0 + 118, "=", OR, "middle")}
+      {T(520, y0 + 118, "NI₀ × (1 + g) × b", BL, "middle", true)}
+      {/* 손익계산서 */}
+      {T(320, y0 + 150, "손익계산서", TX, "middle")}
+      <line x1={220} y1={y0 + 160} x2={420} y2={y0 + 160} stroke="#5B6470" />
+      {T(250, y0 + 182, "매출액")}
+      {T(375, y0 + 182, "R", TX, "middle", true)}
+      {T(375, y0 + 200, "⋮", TX, "middle")}
+      <line x1={220} y1={y0 + 212} x2={420} y2={y0 + 212} stroke="#5B6470" />
+      {T(250, y0 + 236, "순이익")}
+      {box(375, y0 + 232, "NI₁", BL)}
+      {T(205, y0 + 236, "NI₀ × (1 + g) = NI₁", RD, "end", true)}
+      <line x1={375} y1={y0 + 244} x2={375} y2={y0 + 262} stroke={BL} strokeWidth={1.4} markerEnd={`url(#f13ab${sus ? 1 : 0})`} />
+      <rect x={356} y={y0 + 266} width={38} height={22} fill="none" stroke={BL} />
+      {T(375, y0 + 282, "배당", BL, "middle")}
+      <polyline points={`390,${y0 + 232} 600,${y0 + 232} 600,${y0 + 78}`} fill="none" stroke={BL} strokeWidth={1.4} markerEnd={`url(#f13ab${sus ? 1 : 0})`} />
+      {sus && (
+        <g>
+          <polyline points={`270,${y0 + 22} 270,${y0 - 20} 580,${y0 - 20} 580,${y0 + 18}`} fill="none" stroke={GR} strokeWidth={1.4} markerEnd={`url(#f13ag1)`} />
+          {T(430, y0 - 30, "NI₀ × (1 + g) × b × B₀/S₀", GR, "middle", true)}
+          <polyline points={`560,${y0 - 40} 625,${y0 - 40} 625,${y0 + 118} 605,${y0 + 118}`} fill="none" stroke={RD} strokeWidth={1.2} />
+          {T(632, y0 + 36, "+", RD)}
+        </g>
+      )}
+    </svg>
+  );
+}
+function Fin13GrowthContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const V0 = s13("V", "0");
+  const V1 = s13("V", "1");
+  const NI0 = s13("NI", "0");
+  const NI1 = s13("NI", "1");
+  const S0 = s13("S", "0");
+  const S1 = s13("S", "1");
+  const B0 = s13("B", "0");
+  const g = <Fi>g</Fi>;
+  const b = <Fi>b</Fi>;
+  const BLc = (t) => c13(F_BL, t);
+  const base = BLc(<>{V0} × {g} = {NI0} × (1 + {g}) × {b}</>);
+  const sbase = BLc(<>{V0} × {g} = {NI0} × (1 + {g}) × {b} + {NI0} × (1 + {g}) × {b} × <FFrac n={B0} d={S0} /></>);
+  const N = (n) => <b style={{ color: "#EDE7D9", marginRight: 4 }}>{["❶", "❷", "❸"][n - 1]}</b>;
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F13_EYE} title={F13_TITLE(<>제9절 외부자금조달과 성장 <FMe>시험X</FMe></>)} />
+        <div style={{ ...F_NOTE, marginBottom: 8 }}>(절 제목 옆 손글씨 「시험X」 — 교재 그대로)</div>
+        <ContentBox accent={ACCENT} label="1. 내부성장률">
+          <div style={F_P}>
+            ① 내부성장률(internal growth rate) : 외부로부터 자금조달을 하지 않고 달성할 수 있는 최대성장률
+            <br />② 기업의 모든 비용이 매출증가율({g})에 비례하여 증가한다고 가정할 때 순이익 역시 매출이 증가하는 비율만큼 증가한다. 또한 기업은 일정한 비율만큼 유보({b})한다고 가정한다.
+          </div>
+          <div style={F_EQ}>
+            ② 자산필요액(<Fi>ΔV</Fi>) = {V0} × {g}
+            <br />③ 내부유보액 = {NI0} × (1 + {g}) × {b}
+          </div>
+          <div style={F_P}>④ 외부로부터 자금을 조달하지 않으므로 필요외부자금(<Fi>EFN</Fi>; external financing needed)은 0이 되어야 한다.</div>
+          <div style={F_EQ}>
+            ⑤ 필요외부자금 = 자산필요액 − 내부유보액 = 0 ➡ 자산필요액 = 내부유보액
+            <br />
+            &nbsp;&nbsp;➡ {base}
+          </div>
+          <div style={F_P}>⑥ 내부성장률은 <Fi>ROA</Fi>(return on asset)를 계산하는 방식에 따라 식이 달라진다</div>
+          <div style={F_EQ}>
+            {N(1)}<Fi>ROA</Fi> = <FFrac n={NI0} d={V0} />
+            <br />
+            &nbsp;&nbsp;{base} ➡ {g} = <FFrac n={NI0} d={V0} /> × (1 + {g}) × {b} ➡ {g} = <Fi>ROA</Fi> × (1 + {g}) × {b}
+            <br />
+            &nbsp;&nbsp;➡ {g} = <FFrac n={<><Fi>ROA</Fi> × {b}</>} d={<>1 − <Fi>ROA</Fi> × {b}</>} />
+          </div>
+          <div style={F_EQ}>
+            {N(2)}<Fi>ROA</Fi> = <FFrac n={NI1} d={V0} />
+            <br />
+            &nbsp;&nbsp;{base} ➡ {g} = <FFrac n={NI1} d={V0} /> × {b}
+            <br />
+            &nbsp;&nbsp;➡ {g} = <Fi>ROA</Fi> × {g}
+          </div>
+          <div style={F_EQ}>
+            {N(3)}<Fi>ROA</Fi> = <FFrac n={NI1} d={<>({V0} + {V1}) / 2</>} />
+            <br />
+            &nbsp;&nbsp;{base} ➡ {g} = <FFrac n={NI1} d={V0} /> × {b} ➡ {g} = <FFrac n={NI1} d={<>({V0} + {V1}) / 2</>} /> × <FFrac n={<>({V0} + {V1}) / 2</>} d={V0} /> × {b}
+            <br />
+            &nbsp;&nbsp;➡ {g} = <Fi>ROA</Fi> × (2 + {g}) × <FFrac n={b} d="2" /> ➡ {g} = <Fi>ROA</Fi> × {b} + {g} × <Fi>ROA</Fi> × <FFrac n={b} d="2" />
+            <br />
+            &nbsp;&nbsp;➡ {g}(1 − <Fi>ROA</Fi> × <FFrac n={b} d="2" />) = <Fi>ROA</Fi> × {b} ➡ {g} = <FFrac n={<><Fi>ROA</Fi> × {b}</>} d={<>(1 − <Fi>ROA</Fi> × <FFrac n={b} d="2" />)</>} />
+            <br />
+            &nbsp;&nbsp;➡ {g} = <FFrac n={<>2 × <Fi>ROA</Fi> × {g}</>} d={<>2 − <Fi>ROA</Fi> × {g}</>} />
+          </div>
+          <div style={F_NOTE}>※ ❷ · ❸ 마지막 줄의 「× g」는 교재 인쇄 그대로 (앞 줄 흐름상 「× b」)</div>
+          <FFig title="• 그림 06  내부성장률" minWidth={640}>
+            <F13BSFig />
+          </FFig>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="2. 지속가능성장률">
+          <div style={F_P}>
+            ① 지속가능성장률(sustainable growth rate) : 기업이 자기자본 조달 없이 부채비율을 일정하게 유지하면서 달성할 수 있는 최대성장률
+            <br />② 부채비율의 유지를 위해서는 내부유보액이 증가할 때 부채비율만큼의 추가차입액이 필요하다.
+          </div>
+          <div style={F_EQ}>
+            • 추가차입액 = 내부유보액 × <FFrac n={B0} d={S0} /> = {NI0} × (1 + {g}) × {b} × <FFrac n={B0} d={S0} />
+            <br />③ 필요외부자금 = 자산필요액 − 내부유보액 = 추가차입액
+            <br />
+            &nbsp;&nbsp;➡ 자산필요액 = 내부유보액 + 추가차입액
+            <br />
+            &nbsp;&nbsp;➡ {sbase}
+          </div>
+          <div style={F_P}>④ 내부성장률은 <Fi>ROE</Fi>(return on equity)를 계산하는 방식에 따라 식이 달라진다</div>
+          <div style={F_EQ}>
+            {N(1)}<Fi>ROE</Fi> = <FFrac n={NI0} d={S0} />
+            <br />
+            &nbsp;&nbsp;{sbase}
+            <br />
+            &nbsp;&nbsp;➡ {V0} × {g} = {NI0} × (1 + {g}) × {b} × (1 + <FFrac n={B0} d={S0} />) ➡ {V0} × {g} = {NI0} × (1 + {g}) × {b} × (<FFrac n={V0} d={S0} />)
+            <br />
+            &nbsp;&nbsp;➡ {g} = <FFrac n={NI0} d={S0} /> × (1 + {g}) × {b} ➡ {g} = <Fi>ROE</Fi> × (1 + {g}) × {b}
+            <br />
+            &nbsp;&nbsp;➡ {g} = <FFrac n={<><Fi>ROE</Fi> × {b}</>} d={<>1 − <Fi>ROE</Fi> × {b}</>} />
+          </div>
+          <div style={F_EQ}>
+            {N(2)}<Fi>ROE</Fi> = <FFrac n={NI1} d={S0} />
+            <br />
+            &nbsp;&nbsp;{sbase}
+            <br />
+            &nbsp;&nbsp;➡ {V0} × {g} = {NI0} × (1 + {g}) × {b} × (1 + <FFrac n={B0} d={S0} />) ➡ {V0} × {g} = {NI1} × {b} × (<FFrac n={V0} d={S0} />)
+            <br />
+            &nbsp;&nbsp;➡ {g} = <FFrac n={NI1} d={S0} /> × {b} ➡ {g} = <Fi>ROE</Fi> × {b}
+          </div>
+          <div style={F_P}>• 고정성장배당평가모형에서 사용하는 성장률과 동일한데 이는 고정성장배당평가모형은 내부유보자금과 장부가 부채비율을 일정하게 유지할 정도의 부채만으로 성장함을 가정하고 있음을 확인할 수 있다.</div>
+          <div style={F_EQ}>
+            {N(3)}<Fi>ROE</Fi> = <FFrac n={NI1} d={<>({S0} + {S1}) / 2</>} />
+            <br />
+            &nbsp;&nbsp;{sbase}
+            <br />
+            &nbsp;&nbsp;➡ {V0} × {g} = {NI0} × (1 + {g}) × {b} × (1 + <FFrac n={B0} d={S0} />) ➡ {V0} × {g} = {NI1} × {b} × (<FFrac n={V0} d={S0} />)
+            <br />
+            &nbsp;&nbsp;➡ {g} = <FFrac n={NI1} d={S0} /> × {b} ➡ {g} = <FFrac n={NI1} d={<>({S0} + {S1}) / 2</>} /> × <FFrac n={<>({S0} + {S1}) / 2</>} d={S0} /> × {b}
+            <br />
+            &nbsp;&nbsp;➡ {g} = <Fi>ROE</Fi> × (2 + {g}) × <FFrac n={b} d="2" /> ➡ {g} = <Fi>ROE</Fi> × {b} + {g} × <Fi>ROE</Fi> × <FFrac n={b} d="2" />
+            <br />
+            &nbsp;&nbsp;➡ {g}(1 − <Fi>ROE</Fi> × <FFrac n={b} d="2" />) = <Fi>ROE</Fi> × {b} ➡ {g} = <FFrac n={<><Fi>ROE</Fi> × {b}</>} d={<>(1 − <Fi>ROE</Fi> × <FFrac n={b} d="2" />)</>} />
+            <br />
+            &nbsp;&nbsp;➡ {g} = <FFrac n={<>2 × <Fi>ROE</Fi> × {b}</>} d={<>2 − <Fi>ROE</Fi> × {b}</>} />
+          </div>
+          <FFig title="• 그림 07  지속가능성장률" minWidth={660}>
+            <F13BSFig sus />
+          </FFig>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin13-growth" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제10절 운전자본관리 ---------- */
+function F13CycleFig() {
+  const OR = F_OR, BL = F_BL, RD = F_RD, GR = F_GR, PU = "#A888D0", TX = "#C7C2B4";
+  const W = 640, ax = 170;
+  const x1 = 120, x2 = 300, x3 = 260, x4 = 480;
+  const arrowH = (a, b, y, c, label) => (
+    <g>
+      <line x1={a + 6} y1={y} x2={b - 6} y2={y} stroke={c} strokeWidth={1.3} />
+      <polygon points={`${a},${y} ${a + 8},${y - 4} ${a + 8},${y + 4}`} fill={c} />
+      <polygon points={`${b},${y} ${b - 8},${y - 4} ${b - 8},${y + 4}`} fill={c} />
+      {label && <text x={(a + b) / 2} y={y - 6} fill={c} fontSize={12.5} textAnchor="middle">{label}</text>}
+    </g>
+  );
+  const nodeBox = (x, y, lines) => (
+    <g>
+      <rect x={x - 46} y={y} width={92} height={lines.length * 18 + 10} rx={4} fill="#1A2027" stroke="#5B6470" />
+      {lines.map((l, i) => (
+        <text key={i} x={x} y={y + 20 + i * 18} fill="#EDE7D9" fontSize={12} textAnchor="middle">{l}</text>
+      ))}
+    </g>
+  );
+  return (
+    <svg width={W} height={330} style={{ display: "block", margin: "0 auto" }}>
+      <defs>
+        <marker id="f13ax" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill={TX} /></marker>
+      </defs>
+      <text x={x1} y={22} fontSize={12} textAnchor="middle"><tspan fill={RD}>재고자산</tspan><tspan fill={TX}>/</tspan><tspan fill={OR}>매입채무</tspan></text>
+      <text x={x2} y={10} fontSize={12} textAnchor="middle"><tspan fill={BL}>매출채권</tspan><tspan fill={TX}>/매출</tspan></text>
+      <text x={x2} y={26} fontSize={12} textAnchor="middle"><tspan fill={RD}>매출원가</tspan><tspan fill={TX}>/</tspan><tspan fill={RD}>재고자산</tspan></text>
+      {nodeBox(x1, 34, ["재고구입"])}
+      {nodeBox(x2, 34, ["재고판매"])}
+      <line x1={x1} y1={62} x2={x1} y2={ax - 4} stroke={TX} markerEnd="url(#f13ax)" />
+      <line x1={x2} y1={62} x2={x2} y2={ax - 4} stroke={TX} markerEnd="url(#f13ax)" />
+      {arrowH(x1, x2, 132, RD, "재고기간")}
+      {arrowH(x2, x4, 132, BL, "외상매출금기간")}
+      <line x1={60} y1={ax} x2={580} y2={ax} stroke={TX} strokeWidth={1.4} markerEnd="url(#f13ax)" />
+      <line x1={x3} y1={240} x2={x3} y2={ax + 4} stroke={TX} markerEnd="url(#f13ax)" />
+      <line x1={x4} y1={240} x2={x4} y2={ax + 4} stroke={TX} markerEnd="url(#f13ax)" />
+      {arrowH(x1, x3, 206, OR, "외상매입금기간")}
+      {arrowH(x3, x4, 206, GR, "현금주기")}
+      {nodeBox(x3, 240, ["매입대금", "현금지불"])}
+      {nodeBox(x4, 240, ["매출채권", "현금회수"])}
+      <text x={x3} y={300} fontSize={12} textAnchor="middle"><tspan fill={OR}>매입채무</tspan><tspan fill={TX}>/</tspan><tspan fill={GR}>현금</tspan></text>
+      <text x={x4} y={300} fontSize={12} textAnchor="middle"><tspan fill={GR}>현금</tspan><tspan fill={TX}>/</tspan><tspan fill={BL}>매출채권</tspan></text>
+      {arrowH(x1, x4, 322, PU, "")}
+      <rect x={(x1 + x4) / 2 - 30} y={312} width={60} height={16} fill="#151B22" />
+      <text x={(x1 + x4) / 2} y={325} fill={PU} fontSize={12.5} textAnchor="middle">영업주기</text>
+    </svg>
+  );
+}
+function Fin13WcContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const Q = <Fi>Q</Fi>;
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F13_EYE} title={F13_TITLE("제10절 운전자본관리")} />
+        <ContentBox accent={ACCENT} label="1. 영업주기와 현금주기">
+          <div style={F_P}>
+            ① 영업주기(operating cycle) : 재고를 구입한 시점부터 판매대금을 회수하는데까지 걸리는 시간
+            <br />② 현금주기(cash cycle) : 재고 구입대금을 현금으로 지급한 날로부터 판매대금을 현금으로 회수할 때까지 걸리는 시간
+          </div>
+          <div style={F_EQ}>
+            ③ 재고기간 = <FFrac n="365" d="재고자산회전율" />&nbsp;&nbsp;&nbsp;&nbsp;(재고자산회전율 = <FFrac n="매출원가" d="평균재고자산" />)
+            <br />④ 외상매출금기간 = <FFrac n="365" d="외상매출금회전율" />&nbsp;&nbsp;&nbsp;&nbsp;(외상매출금회전율 = <FFrac n="매출액" d="평균외상매출금" />)
+            <br />⑤ 영업주기 = 재고기간 + 외상매출금기간
+            <br />⑥ 외상매입금기간 = <FFrac n="365" d="외상매입금회전율" />&nbsp;&nbsp;&nbsp;&nbsp;(외상매입금회전율 = <FFrac n="매출원가" d="평균외상매입금" />)
+            <br />⑦ 현금주기 = 영업주기 − 외상매입금기간
+          </div>
+          <FFig title="• 그림 08  영업주기와 현금주기" minWidth={640}>
+            <F13CycleFig />
+          </FFig>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="2. 매출채권 관리">
+          <div style={F_P}>
+            매출채권과 관련된 정책을 수립함에 있어 고려해야 할 요소
+            <br />① 판매조건(terms of sales)
+            <br />② 신용분석(credit analysis)
+            <br />③ 회수정책(collection policy)
+          </div>
+          <div style={{ ...F_P, fontWeight: 600, marginTop: 8 }}>(1) 신용기간의 결정</div>
+          <div style={F_P}>
+            ① 외상매출시 고객에게 주어지는 신용의 기간을 신용기간(credit period)이라고 하며, 판매자의 신용기간은 구매자의 외상매입금 기간이 되므로 신용기간을 늘린다는 것은 구매자의 현금주기를 감소시킨다.
+            <br />② 판매자의 신용기간 &gt; 구매자의 재고기간 : 판매자는 재고구입을 위한 자금을 제공할 뿐만 아니라 구매자의 외상매출금도 일부 지원하는 셈이 된다.
+            <br />③ 판매자의 신용기간 &gt; 구매자의 영업주기 : 판매자는 구매자의 구매와 판매를 지원하는 것을 넘어서 사업 자체에 대한 자금을 제공하는 셈이 된다. 신용기간의 최대치는 구매자의 영업주기가 된다.
+            <br />④ 기타 고려사항 : 소멸성과 담보가치, 소비자 수요, 비용, 수익성, 표준화, 신용위험, 거래규모, 경쟁, 고객의 유형
+          </div>
+          <div style={{ ...F_P, fontWeight: 600, marginTop: 8 }}>(2) 신용분석</div>
+          <div style={F_P}>① 성격, 능력, 자본, 담보, 상황에 따라 구매자에게 신용을 제공할 것인지 여부를 결정하는 것을 말한다.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label={<>3. 재고자산 관리 <FMe>✗</FMe></>}>
+          <div style={{ ...F_NOTE, marginBottom: 4 }}>(소제목 위 손글씨 ✗ — 교재 그대로)</div>
+          <div style={F_P}>
+            ① 경제적 주문량모형(<Fi>EOQ</Fi>; economic order quantity) : 유지비용과 주문비용의 합이 최소화가 되는 1회 주문량으로 최소점은 유지비용과 주문비용이 일치하는 수준에서 결정된다.
+          </div>
+          <div style={F_EQ}>
+            ② 유지비용 = 평균재고량({Q}/2) × 재고 단위당 연간 유지비용
+            <br />③ 주문비용 = 1회주문비용 × 주문횟수(연간필요량/{Q})
+            <br />④ 유지비용 = 주문비용 ➡ {Q}
+            <sup>*</sup> = √<span style={{ borderTop: "1px solid #C7C2B4", display: "inline-block", paddingTop: 2 }}>
+              <FFrac n="2 × 연간필요량 × 1회 주문비용" d="재고 단위당 연간 유지비용" />
+            </span>
+          </div>
+          <FFig title="• 그림 09  재고비용과 최적주문량" minWidth={420}>
+            <FGRow>
+              <FG
+                w={380}
+                h={240}
+                xl="재고주문량Q"
+                yl=""
+                items={[
+                  { t: "fn", f: (x) => 1.2 + 9 / x, from: 1, to: 9, c: F_BL, w: 2 },
+                  { t: "fn", f: (x) => 1.2 + 0.9 * x, from: 1, to: 9, c: F_GR, w: 2 },
+                  { t: "fn", f: (x) => 1.4 + 9 / x + 0.9 * x, from: 1, to: 9, c: F_RD, w: 2 },
+                  { t: "xt", x: 3.16, s: "최적재고주문량Q*" },
+                  { t: "txt", x: 9.1, y: 1.4 + 1 + 8.1 + 0.3, s: "총비용", c: F_RD, a: "start" },
+                  { t: "txt", x: 9.1, y: 1.2 + 8.1, s: "유지비용", c: F_GR, a: "start" },
+                  { t: "txt", x: 9.1, y: 2.2, s: "주문비용", c: F_BL, a: "start" },
+                ]}
+                xM={11}
+                yM={13}
+              />
+            </FGRow>
+          </FFig>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin13-wc" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
 /* ===================================================
    재무관리 소분류 구조
 =================================================== */
@@ -12483,6 +13578,16 @@ export const FIN_SUBSECTIONS = {
     { key: "레버리지이득", label: "제6절 레버리지이득의 가치", frame: "fin12-gain", frameBox: false },
     { key: "기타", label: "제7~10절 파산비용·대리비용·신호·자본조달순위", frame: "fin12-other", frameBox: false },
   ],
+  "재무관리-13": [
+    { key: "WACC", label: "제1절 · 제2절 WACC법 · FTE법", frame: "fin13-wacc", frameBox: false },
+    { key: "APV", label: "제3절 · 제4절 APV법 · 세 방법의 비교", frame: "fin13-apv", frameBox: false },
+    { key: "CEQ", label: "제5절 확실성등가법(CEQ)", frame: "fin13-ceq", frameBox: false },
+    { key: "리스", label: "제6절 리스", frame: "fin13-lease", frameBox: false },
+    { key: "EVA", label: "제7절 경제적 부가가치(EVA · MVA)", frame: "fin13-eva", frameBox: false },
+    { key: "비율", label: "제8절 재무비율분석", frame: "fin13-ratio", frameBox: false },
+    { key: "성장", label: "제9절 외부자금조달과 성장", frame: "fin13-growth", frameBox: false },
+    { key: "운전자본", label: "제10절 운전자본관리", frame: "fin13-wc", frameBox: false },
+  ],
 };
 
 export const FIN_SUBS_INTRO = {};
@@ -12546,6 +13651,14 @@ export const FIN_FRAMES = {
   "fin12-miller": Fin12MillerContent,
   "fin12-gain": Fin12GainContent,
   "fin12-other": Fin12OtherContent,
+  "fin13-wacc": Fin13WaccContent,
+  "fin13-apv": Fin13ApvContent,
+  "fin13-ceq": Fin13CeqContent,
+  "fin13-lease": Fin13LeaseContent,
+  "fin13-eva": Fin13EvaContent,
+  "fin13-ratio": Fin13RatioContent,
+  "fin13-growth": Fin13GrowthContent,
+  "fin13-wc": Fin13WcContent,
 };
 
 export const FIN_START_AT = null;
