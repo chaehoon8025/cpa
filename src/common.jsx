@@ -1768,7 +1768,43 @@ function FindScope({ children, initialQuery = "", initialIndex = 0, accent }) {
 /* ===================================================
    내보내기
 =================================================== */
+/* ── 공부 계획표 체크 공유 저장소 (타임테이블 · 경제 계획표가 같이 씀) ── */
+const STUDY_KEY = "study-tt-2612";
+const _study = { done: {}, loaded: false, subs: new Set() };
+function _studyEmit() { _study.subs.forEach((f) => f(_study.done)); }
+async function _studyLoad() {
+  if (_study.loaded) return;
+  _study.loaded = true;
+  const ok = typeof window !== "undefined" && window.storage && typeof window.storage.get === "function";
+  if (!ok) return;
+  let d = {};
+  try { const r = await window.storage.get(STUDY_KEY, false); if (r && r.value) d = JSON.parse(r.value); } catch (e) {}
+  try { // 예전 경제 계획표 체크 합치기 (날짜 → 날짜|13:15)
+    const r2 = await window.storage.get("econ-plan-2612", false);
+    if (r2 && r2.value) { const o = JSON.parse(r2.value); Object.keys(o).forEach((iso) => { if (o[iso] && !(`${iso}|13:15` in d)) d[`${iso}|13:15`] = true; }); }
+  } catch (e) {}
+  _study.done = { ..._study.done, ...d };
+  _studyEmit();
+}
+function useStudyDone() {
+  const [done, setDone] = useState(_study.done);
+  useEffect(() => {
+    _study.subs.add(setDone);
+    setDone(_study.done);
+    _studyLoad();
+    return () => _study.subs.delete(setDone);
+  }, []);
+  const toggle = (k) => {
+    _study.done = { ..._study.done, [k]: !_study.done[k] };
+    _studyEmit();
+    const ok = typeof window !== "undefined" && window.storage && typeof window.storage.set === "function";
+    if (ok) window.storage.set(STUDY_KEY, JSON.stringify(_study.done), false).catch(() => {});
+  };
+  return [done, toggle];
+}
+
 export {
+  useStudyDone,
   SUBJECTS,
   SUBJECT_COLOR,
   CATEGORY_SUBJECT,

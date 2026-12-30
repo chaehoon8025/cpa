@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { SUBJECT_COLOR, mono, serif } from "./common.jsx";
+import { SUBJECT_COLOR, mono, serif, useStudyDone } from "./common.jsx";
 import { ECON_PLAN } from "./econ.jsx";
 
 /* ===================================================
@@ -45,30 +45,14 @@ const colOf = (b) => (b.txt.startsWith("고급회계") ? C.고급회계 : C[b.s]
 const md = (iso) => `${+iso.slice(5, 7)}/${+iso.slice(8, 10)}`;
 
 export function StudyTimetable({ defaultOpen = false } = {}) {
-  const KEY = "study-tt-2612";
   const [open, setOpen] = useState(defaultOpen);
-  const [done, setDone] = useState({});
+  const [done, toggle] = useStudyDone();
   const [now, setNow] = useState(new Date());
   const [phase, setPhase] = useState(null);
-  const ok = typeof window !== "undefined" && window.storage && typeof window.storage.get === "function";
   useEffect(() => {
-    if (ok)
-      (async () => {
-        try {
-          const r = await window.storage.get(KEY, false);
-          if (r && r.value) setDone(JSON.parse(r.value));
-        } catch (e) {}
-      })();
     const id = setInterval(() => setNow(new Date()), 60000);
     return () => clearInterval(id);
   }, []);
-  const toggle = (k) => {
-    setDone((prev) => {
-      const next = { ...prev, [k]: !prev[k] };
-      if (ok) window.storage.set(KEY, JSON.stringify(next), false).catch(() => {});
-      return next;
-    });
-  };
   const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
   const nowMin = now.getHours() * 60 + now.getMinutes();
   const showIso = DAY_PLAN[todayIso] ? todayIso : DAYS.find((d) => d > todayIso) || DAYS[DAYS.length - 1];
