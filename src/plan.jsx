@@ -120,6 +120,34 @@ export function StudyTimetable({ defaultOpen = false } = {}) {
         })}
       </div>
 
+      {(() => {
+        const missed = DAYS.filter((d) => d < todayIso).flatMap((d) => blocksOf(d).filter((b) => !b.rest && !done[`${d}|${b.t}`]).map((b) => ({ d, b })));
+        return (
+          <div style={{ marginTop: 16, border: `1px solid ${missed.length ? "#7A4A3A" : "#2A3038"}`, borderRadius: 4, padding: "10px 12px", background: missed.length ? "rgba(200,110,80,0.06)" : "transparent" }}>
+            <div style={{ fontSize: 13, fontWeight: 700, color: missed.length ? "#E09070" : "#8DB255", marginBottom: missed.length ? 8 : 0 }}>
+              {missed.length ? `밀린 항목 ${missed.length}개` : "밀린 항목 없음 ✓"}
+              {missed.length > 0 && <span style={{ fontWeight: 400, color: "#8A8F98", fontSize: 11.5 }}> · 지난 날짜에서 체크 안 된 칸 · 끝내면 체크 → 원래 날짜에도 체크됨 · 월요일 주간 복습 때 먼저 처리</span>}
+            </div>
+            {missed.length > 0 && (
+              <div style={{ display: "grid", gap: 4 }}>
+                {missed.map(({ d, b }) => {
+                  const k = `${d}|${b.t}`;
+                  return (
+                    <label key={k} style={{ display: "flex", gap: 8, alignItems: "flex-start", cursor: "pointer", padding: "6px 8px", borderRadius: 4, background: "#1A2028", borderLeft: `3px solid ${colOf(b)}` }}>
+                      <input type="checkbox" checked={false} onChange={() => toggle(k)} style={{ marginTop: 2, flexShrink: 0, accentColor: colOf(b), cursor: "pointer" }} />
+                      <span style={{ fontSize: 12.5, lineHeight: 1.5 }}>
+                        <span style={{ fontFamily: mono, fontSize: 11, color: "#E09070", marginRight: 6 }}>{md(d)} {DOW[dowOf(d)]}</span>
+                        <span style={{ color: "#C7C2B4" }}>{b.txt}</span>
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        );
+      })()}
+
       <button
         onClick={() => setOpen((v) => !v)}
         style={{ marginTop: 14, cursor: "pointer", background: "transparent", border: "1px solid #2A3038", borderRadius: 4, color: "#C7C2B4", fontSize: 12.5, padding: "7px 12px" }}
