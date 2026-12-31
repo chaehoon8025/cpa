@@ -10429,24 +10429,41 @@ const b12 = (s, L) => (
 );
 const RP12 = <Fi>(RP<sub>m</sub>)</Fi>;
 const ERm12 = <>{"{"}<Fi>E</Fi>(<Fi>R<sub>m</sub></Fi>) − <Fi>R<sub>f</sub></Fi>{"}"}</>;
-/* 기업가치 계산구조 그림 : 3행(β · 자본비용 · 가치) × 3열(U · L주식 · L전체) */
-function Fin12Flow({ cells, links }) {
-  const box = (col, t) => (
-    <div style={{ border: `1.5px solid ${col}`, borderRadius: 8, padding: "6px 8px", textAlign: "center", ...F_MATH, fontStyle: "normal", fontSize: 12.5, background: "rgba(255,255,255,0.02)" }}>{t}</div>
-  );
-  const cols = [F_GR, F_RD, F_BL];
+/* 기업가치 계산구조 그림 (책 그림 15·16 배치 그대로) — 좌표는 책 스캔 px 기준
+   boxes: [cx, cy, w, h, color, content]   paths: [color, [[x,y],...], arrow?]   labels: [cx, cy, color, content] */
+const fq12 = (n, d) => (
+  <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", verticalAlign: "middle", margin: "0 2px" }}>
+    <span style={{ borderBottom: "1px solid currentColor", padding: "0 2px", lineHeight: 1.25 }}>{n}</span>
+    <span style={{ padding: "0 2px", lineHeight: 1.25 }}>{d}</span>
+  </span>
+);
+function Fin12Flow({ x0, y0, W, H, s = 0.72, boxes, paths, labels }) {
+  const arrowHead = (pts, col, key) => {
+    const [x1, y1] = pts[pts.length - 2], [x2, y2] = pts[pts.length - 1];
+    const L = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / L, uy = (y2 - y1) / L, a = 15, w = 7;
+    const bx = x2 - ux * a, by = y2 - uy * a;
+    return <polygon key={key} points={`${x2},${y2} ${bx - uy * w},${by + ux * w} ${bx + uy * w},${by - ux * w}`} fill={col} />;
+  };
+  const pos = (x, y) => ({ position: "absolute", left: (x - x0) * s, top: (y - y0) * s, transform: "translate(-50%,-50%)", whiteSpace: "nowrap" });
   return (
-    <div>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10 }}>
-        {cells.map((row, r) => row.map((c, k) => <div key={r + "-" + k}>{c ? box(cols[r], c) : null}</div>))}
-      </div>
-      <div style={{ marginTop: 10, ...F_P, ...F_MATH, fontStyle: "normal", fontSize: 12.5, lineHeight: 1.9 }}>
-        {links.map(([col, t], i) => (
-          <div key={i} style={{ color: col }}>
-            → {t}
-          </div>
+    <div style={{ position: "relative", width: W * s, height: H * s, margin: "0 auto", ...F_MATH, fontStyle: "normal", fontSize: 12.5, color: "#EDE7D9" }}>
+      <svg width={W * s} height={H * s} viewBox={`${x0} ${y0} ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0 }}>
+        {paths.map(([col, pts, arr], i) => (
+          <g key={i}>
+            <polyline points={pts.map((p) => p.join(",")).join(" ")} fill="none" stroke={col} strokeWidth={2.6} strokeLinejoin="round" />
+            {arr && arrowHead(pts, col, "a" + i)}
+          </g>
         ))}
-      </div>
+        {boxes.map(([cx, cy, w, h, col], i) => (
+          <rect key={"b" + i} x={cx - w / 2} y={cy - h / 2} width={w} height={h} rx={14} fill="#161B21" stroke={col} strokeWidth={2.8} />
+        ))}
+      </svg>
+      {boxes.map(([cx, cy, w, h, col, t], i) => (
+        <div key={"bt" + i} style={{ ...pos(cx, cy), fontSize: 13.5 }}>{t}</div>
+      ))}
+      {labels.map(([cx, cy, col, t], i) => (
+        <div key={"l" + i} style={{ ...pos(cx, cy), color: col }}>{t}</div>
+      ))}
     </div>
   );
 }
@@ -10656,36 +10673,107 @@ function Fin12CapmContent({ crumbItems }) {
         </ContentBox>
 
         <ContentBox accent={ACCENT} label="5. CAPM, MM모형, 하마다모형 간의 관계">
-          <FFig title="• 그림 15  기업가치 계산구조(법인세가 없을 때)" minWidth={600}>
+          <FFig title="• 그림 15  기업가치 계산구조(법인세가 없을 때)" minWidth={760}>
             <Fin12Flow
-              cells={[
-                [<>{b12("A", "U")} = {b12("S", "U")}</>, b12("S", "L"), b12("A", "L")],
-                [<>{rho} = {k12("e", "U")}</>, k12("e", "L"), k12("0", "L")],
-                [V12("U"), S12("L"), V12("L")],
+              x0={200} y0={320} W={1060} H={770}
+              boxes={[
+                [290, 485, 115, 70, F_GR, <>{b12("A", "U")} = {b12("S", "U")}</>],
+                [703, 485, 115, 70, F_GR, b12("S", "L")],
+                [1118, 485, 115, 70, F_GR, b12("A", "L")],
+                [290, 745, 115, 70, F_RD, <>{rho} = {k12("e", "U")}</>],
+                [703, 745, 115, 70, F_RD, k12("e", "L")],
+                [1118, 745, 115, 70, F_RD, k12("0", "L")],
+                [703, 988, 115, 70, F_BL, S12("L")],
+                [290, 1040, 115, 70, F_BL, V12("U")],
+                [1118, 1040, 115, 70, F_BL, V12("L")],
               ]}
-              links={[
-                [F_GR, <>{b12("A", "U")} = {b12("S", "U")} = {b12("A", "L")} &nbsp;·&nbsp; {b12("S", "L")} = {b12("S", "U")} + ({b12("S", "U")} − {b12("B")}){BS12} &nbsp;·&nbsp; {b12("A", "L")} = {b12("S", "L")}{SV12} + {b12("B")}{BV12}</>],
-                [F_OR, <>{rho} = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("S", "U")} &nbsp;·&nbsp; {k12("e", "L")} = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("S", "L")} &nbsp;·&nbsp; {k12("0", "L")} = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("A", "L")}</>],
-                [F_RD, <>{k12("e", "L")} = {rho} + ({rho} − {k12("d")}){BS12} &nbsp;·&nbsp; {k12("0", "L")} = {k12("e", "L")}{SV12} + {k12("d")}{BV12} &nbsp;·&nbsp; {rho} = {k12("0", "L")}</>],
-                [F_BL, <>{V12("U")} = <FFrac n={EBIT12} d={rho} /> &nbsp;·&nbsp; {S12("L")} = <FFrac n={<>{EBIT12} − <Fi>I</Fi></>} d={k12("e", "L")} /> &nbsp;·&nbsp; {V12("L")} = <FFrac n={EBIT12} d={k12("0", "L")} /> &nbsp;·&nbsp; {V12("L")} = {S12("L")} + {B12} &nbsp;·&nbsp; {V12("L")} = {V12("U")}</>],
+              paths={[
+                [F_GR, [[310, 450], [310, 395], [335, 368], [1095, 368], [1118, 390], [1118, 448]], true],
+                [F_GR, [[348, 481], [640, 481]], true],
+                [F_GR, [[761, 481], [1058, 481]], true],
+                ...[290, 703, 1118].flatMap((x) => [[F_OR, [[x, 522], [x, 572]]], [F_OR, [[x, 625], [x, 708]], true]]),
+                [F_RD, [[348, 747], [640, 747]], true],
+                [F_RD, [[761, 747], [1058, 747]], true],
+                [F_RD, [[299, 781], [299, 825], [338, 862], [1068, 862], [1107, 832], [1107, 783]], true],
+                [F_BL, [[290, 781], [290, 868]]],
+                [F_BL, [[290, 942], [290, 1003]], true],
+                [F_BL, [[703, 781], [703, 951]], true],
+                [F_BL, [[1118, 781], [1118, 868]]],
+                [F_BL, [[1118, 942], [1118, 1003]], true],
+                [F_BL, [[761, 990], [1058, 1027]], true],
+                [F_BL, [[348, 1040], [1058, 1040]], true],
+              ]}
+              labels={[
+                [703, 346, F_GR, <>{b12("A", "U")} = {b12("S", "U")} = {b12("A", "L")}</>],
+                [494, 446, F_GR, <>{b12("S", "L")} = {b12("S", "U")} + ({b12("S", "U")} − {b12("B")}){fq12(B12, S12("L"))}</>],
+                [885, 446, F_GR, <>{b12("A", "L")} = {b12("S", "L")}{fq12(S12("L"), V12("L"))} + {b12("B")}{fq12(B12, V12("L"))}</>],
+                [330, 600, F_OR, <>{rho} = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("S", "U")}</>],
+                [703, 600, F_OR, <>{k12("e", "L")} = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("S", "L")}</>],
+                [1078, 600, F_OR, <>{k12("0", "L")} = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("A", "L")}</>],
+                [485, 712, F_RD, <>{k12("e", "L")} = {rho} + ({rho} − {k12("d")}){fq12(B12, S12("L"))}</>],
+                [900, 712, F_RD, <>{k12("0", "L")} = {k12("e", "L")}{fq12(S12("L"), V12("L"))} + {k12("d")}{fq12(B12, V12("L"))}</>],
+                [633, 843, F_RD, <>{rho} = {k12("0", "L")}</>],
+                [292, 905, F_BL, <>{V12("U")} = {fq12(EBIT12, rho)}</>],
+                [785, 903, F_BL, <>{S12("L")} = {fq12(<>{EBIT12} − <Fi>I</Fi></>, k12("e", "L"))}</>],
+                [1118, 905, F_BL, <>{V12("L")} = {fq12(EBIT12, k12("0", "L"))}</>],
+                [905, 985, F_BL, <>{V12("L")} = {S12("L")} + {B12}</>],
+                [703, 1060, F_BL, <>{V12("L")} = {V12("U")}</>],
               ]}
             />
           </FFig>
           <div style={{ ...F_P, marginTop: 8 }}>
             <span style={{ color: CRITICAL_COLOR }}>★</span> <FMe>암기!!!!</FMe>
           </div>
-          <FFig title="• 그림 16  기업가치 계산구조(법인세가 있을 때)" minWidth={600}>
+          <FFig title="• 그림 16  기업가치 계산구조(법인세가 있을 때)" minWidth={800}>
             <Fin12Flow
-              cells={[
-                [<>{b12("A", "U")} = {b12("S", "U")}</>, b12("S", "L"), b12("A", "L")],
-                [<>{rho} = {k12("e", "U")}</>, k12("e", "L"), <>세전{k12("0", "L")} &nbsp;/&nbsp; {k12("0", "L")}</>],
-                [V12("U"), S12("L"), V12("L")],
+              x0={180} y0={235} W={1110} H={800}
+              boxes={[
+                [307, 400, 115, 66, F_GR, <>{b12("A", "U")} = {b12("S", "U")}</>],
+                [720, 400, 66, 66, F_GR, b12("S", "L")],
+                [1135, 400, 115, 66, F_GR, b12("A", "L")],
+                [307, 617, 115, 66, F_RD, <>{rho} = {k12("e", "U")}</>],
+                [720, 617, 66, 66, F_RD, k12("e", "L")],
+                [1135, 617, 115, 66, F_RD, <>세전{k12("0", "L")}</>],
+                [1046, 745, 72, 62, F_RD, k12("0", "L")],
+                [720, 913, 66, 62, F_BL, S12("L")],
+                [307, 985, 115, 66, F_BL, V12("U")],
+                [1043, 985, 113, 66, F_BL, V12("L")],
               ]}
-              links={[
-                [F_GR, <>{b12("A", "L")} = {b12("S", "U")}<FFrac n={V12("U")} d={V12("L")} /> + {b12("B")}<FFrac n={Bt} d={V12("L")} /> &nbsp;·&nbsp; {b12("S", "L")} = {b12("S", "U")} + ({b12("S", "U")} − {b12("B")})(1 − {t12}){BS12} &nbsp;·&nbsp; {b12("A", "L")} = {b12("S", "L")}{SV12} + {b12("B")}{BV12}</>],
-                [F_OR, <>{rho} = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("S", "U")} &nbsp;·&nbsp; {k12("e", "L")} = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("S", "L")} &nbsp;·&nbsp; 세전{k12("0", "L")} = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("A", "L")}</>],
-                [F_RD, <>{k12("e", "L")} = {rho} + ({rho} − {k12("d")})(1 − {t12}){BS12} &nbsp;·&nbsp; 세전{k12("0", "L")} = {k12("e", "L")}{SV12} + {k12("d")}{BV12} &nbsp;·&nbsp; {k12("0", "L")} = {k12("e", "L")}{SV12} + {k12("d")}(1 − {t12}){BV12} &nbsp;·&nbsp; {k12("0", "L")} = {rho}(1 − {t12}{BV12})</>],
-                [F_BL, <>{V12("U")} = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={rho} /> &nbsp;·&nbsp; {S12("L")} = <FFrac n={<>({EBIT12} − <Fi>I</Fi>)(1 − {t12})</>} d={k12("e", "L")} /> &nbsp;·&nbsp; {V12("L")} = <FFrac n={<>{EBIT12}(1 − {t12})</>} d={k12("0", "L")} /> = <FFrac n={<>{EBIT12}(1 − {t12}) + <Fi>It</Fi></>} d={<>세전{k12("0", "L")}</>} /> &nbsp;·&nbsp; {V12("L")} = {S12("L")} + {B12} &nbsp;·&nbsp; {V12("L")} = {V12("U")} + {Bt}</>],
+              paths={[
+                [F_GR, [[307, 367], [307, 330], [340, 298], [1107, 298], [1138, 325], [1138, 365]], true],
+                [F_GR, [[365, 400], [685, 400]], true],
+                [F_GR, [[753, 400], [1076, 400]], true],
+                ...[307, 720, 1138].flatMap((x) => [[F_OR, [[x, 434], [x, 470]]], [F_OR, [[x, 518], [x, 582]], true]]),
+                [F_RD, [[365, 617], [685, 617]], true],
+                [F_RD, [[753, 617], [1076, 617]], true],
+                [F_RD, [[722, 650], [722, 680], [1008, 738]], true],
+                [F_RD, [[318, 650], [318, 718], [352, 752], [1008, 752]], true],
+                [F_BL, [[307, 650], [307, 950]], true],
+                [F_BL, [[713, 650], [713, 768]]],
+                [F_BL, [[713, 834], [713, 880]], true],
+                [F_BL, [[1046, 776], [1046, 950]], true],
+                [F_BL, [[1138, 650], [1138, 805]]],
+                [F_BL, [[1138, 880], [1138, 985], [1101, 985]], true],
+                [F_BL, [[753, 913], [905, 913], [985, 950]], true],
+                [F_BL, [[365, 985], [985, 985]], true],
+              ]}
+              labels={[
+                [720, 263, F_GR, <>{b12("A", "L")} = {b12("S", "U")}{fq12(V12("U"), V12("L"))} + {b12("B")}{fq12(<>{B12}{t12}</>, V12("L"))}</>],
+                [525, 362, F_GR, <>{b12("S", "L")} = {b12("S", "U")} + ({b12("S", "U")} − {b12("B")})(1 − {t12}){fq12(B12, S12("L"))}</>],
+                [908, 362, F_GR, <>{b12("A", "L")} = {b12("S", "L")}{fq12(S12("L"), V12("L"))} + {b12("B")}{fq12(B12, V12("L"))}</>],
+                [328, 494, F_OR, <>{rho} = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("S", "U")}</>],
+                [720, 494, F_OR, <>{k12("e", "L")} = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("S", "L")}</>],
+                [1120, 494, F_OR, <>세전{k12("0", "L")} = <Fi>R<sub>f</sub></Fi> + {ERm12}{b12("A", "L")}</>],
+                [520, 580, F_RD, <>{k12("e", "L")} = {rho} + ({rho} − {k12("d")})(1 − {t12}){fq12(B12, S12("L"))}</>],
+                [915, 580, F_RD, <>세전{k12("0", "L")} = {k12("e", "L")}{fq12(S12("L"), V12("L"))} + {k12("d")}{fq12(B12, V12("L"))}</>],
+                [878, 664, F_RD, <>{k12("0", "L")} = {k12("e", "L")}{fq12(S12("L"), V12("L"))} + {k12("d")}(1 − {t12}){fq12(B12, V12("L"))}</>],
+                [508, 712, F_RD, <>{k12("0", "L")} = {rho}(1 − {t12}{fq12(B12, V12("L"))})</>],
+                [408, 840, F_BL, <>{V12("U")} = {fq12(<>{EBIT12}(1 − {t12})</>, rho)}</>],
+                [712, 801, F_BL, <>{S12("L")} = {fq12(<>({EBIT12} − <Fi>I</Fi>)(1 − {t12})</>, k12("e", "L"))}</>],
+                [946, 840, F_BL, <>{V12("L")} = {fq12(<>{EBIT12}(1 − {t12})</>, k12("0", "L"))}</>],
+                [1166, 843, F_BL, <>{V12("L")} = {fq12(<>{EBIT12}(1 − {t12}) + <Fi>It</Fi></>, <>세전{k12("0", "L")}</>)}</>],
+                [830, 933, F_BL, <>{V12("L")} = {S12("L")} + {B12}</>],
+                [720, 1008, F_BL, <>{V12("L")} = {V12("U")} + {B12}{t12}</>],
               ]}
             />
           </FFig>
