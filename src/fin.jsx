@@ -11410,15 +11410,21 @@ function Fin12OtherContent({ crumbItems }) {
        · (2026-12-01 CH.08 CAPM 제1~4절 입력 후 검수 완료 : CH.07 공분산 「베타」 · n개 자산 분산 「체계적위험」 — 강의노트 8장과 일치)
 =================================================== */
 const F0_TAG = { fontSize: 10.5, color: "#12181F", background: "rgba(230,200,70,0.85)", borderRadius: 3, padding: "1px 6px", marginLeft: 8, fontWeight: 700, verticalAlign: "middle" };
-function F0({ name, eq, hl, star, pick, where, mean, sym }) {
+function F0({ name, eq, hl, star, pick, ask, where, mean, sym }) {
   return (
     <div style={{ borderTop: "1px solid #22282F", padding: "12px 0 10px" }}>
       <div style={{ fontSize: 13.5, fontWeight: 700, color: "#EDE7D9" }}>
         {star && <span style={{ color: CRITICAL_COLOR, marginRight: 4 }}>{star}</span>}
         {name}
         {hl && <span style={F0_TAG}>형광펜</span>}
-        {pick && <span style={{ ...F0_TAG, background: "rgba(111,168,199,0.85)" }}>추가 · 필기 없음</span>}
+        {pick && <span style={{ ...F0_TAG, background: "rgba(111,168,199,0.85)" }}>{pick === true ? "추가 · 필기 없음" : pick}</span>}
       </div>
+      {ask && (
+        <div style={{ ...F_P, margin: "6px 0 2px", padding: "5px 10px", borderLeft: `3px solid ${F_OR}`, background: "rgba(224,160,80,0.08)", borderRadius: 3 }}>
+          <span style={{ color: F_OR, fontWeight: 700, marginRight: 8 }}>문제 표현</span>
+          {ask}
+        </div>
+      )}
       <div style={{ ...F_EQ, border: hl ? `2px solid ${HL_YELLOW}` : F_EQ.border, color: "#EDE7D9" }}>{eq}</div>
       <div style={{ ...F_P, display: "grid", gridTemplateColumns: "64px 1fr", columnGap: 8, rowGap: 2 }}>
         {where && (
@@ -11477,12 +11483,13 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
     <div style={pageWrap}>
       <div style={inner}>
         <Breadcrumb items={crumbItems} />
-        <FrameHeader eyebrow="재무관리 · CH.00 공식 모음" title={title} sub="강의노트에서 형광펜 · ★ 표시된 공식만 — 새 챕터가 들어올 때마다 추가 (필기 없는 CH.09는 중요 공식을 골라 「추가」 표시)" />
+        <FrameHeader eyebrow="재무관리 · CH.00 공식 모음" title={title} sub="강의노트에서 형광펜 · ★ 표시된 공식만 — 새 챕터가 들어올 때마다 추가 (필기 없는 CH.09는 중요 공식을 골라 「추가」 표시) · 「문제 표현」 = 문제에서 이렇게 물어보면 이 공식" />
 
         {show("CH.04") && (
         <ContentBox accent={ACCENT} label="CH.04 확실성하 자산의 가치평가 (교재 Chapter 2)">
           <F0
             name="내재가치 · 순현재가치(NPV)"
+            ask="「주식(자산)의 내재가치는?」 「투자안의 NPV는?」 → 미래 현금흐름을 할인한 현재가치(내재가치), 거기서 투자액을 뺀 값(NPV)"
             hl
             eq={
               <>
@@ -11496,6 +11503,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="영업현금흐름 (OCF)"
+            ask="「매년 영업현금흐름은?」 「감가상각비 절세효과는?」 → 세후 영업이익 + 감가상각비 (이자는 빼지 않음)"
             star="★"
             eq={
               <>
@@ -11513,6 +11521,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="기업잉여현금흐름 (FCFF)"
+            ask="「잉여현금흐름(FCF, FCFF)은?」 「기업(영업)잉여현금흐름은?」 → OCF에서 자본적지출 · 순운전자본 증가를 뺀, 채권자+주주 몫 현금"
             star="★★★"
             eq={
               <>
@@ -11528,6 +11537,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="투자안의 증분현금흐름"
+            ask="「투자안의 증분현금흐름은?」 「0시점 · 매년 · 종료시점 현금흐름은?」 → 투자 · 영업 · 처분(잔존가치, 운전자본 회수) 단계별로 투자 때문에 늘어난 현금"
             hl
             eq={
               <>
@@ -11544,6 +11554,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
         <ContentBox accent={ACCENT} label="CH.05 자본예산기법 (교재 Chapter 2)">
           <F0
             name="순현재가치 (NPV)"
+            ask="「NPV는?」 「NPV법으로 채택할 투자안은?」 → 현금흐름 현가 − 투자액. NPV > 0이면 채택"
             hl
             eq={
               <>
@@ -11559,6 +11570,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="피셔효과 · 명목과 실질"
+            ask="「실질할인율(실질이자율)은?」 「명목현금흐름으로 NPV를 구하면?」 → (1 + 명목) = (1 + 실질)(1 + 물가상승률). 명목CF ↔ 명목할인율, 실질CF ↔ 실질할인율"
             hl
             eq={
               <>
@@ -11571,6 +11583,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="내부수익률 (IRR)"
+            ask="「IRR은?」 「NPV를 0으로 만드는 할인율은?」 → 현금흐름 현가 = 투자액이 되는 할인율"
             hl
             eq={
               <>
@@ -11582,6 +11595,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="수정내부수익률 (MIRR)"
+            ask="「MIRR(수정내부수익률)은?」 「재투자수익률이 자본비용일 때 수익률은?」 → 유입을 끝시점으로 재투자해 모은 미래가치와 투자액을 같게 하는 수익률"
             hl
             eq={
               <>
@@ -11595,6 +11609,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="증분내부수익률 (IIRR) · 피셔수익률"
+            ask="「증분IRR은?」 「두 투자안의 NPV가 같아지는 할인율(피셔수익률)은?」 → (A − B) 현금흐름의 IRR = NPV 곡선 교차점"
             hl
             eq={
               <>
@@ -11607,6 +11622,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="손익분기점 (회계적 · 현금 · 재무적)"
+            ask="「회계적(현금, 재무적) 손익분기점 판매량은?」 → 순이익 = 0 / 현금흐름 = 0 / NPV = 0이 되는 판매량"
             hl
             eq={
               <>
@@ -11632,6 +11648,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
         <ContentBox accent={ACCENT} label="CH.06 위험과 평균-분산 기준 (교재 Chapter 3)">
           <F0
             name="공정한게임 (fair game)"
+            ask="「위험회피형 투자자는 이 게임에 참가하는가?」 「공정한 게임이 되는 참가비는?」 → 기대이득 = 0인 게임. 위험회피자는 거부"
             hl
             eq={
               <>
@@ -11650,6 +11667,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="기대수익률 · 분산 · 표준편차"
+            ask="「기대수익률(E(R))은?」 「분산 · 표준편차는?」 → 확률가중평균 / 편차제곱의 확률가중평균"
             hl
             eq={
               <>
@@ -11675,6 +11693,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
         <ContentBox accent={ACCENT} label="CH.07 포트폴리오 선택이론 (교재 Chapter 3)">
           <F0
             name="공분산 · 상관계수"
+            ask="「두 주식의 공분산(Cov)은?」 「상관계수(ρ)는?」 → 같이 움직이는 정도. ρ = Cov / (σA·σB)"
             hl
             eq={
               <>
@@ -11690,6 +11709,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="공분산 연산법칙"
+            ask="「포트폴리오와 개별주식의 공분산은?」 「Cov(aX + bY, Z)는?」 → 공분산은 선형으로 쪼갤 수 있음"
             star="★"
             hl
             eq={
@@ -11708,6 +11728,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="포트폴리오 기대수익률"
+            ask="「포트폴리오 기대수익률은?」 → 투자비중 가중평균"
             hl
             eq={
               <>
@@ -11720,6 +11741,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="포트폴리오 분산"
+            ask="「포트폴리오 분산(표준편차)은?」 → w₁²σ₁² + w₂²σ₂² + 2w₁w₂Cov"
             hl
             eq={
               <>
@@ -11743,6 +11765,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="분산투자이득"
+            ask="「분산투자효과(위험감소효과)는?」 → 가중평균 표준편차 − 포트폴리오 표준편차"
             hl
             eq={<>분산투자이득 = 상관계수가 1일 때의 표준편차 − 현재 상관계수에서의 표준편차</>}
             where="위험분산효과 측정"
@@ -11750,6 +11773,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="최소분산포트폴리오 (MVP) 투자비중"
+            ask="「최소분산포트폴리오(MVP)의 A주식 투자비중은?」 → 분산을 가장 작게 만드는 비중"
             star="★"
             hl
             eq={
@@ -11762,6 +11786,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="MVP가 저위험자산 100%가 되는 상관계수"
+            ask="「MVP가 A주식 100%가 되는 상관계수는?」 → ρ = σA / σB (σA < σB)"
             hl
             eq={
               <>
@@ -11773,6 +11798,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="n개 자산 동일비중 포트폴리오 분산"
+            ask="「n개 주식에 동일비중 투자할 때 분산은?」 「n → ∞이면 남는 위험은?」 → 평균분산/n + (1 − 1/n)평균공분산 → 체계적위험(평균공분산)만 남음"
             hl
             eq={
               <>
@@ -11795,6 +11821,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
         <ContentBox accent={ACCENT} label="CH.08 자본자산가격결정모형(CAPM) (교재 Chapter 4)">
           <F0
             name="자본배분선 (CAL)"
+            ask="「무위험자산과 위험자산 결합 시 기대수익률은?」 「CAL의 기울기(보상변동성비율)는?」 → E(Rp) = Rf + [(E(R) − Rf)/σ]σp"
             hl
             eq={
               <>
@@ -11814,6 +11841,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="자본시장선 (CML)"
+            ask="「CML상 포트폴리오의 기대수익률은?」 「시장포트폴리오 투자비중은?」 → 효율적 포트폴리오의 기대수익률 = Rf + 위험의 시장가격 × σp"
             star="★★"
             hl
             eq={
@@ -11834,6 +11862,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="접점포트폴리오 조건"
+            ask="「접점(최적위험)포트폴리오의 투자비중은?」 → 샤프비율(기울기)이 최대가 되는 위험자산 조합"
             star="★★★"
             hl
             eq={
@@ -11847,6 +11876,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="최적 시장포트폴리오 투자비중"
+            ask="「효용을 극대화하는 위험자산(시장포트폴리오) 투자비중은?」 → y* = (E(Rm) − Rf) / (A·σm²)"
             eq={
               <>
                 {w0("m")}
@@ -11859,6 +11889,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="베타 (β)"
+            ask="「주식의 베타는?」 「체계적위험은?」 → β = Cov(Ri, Rm) / σm²"
             star="★"
             hl
             eq={
@@ -11876,6 +11907,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="시장모형 · 증권특성선 (SCL)"
+            ask="「증권특성선(SCL)의 기울기 · 절편은?」 「시장모형에 의한 기대수익률은?」 → Ri = αi + βiRm + ei (기울기 = 베타)"
             hl
             eq={
               <>
@@ -11892,6 +11924,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="젠센지수 (Jensen's α)"
+            ask="「젠센의 알파는?」 「과소 · 과대평가 여부는?」 → 실제(기대)수익률 − SML 균형수익률. α > 0이면 과소평가(매수)"
             hl
             eq={
               <>
@@ -11907,6 +11940,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="개별자산 위험의 분해"
+            ask="「체계적위험(분산)과 비체계적위험(분산)은?」 → σi² = βi²σm² + σe²"
             hl
             eq={
               <>
@@ -11920,6 +11954,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="결정계수 (ℝ²)"
+            ask="「결정계수(R²)는?」 「총위험 중 체계적위험 비율은?」 → R² = βi²σm² / σi² = ρim²"
             hl
             eq={
               <>
@@ -11932,6 +11967,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="시장모형의 상관계수"
+            ask="「시장모형하에서 두 주식의 상관계수는?」 → ρij = βiβjσm² / (σiσj)"
             eq={
               <>
                 <Fi>ρ<sub>AB</sub></Fi> = <Fi>ρ<sub>Am</sub></Fi> × <Fi>ρ<sub>Bm</sub></Fi>
@@ -11948,6 +11984,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="시장모형의 공분산 · 포트폴리오 분산"
+            ask="「시장모형하 두 주식의 공분산은?」 「포트폴리오 분산은?」 → Cov = βiβjσm², 포트폴리오 = βp²σm² + Σw²σe²"
             hl
             eq={
               <>
@@ -11966,6 +12003,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="증권시장선 (SML)"
+            ask="「CAPM에 의한 균형(요구)수익률은?」 「SML상 기대수익률은?」 → E(Ri) = Rf + [E(Rm) − Rf]βi"
             star="★★★★"
             hl
             eq={
@@ -11982,6 +12020,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="시장균형조건"
+            ask="「시장이 균형일 때 성립하는 관계는?」 → 모든 자산의 (E(Ri) − Rf)/βi가 같음"
             hl
             eq={
               <>
@@ -11993,6 +12032,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="시장위험프리미엄"
+            ask="「시장위험프리미엄은?」 → E(Rm) − Rf"
             hl
             eq={
               <>
@@ -12004,6 +12044,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="샤프지수 · 트레이너지수 · 젠센지수 (투자성과 분석)"
+            ask="「샤프지수(트레이너지수, 젠센지수)로 성과가 가장 좋은 펀드는?」 → 초과수익/σ, 초과수익/β, 실제 − SML 수익률"
             hl
             eq={
               <>
@@ -12019,6 +12060,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="실증검증 1단계 — 회귀계수 추정"
+            ask="「1단계 회귀(시계열)로 추정한 베타는?」 → 개별주식 수익률을 시장수익률에 회귀"
             hl
             eq={
               <>
@@ -12034,6 +12076,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="실증검증 2단계 — 횡단면 회귀식"
+            ask="「2단계 횡단면 회귀에서 CAPM이 성립하려면 γ0 · γ1은?」 → γ0 = Rf, γ1 = E(Rm) − Rf"
             hl
             eq={
               <>
@@ -12054,6 +12097,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           {P("CH.09는 필기가 없어 형광펜 공식 + 시험에 자주 쓰는 공식을 골라 넣음 (「추가 · 필기 없음」 표시)")}
           <F0
             name="단일요인모형 (요인모형)"
+            ask="「요인모형에 의한 수익률(기대수익률)은?」 → Ri = E(Ri) + biF + ei"
             hl
             eq={
               <>
@@ -12070,6 +12114,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="요인모형의 분산 · 공분산"
+            ask="「요인모형하에서 분산 · 공분산은?」 → σi² = bi²σF² + σe², Cov = bibjσF²"
             hl
             eq={
               <>
@@ -12081,6 +12126,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="다요인모형"
+            ask="「2요인모형에서 기대수익률(분산)은?」 → 요인마다 민감도 × 요인값을 더함"
             pick
             eq={<>{R9("i")} = {E9(R9("i"))} + {b9("i1")}{F9(1)} + {b9("i2")}{F9(2)} + ⋯ + {b9("ik")}{F9("k")} + {e9()}</>}
             where="2요인 · 3요인 문제의 수익률 · 분산 계산 (요인간 공분산 0 가정)"
@@ -12088,6 +12134,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="APT 균형식"
+            ask="「APT에 의한 균형기대수익률은?」 「요인위험프리미엄(λ)은?」 「과대/과소평가된 주식은?」 → E(Ri) = λ0 + bi1λ1 + bi2λ2"
             pick
             eq={<>{E9(R9("i"))} = {L9(0)} + {L9(1)}{b9("i1")} + {L9(2)}{b9("i2")} + ⋯ + {L9("k")}{b9("ik")}</>}
             where="균형기대수익률 계산 · 과대/과소평가 판단 · λ 연립방정식 풀이"
@@ -12099,6 +12146,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="λ0 · 요인위험프리미엄 (요인포트폴리오)"
+            ask="「요인포트폴리오의 기대수익률은?」 「요인 1단위당 위험프리미엄은?」 → 민감도 1인 순수요인 포트폴리오의 초과수익 = λ"
             pick
             eq={
               <>
@@ -12111,6 +12159,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="차익거래 포트폴리오 (복제포트폴리오) 조건"
+            ask="「차익거래 이익은?」 「복제포트폴리오 투자비중은?」 → 투자액 0 · 요인민감도 0으로 만들고 남는 수익"
             pick
             eq={
               <>
@@ -12122,6 +12171,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="단위당 요인프리미엄 균형"
+            ask="「균형이면 (E(R) − Rf)/b는?」 → 모든 자산에서 같음 (= λ)"
             pick
             eq={
               <>
@@ -12133,6 +12183,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="CAPM과 APT의 연결"
+            ask="「단일요인이 시장포트폴리오일 때 APT는?」 → APT = CAPM (λ = E(Rm) − Rf, b = β)"
             pick
             eq={
               <>
@@ -12145,6 +12196,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="Fama-French 3요인모형"
+            ask="「3요인모형에 의한 기대수익률은?」 → 시장 + SMB(규모) + HML(가치) 요인"
             pick
             eq={
               <>
@@ -12160,6 +12212,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
         <ContentBox accent={ACCENT} label="CH.10 효율적 자본시장과 자본조달 (교재 Chapter 6)">
           <F0
             name="무성장 배당평가모형"
+            ask="「무성장 주식의 이론적 주가는?」 → P0 = D / ke"
             hl
             eq={
               <>
@@ -12172,6 +12225,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="무성장 주식의 PER"
+            ask="「무성장 주식의 PER은?」 → P/E = 1/ke (배당성향 100%)"
             hl
             eq={
               <>
@@ -12183,6 +12237,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="고정성장률모형 (항상성장모형)"
+            ask="「항상성장모형에 의한 주가는?」 → P0 = D1 / (ke − g) — D1은 다음해 배당"
             star="★"
             hl
             eq={
@@ -12199,6 +12254,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="성장률 g"
+            ask="「배당성장률(g)은?」 「지속가능성장률은?」 → g = 유보율(b) × ROE"
             hl
             eq={<>순이익성장률 = 배당성장률(<Fi>g</Fi>) = 유보비율(<Fi>b</Fi>) × 재투자수익률(<Fi>ROE</Fi>)</>}
             where="고정성장모형의 g 구하기"
@@ -12206,6 +12262,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="주식 보유수익률 (자기자본비용)"
+            ask="「주주의 요구수익률(자기자본비용)은?」 「기대수익률은?」 → ke = D1/P0 + g (배당수익률 + 성장률)"
             hl
             eq={
               <>
@@ -12217,6 +12274,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="성장기회의 순현재가치 (NPVGO)"
+            ask="「성장기회의 현재가치(PVGO, NPVGO)는?」 → 현재주가 − 무성장 가치(EPS1/ke)"
             hl
             eq={
               <>
@@ -12228,6 +12286,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="PER"
+            ask="「적정 PER은?」 「PER로 구한 적정주가는?」 → P0/EPS1 = (1 − b)/(ke − g)"
             hl
             eq={
               <>
@@ -12239,6 +12298,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="PBR"
+            ask="「PBR은?」 → 주가/주당순자산 = PER × ROE"
             hl
             eq={
               <>
@@ -12250,6 +12310,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="권리락주가 · 신주인수권 가치"
+            ask="「권리락 주가는?」 「신주인수권(권리) 1개의 가치는?」 → 유상증자 후 희석된 주가와 그 차이"
             hl
             eq={
               <>
@@ -12262,6 +12323,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="타인자본비용"
+            ask="「세후 타인자본비용은?」 「채권의 만기수익률(YTM)은?」 → kd = YTM, 세후 = kd(1 − t)"
             hl
             eq={
               <>
@@ -12273,6 +12335,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="자기자본비용 (CAPM)"
+            ask="「CAPM으로 자기자본비용(ke)은?」 → ke = Rf + [E(Rm) − Rf]β"
             hl
             eq={<>{k10("e")} = <Fi>E</Fi>({R10("i")}) = {R10("f")} + {"{"}<Fi>E</Fi>({R10("m")}) − {R10("f")}{"}"}<Fi>β<sub>i</sub></Fi></>}
             where="WACC의 자기자본비용 · 배당평가모형 할인율"
@@ -12280,6 +12343,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="가중평균자본비용 (WACC)"
+            ask="「가중평균자본비용(WACC, k0)은?」 → ke·S/V + kd(1 − t)·B/V (시장가치 비중)"
             star="★★"
             hl
             eq={
@@ -12296,6 +12360,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
         <ContentBox accent={ACCENT} label="CH.11 자본구조이론의 기초 (교재 Chapter 7)">
           <F0
             name="영업레버리지도 (DOL)"
+            ask="「DOL은?」 「매출액이 10% 변할 때 영업이익 변화율은?」 → 공헌이익/EBIT"
             hl
             eq={
               <>
@@ -12308,6 +12373,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="재무레버리지도 (DFL)"
+            ask="「DFL은?」 「영업이익 10% 변할 때 EPS 변화율은?」 → EBIT/(EBIT − I)"
             hl
             eq={
               <>
@@ -12319,6 +12385,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="결합레버리지도 (DCL)"
+            ask="「DCL(결합레버리지도)은?」 「매출액 변화 시 EPS 변화율은?」 → DOL × DFL"
             hl
             eq={<><Fi>DCL</Fi> = <FFrac n="순이익 변동률" d="매출액 변동률" /> = <Fi>DOL</Fi> × <Fi>DFL</Fi> = <FFrac n={<Fi>CM</Fi>} d={<Fi>EBT</Fi>} /></>}
             where="매출액 변동 → EPS 변동률 한 번에"
@@ -12326,6 +12393,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="EPS 식 · 재무손익분기점 · 자본조달분기점"
+            ask="「EPS는?」 「재무손익분기점(EPS = 0인 EBIT)은?」 「두 조달안의 EPS가 같아지는 EBIT(자본조달분기점)는?」"
             hl
             eq={
               <>
@@ -12337,6 +12405,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="기업잉여현금흐름의 배분"
+            ask="「FCFF 중 주주(채권자) 몫은?」 → FCFF = 세후 채권자CF + FCFE"
             hl
             eq={<><Fi>FCFF</Fi> = 세후 채권자 현금흐름 + 주주잉여현금흐름(<Fi>FCFE</Fi>)</>}
             where="FCFF · FCFE · 채권자 CF 중 하나를 역산"
@@ -12344,6 +12413,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="세후 채권자 현금흐름"
+            ask="「세후 채권자 현금흐름은?」 → I(1 − t) − ΔB (이자 세후 − 순차입)"
             hl
             eq={<>세후 채권자 현금흐름 = <Fi>I</Fi>(1 − <Fi>t</Fi>) − Δ<Fi>B</Fi></>}
             where="FCFF 배분 · FCFE 계산"
@@ -12351,6 +12421,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="주주잉여현금흐름 (FCFE)"
+            ask="「FCFE(주주잉여현금흐름)는?」 「자기자본가치는?」 → FCFF − 세후 채권자CF = NI − ΔS"
             hl
             eq={<><Fi>FCFE</Fi> = (<Fi>EBIT</Fi> − <Fi>I</Fi>)(1 − <Fi>t</Fi>) − Δ<Fi>S</Fi> = <Fi>NI</Fi> − Δ<Fi>S</Fi> = 배당액 − 유상증자액 + 자사주매입액</>}
             where="주주에게 귀속되는 현금흐름 · 자기자본가치 계산"
@@ -12358,6 +12429,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="세전 채권자 현금흐름 · 조달자본현금흐름 (CCF)"
+            ask="「CCF(자본현금흐름)는?」 → FCFF + It (FCFE + 세전 채권자CF)"
             hl
             eq={<>세전 채권자 현금흐름 = 세후 채권자 현금흐름 + <Fi>I</Fi> × <Fi>t</Fi> &nbsp;&nbsp;&nbsp; <Fi>CCF</Fi> = <Fi>FCFF</Fi> + <Fi>I</Fi> × <Fi>t</Fi></>}
             where="채권자 입장(세전) 현금흐름 · CCF로 기업가치 계산"
@@ -12365,6 +12437,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="법인세 있을 때 기업가치 (WACC법 · CCF법)"
+            ask="「WACC법(CCF법)으로 기업가치는?」 → FCFF/WACC, CCF/세전WACC"
             hl
             eq={
               <>
@@ -12380,6 +12453,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
         <ContentBox accent={ACCENT} label="CH.12 MM의 자본구조이론 (교재 Chapter 7)">
           <F0
             name="MM(1958) 제1명제 · 제2명제 (법인세 없음)"
+            ask="「법인세가 없을 때 부채기업의 가치(자기자본비용)는?」 → VL = VU, ke = ρ + (ρ − kd)B/S"
             hl
             eq={<><Fi>V<sub>L</sub></Fi> = <Fi>V<sub>U</sub></Fi> = <FFrac n={<Fi>EBIT</Fi>} d={<Fi>ρ</Fi>} /> &nbsp;&nbsp; <Fi>k<sub>e</sub><sup>L</sup></Fi> = <Fi>ρ</Fi> + (<Fi>ρ</Fi> − <Fi>k<sub>d</sub></Fi>)<FFrac n={<Fi>B</Fi>} d={<Fi>S<sub>L</sub></Fi>} /> &nbsp;&nbsp; <Fi>k<sub>0</sub><sup>L</sup></Fi> = <Fi>k<sub>0</sub><sup>U</sup></Fi> = <Fi>ρ</Fi></>}
             where="법인세 없는 완전자본시장에서 부채기업 · 무부채기업 비교"
@@ -12388,6 +12462,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="MM(1963) 수정 제1명제"
+            ask="「법인세가 있을 때 부채기업 가치는?」 「레버리지이득(절세효과 현가)은?」 → VL = VU + Bt"
             hl
             eq={<><Fi>V<sub>L</sub></Fi> = <Fi>V<sub>U</sub></Fi> + <Fi>B</Fi><Fi>t</Fi> &nbsp;&nbsp; <Fi>V<sub>U</sub></Fi> = <FFrac n={<><Fi>EBIT</Fi>(1 − <Fi>t</Fi>)</>} d={<Fi>ρ</Fi>} /></>}
             where="법인세가 있을 때 부채기업 가치"
@@ -12395,6 +12470,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="MM(1963) 수정 제2명제"
+            ask="「부채기업의 자기자본비용(ke)은?」 → ke = ρ + (ρ − kd)(1 − t)B/S"
             hl
             eq={<><Fi>k<sub>e</sub><sup>L</sup></Fi> = <Fi>ρ</Fi> + (<Fi>ρ</Fi> − <Fi>k<sub>d</sub></Fi>)(1 − <Fi>t</Fi>)<FFrac n={<Fi>B</Fi>} d={<Fi>S<sub>L</sub></Fi>} /></>}
             where="법인세가 있을 때 부채기업 자기자본비용"
@@ -12402,6 +12478,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="MM(1963) 부채기업 WACC"
+            ask="「부채기업의 WACC(k0)는?」 → k0 = ρ(1 − tB/V)"
             hl
             star
             eq={<><Fi>k<sub>0</sub><sup>L</sup></Fi> = <Fi>ρ</Fi>(1 − <Fi>t</Fi><FFrac n={<Fi>B</Fi>} d={<Fi>V<sub>L</sub></Fi>} />) = <Fi>ρ</Fi> − <Fi>ρ</Fi><Fi>t</Fi><FFrac n={<Fi>B</Fi>} d={<Fi>V<sub>L</sub></Fi>} /> &nbsp;&nbsp; <Fi>V<sub>L</sub></Fi> = <FFrac n={<><Fi>EBIT</Fi>(1 − <Fi>t</Fi>)</>} d={<Fi>k<sub>0</sub><sup>L</sup></Fi>} /></>}
@@ -12410,6 +12487,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="하마다 모형 (무위험부채, βB = 0)"
+            ask="「무부채기업 베타(βU, 영업위험베타)는?」 「목표부채비율일 때 주식베타는?」 「대용기업 베타로 자기자본비용은?」 → βL = βU{1 + (1 − t)B/S}"
             hl
             star
             eq={<>법인세 없음 : <Fi>β<sub>S</sub><sup>L</sup></Fi> = <Fi>β<sub>S</sub><sup>U</sup></Fi>(1 + <FFrac n={<Fi>B</Fi>} d={<Fi>S<sub>L</sub></Fi>} />) &nbsp;&nbsp; 법인세 있음 : <Fi>β<sub>S</sub><sup>L</sup></Fi> = <Fi>β<sub>S</sub><sup>U</sup></Fi>{"{"}1 + (1 − <Fi>t</Fi>)<FFrac n={<Fi>B</Fi>} d={<Fi>S<sub>L</sub></Fi>} />{"}"}</>}
@@ -12418,6 +12496,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="위험부채 하마다 모형 (βB > 0)"
+            ask="「부채베타가 주어질 때 부채기업 주식베타는?」 → βL = βU + (βU − βB)(1 − t)B/S"
             hl
             star
             eq={<><Fi>β<sub>S</sub><sup>L</sup></Fi> = <Fi>β<sub>S</sub><sup>U</sup></Fi> + (<Fi>β<sub>S</sub><sup>U</sup></Fi> − <Fi>β<sub>B</sub></Fi>)(1 − <Fi>t</Fi>)<FFrac n={<Fi>B</Fi>} d={<Fi>S<sub>L</sub></Fi>} /> &nbsp;&nbsp; <Fi>k<sub>d</sub></Fi> = <Fi>R<sub>f</sub></Fi> + {"{"}<Fi>E</Fi>(<Fi>R<sub>m</sub></Fi>) − <Fi>R<sub>f</sub></Fi>{"}"}<Fi>β<sub>B</sub></Fi></>}
@@ -12426,6 +12505,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="자산베타 (법인세 있을 때)"
+            ask="「부채기업의 자산베타는?」 → βA = βS·S/V + βB·B/V = βU·VU/VL + βB·Bt/VL"
             hl
             eq={<><Fi>β<sub>A</sub><sup>L</sup></Fi> = <Fi>β<sub>S</sub><sup>U</sup></Fi><FFrac n={<Fi>V<sub>U</sub></Fi>} d={<Fi>V<sub>L</sub></Fi>} /> + <Fi>β<sub>B</sub></Fi><FFrac n={<Fi>Bt</Fi>} d={<Fi>V<sub>L</sub></Fi>} /> = <Fi>β<sub>S</sub><sup>L</sup></Fi><FFrac n={<Fi>S<sub>L</sub></Fi>} d={<Fi>V<sub>L</sub></Fi>} /> + <Fi>β<sub>B</sub></Fi><FFrac n={<Fi>B</Fi>} d={<Fi>V<sub>L</sub></Fi>} /></>}
             where="차변(VU + Bt) · 대변(S + B) 가중평균으로 부채기업 자산베타 계산"
@@ -12433,6 +12513,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="법인세율 상승의 효과 (MM63)"
+            ask="「법인세율이 오르면 기업가치 · WACC · ke는?」 (옳은 것 고르기)"
             hl
             eq={<>법인세율 ↑ ⇒ <Fi>V<sub>L</sub></Fi> ↓ (<Fi>V<sub>U</sub></Fi> ↓ 폭 &gt; <Fi>Bt</Fi> ↑ 폭) · <Fi>k<sub>e</sub><sup>L</sup></Fi> 불변 · <Fi>WACC</Fi> ↓</>}
             where="세율 변화가 기업가치 · 자본비용에 주는 영향 판단 (선지형)"
@@ -12440,6 +12521,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="MM모형 · CCF법 · FCF법 기업가치"
+            ask="「부채기업 가치를 MM모형 · CCF법 · FCF법으로 구하면?」 → 세 방법 결과 같음"
             hl
             eq={<><Fi>V<sub>L</sub></Fi> = <Fi>V<sub>U</sub></Fi> + <Fi>B</Fi><Fi>t</Fi> = <FFrac n={<><Fi>FCFF</Fi> + <Fi>It</Fi></>} d={<>세전 <Fi>k<sub>0</sub><sup>L</sup></Fi></>} /> = <FFrac n={<Fi>FCFF</Fi>} d={<Fi>k<sub>0</sub><sup>L</sup></Fi>} /></>}
             where="같은 기업가치를 세 가지 방식으로 계산"
@@ -12447,6 +12529,7 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="밀러 균형부채 · 레버리지이득"
+            ask="「개인소득세가 있을 때 레버리지이득은?」 「밀러모형에서 부채기업 가치는?」 → GL = [1 − (1 − t)(1 − ts)/(1 − tb)]B"
             hl
             eq={<><Fi>V<sub>L</sub></Fi> = <Fi>V<sub>U</sub></Fi> + <Fi>B</Fi>{"{"}1 − <FFrac n={<>(1 − <Fi>t</Fi>)(1 − <Fi>t<sub>s</sub></Fi>)</>} d={<>1 − <Fi>t<sub>b</sub></Fi></>} />{"}"} &nbsp;&nbsp; 이자소득세만 : <Fi>V<sub>L</sub></Fi> = <Fi>V<sub>U</sub></Fi> + <Fi>B</Fi><FFrac n={<><Fi>t</Fi> − <Fi>t<sub>b</sub></Fi></>} d={<>1 − <Fi>t<sub>b</sub></Fi></>} /></>}
             where="개인소득세(이자소득세 tb, 주식소득세 ts)를 고려한 기업가치"
@@ -12455,16 +12538,111 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
           <F0
             name="레버리지이득 할인율 (MM · HR · ME)"
+            ask="「HR모형(ME모형)에 의한 자기자본비용 · 기업가치는?」 → 절세효과를 ρ로 할인(HR) vs kd로 할인(MM)"
             eq={<>MM : <FFrac n={<Fi>It</Fi>} d={<Fi>k<sub>d</sub></Fi>} /> &nbsp;&nbsp; HR : <FFrac n={<Fi>It</Fi>} d={<Fi>ρ</Fi>} /> &nbsp;&nbsp; ME : <FFrac n={<Fi>It</Fi>} d={<Fi>ρ</Fi>} />(<FFrac n={<>1 + <Fi>ρ</Fi></>} d={<>1 + <Fi>k<sub>d</sub></Fi></>} />)</>}
             where="절세효과 위험을 어떻게 보느냐에 따라 할인율 선택 (2차)"
             mean="HR(부채비율 일정 유지) : ke = ρ + (ρ − kd)B/S, k0 = ρ − kd·t·B/V. 성장 g가 있으면 분모를 ρ − g 등으로"
           />
           <F0
             name="파산비용이론"
+            ask="「파산비용을 고려한 기업가치는?」 「최적자본구조는?」 → VU + Bt − PV(기대파산비용)"
             hl
             eq={<><Fi>V<sub>L</sub></Fi> = <Fi>V<sub>U</sub></Fi> + <Fi>B</Fi><Fi>t</Fi> − <Fi>PV</Fi>(기대파산비용)</>}
             where="절세효과와 파산비용의 상충 → 최적자본구조"
             mean="한계 절세효과 = 한계 기대파산비용인 지점이 최적. 파산비용은 주주가 부담"
+          />
+        </ContentBox>
+        )}
+        {show("CH.13") && (
+        <ContentBox accent={ACCENT} label="CH.13 자본조달을 고려한 투자의사결정과 경영성과 분석 (교재 Chapter 8)">
+          {P("형광펜 · ★ 공식 + 문제에 자주 나오는 평가방법(「추가」 표시)")}
+          <F0
+            name="WACC법 NPV"
+            pick="추가 · 문제 용어"
+            ask="「WACC법으로 투자안의 NPV를 구하시오」 → FCFF를 목표부채비율의 WACC로 할인 − 투자액 전체"
+            eq={<><Fi>NPV</Fi> = Σ <FFrac n={<Fi>FCFF<sub>n</sub></Fi>} d={<>(1 + <Fi>k<sub>0</sub><sup>L</sup></Fi>)<sup>n</sup></>} /> − <Fi>IC</Fi> &nbsp;&nbsp;(<Fi>k<sub>0</sub><sup>L</sup></Fi> = <Fi>k<sub>e</sub><sup>L</sup></Fi><FFrac n={<Fi>S</Fi>} d={<Fi>V</Fi>} /> + <Fi>k<sub>d</sub></Fi>(1 − <Fi>t</Fi>)<FFrac n={<Fi>B</Fi>} d={<Fi>V</Fi>} />)</>}
+            where="목표부채비율이 있고 FCFF 측정이 쉬울 때"
+            mean="할인율 구하는 순서 : 대용기업 βL → 하마다로 βU (언레버) → 목표부채비율로 βL (리레버) → CAPM ke → WACC"
+            sym={[["FCFF", "기업잉여현금흐름"], ["IC", "투자액 전체(주주 + 채권자 조달)"]]}
+          />
+          <F0
+            name="FTE법 (주주잉여현금흐름법) NPV"
+            pick="추가 · 문제 용어"
+            ask="「FTE법(주주현금흐름법, 지분현금흐름법)으로 NPV를 구하시오」 → FCFE를 ke로 할인 − 주주가 낸 돈만"
+            eq={<><Fi>NPV</Fi> = Σ <FFrac n={<Fi>FCFE<sub>n</sub></Fi>} d={<>(1 + <Fi>k<sub>e</sub><sup>L</sup></Fi>)<sup>n</sup></>} /> − <Fi>IC<sub>S</sub></Fi> &nbsp;&nbsp;(<Fi>FCFE</Fi> = <Fi>FCFF</Fi> − {"{"}<Fi>I</Fi>(1 − <Fi>t</Fi>) − Δ<Fi>B</Fi>{"}"})</>}
+            where="목표부채비율이 있고 FCFE 측정이 쉬울 때"
+            mean="FTE = Flow To Equity. 채권자 몫(세후이자 − 순차입)을 현금흐름에서 빼고, 투자액도 차입분을 뺀 주주 조달액만 차감"
+            sym={[["FCFE", "주주잉여현금흐름"], ["ICₛ", "투자액 중 주주 조달분"]]}
+          />
+          <F0
+            name="기본순현가 (base-case NPV)"
+            pick="추가 · 문제 용어"
+            ask="「기본순현가(NPVᵤ)를 구하시오」 「부채를 사용하지 않는다고 가정한 NPV는?」 → FCFF를 ρ(무부채 자기자본비용)로 할인 − 투자액 전체"
+            eq={<><Fi>NPV<sub>U</sub></Fi> = Σ <FFrac n={<Fi>FCFF<sub>n</sub></Fi>} d={<>(1 + <Fi>ρ</Fi>)<sup>n</sup></>} /> − <Fi>IC</Fi> &nbsp;&nbsp;(<Fi>ρ</Fi> = <Fi>R<sub>f</sub></Fi> + {"{"}<Fi>E</Fi>(<Fi>R<sub>m</sub></Fi>) − <Fi>R<sub>f</sub></Fi>{"}"}<Fi>β<sub>S</sub><sup>U</sup></Fi>)</>}
+            where="APV의 첫 단계"
+            mean="실제로 일부를 빌렸어도 전액 자기자본으로 조달했다고 보고 계산 → 부채와 무관하게 같은 값"
+            sym={[["ρ", "무부채기업 자기자본비용 (영업위험만)"]]}
+          />
+          <F0
+            name="부채사용효과"
+            pick="추가 · 문제 용어"
+            ask="「부채사용효과(차입의 NPV)는?」 「이자비용 절세효과의 현재가치는?」 → 차입으로 추가로 생기는 NPV. 영구부채면 Bt"
+            eq={<>부채사용효과 = 차입액 − Σ <FFrac n={<><Fi>I</Fi>(1 − <Fi>t</Fi>)</>} d={<>(1 + <Fi>k<sub>d</sub></Fi>)<sup>n</sup></>} /> − <FFrac n="상환액" d={<>(1 + <Fi>k<sub>d</sub></Fi>)<sup>N</sup></>} /> = Σ <FFrac n={<Fi>It</Fi>} d={<>(1 + <Fi>k<sub>d</sub></Fi>)<sup>n</sup></>} /> &nbsp;&nbsp;(영구채 = <Fi>Bt</Fi>)</>}
+            where="APV의 둘째 단계"
+            mean="원칙은 면세이자율 r₀로 할인, 이자소득세가 없으면 r₀ = kd. 적정가 사채면 모두 이자비용 절세효과. 특혜금융(시장보다 낮은 금리)이면 + 특혜효과, 사채발행비가 있으면 − 발행비"
+            sym={[["kd", "세전 타인자본비용"], ["It", "이자비용 절세액"]]}
+          />
+          <F0
+            name="수정현재가치 (APV)"
+            hl
+            ask="「APV(수정현재가치, 조정현가)를 구하시오」 「APV법으로 투자안의 가치는?」 → 기본순현가 + 부채사용효과"
+            eq={<><Fi>APV</Fi> = 기본순현가(<Fi>NPV<sub>U</sub></Fi>) + 부채사용효과</>}
+            where="목표부채비율이 없고 차입액 · 상환 스케줄이 정해진 경우 (특혜금융 · 발행비 문제)"
+            mean="APV = Adjusted Present Value. 일단 부채 없다고 보고 NPV를 구한 다음, 부채 덕분에 생기는 가치를 따로 더함"
+          />
+          <F0
+            name="확실성등가법 (CEQ)"
+            pick="추가 · 문제 용어"
+            ask="「확실성등가(CEQ)를 구하시오」 「확실성등가계수(α)는?」 「확실성등가법으로 NPV는?」 → 위험한 기대현금흐름에서 위험프리미엄을 뺀 '확실한 금액', 그걸 Rf로 할인"
+            eq={<><Fi>CEQ<sub>t</sub></Fi> = <Fi>E</Fi>(<Fi>CF<sub>t</sub></Fi>) − <Fi>RP<sub>₩</sub></Fi> = <Fi>E</Fi>(<Fi>CF<sub>t</sub></Fi>) × <Fi>α<sub>t</sub></Fi>, &nbsp;<Fi>α<sub>t</sub></Fi> = (<FFrac n={<>1 + <Fi>R<sub>f</sub></Fi></>} d={<>1 + <Fi>k</Fi></>} />)<sup>t</sup> &nbsp;&nbsp;/&nbsp;&nbsp; <Fi>NPV</Fi> = Σ <FFrac n={<Fi>CEQ<sub>t</sub></Fi>} d={<>(1 + <Fi>R<sub>f</sub></Fi>)<sup>t</sup></>} /> − <Fi>IC</Fi></>}
+            where="위험을 할인율이 아니라 현금흐름에서 조정하는 방법"
+            mean="CEQ = Certainty EQuivalent. 할인율 k로 E(CF)를 할인한 값 = CEQ를 Rf로 할인한 값 → 그래서 α = ((1 + Rf)/(1 + k))ᵗ"
+            sym={[["RP₩", "위험프리미엄 금액"], ["αₜ", "확실성등가계수 (0 < α ≤ 1)"], ["k", "위험조정할인율"]]}
+          />
+          <F0
+            name="리스 NPV · 균형리스료"
+            pick="추가 · 문제 용어"
+            ask="「리스이용자 입장의 NPV는?」 「균형리스료(리스회사 NPV = 0)는?」 → 리스로 아끼는 구입대가 − 세후리스료 · 포기한 감가상각 절세효과 현가"
+            eq={<><Fi>NPV</Fi><sub>이용자</sub> = 구입대가 − Σ <FFrac n={<><Fi>L</Fi>(1 − <Fi>t</Fi>) + <Fi>Dep</Fi> × <Fi>t</Fi></>} d={<>{"{"}1 + <Fi>k<sub>d</sub></Fi>(1 − <Fi>t</Fi>){"}"}<sup>n</sup></>} /></>}
+            where="리스 vs 차입구입 · 균형리스료"
+            mean="할인율은 세후 타인자본비용 kd(1 − t) (리스의 대안 = 빌려서 사기). 리스회사 NPV는 부호만 반대 → 둘 다 0이 되는 L이 균형리스료"
+            sym={[["L", "연간 리스료"], ["Dep × t", "감가상각비 절세효과"]]}
+          />
+          <F0
+            name="경제적 부가가치 (EVA)"
+            hl
+            ask="「EVA(경제적 부가가치)는?」 「ROIC는?」 → 세후영업이익 − 투하자본 × WACC (주주 기회비용까지 뺀 초과이익)"
+            eq={<><Fi>EVA</Fi> = <Fi>EBIT</Fi>(1 − <Fi>t</Fi>) − <Fi>IC<sub>0</sub></Fi> × <Fi>WACC</Fi> = <Fi>IC<sub>0</sub></Fi> × (<Fi>ROIC</Fi> − <Fi>WACC</Fi>), &nbsp;<Fi>ROIC</Fi> = <FFrac n="세후영업이익" d="투하자본" /></>}
+            where="경영성과 평가"
+            mean="투하자본(IC) = 순운전자본 + 영업고정자산 (= 영업자산). 기초 투하자본을 씀"
+            sym={[["IC₀", "기초 투하자본"], ["ROIC", "투하자본수익률"]]}
+          />
+          <F0
+            name="시장부가가치 (MVA)"
+            pick="추가 · 문제 용어"
+            ask="「MVA(시장부가가치)는?」 → 미래 EVA의 현재가치 합 = 기업 시장가치 − 투하자본(장부)"
+            eq={<><Fi>MVA</Fi> = Σ <FFrac n={<Fi>EVA<sub>t</sub></Fi>} d={<>(1 + <Fi>WACC</Fi>)<sup>t</sup></>} /> = 시장가치 − 투하자본</>}
+            where="EVA와 기업가치 연결"
+            mean="NPV와 같은 개념"
+          />
+          <F0
+            name="자기자본이익률 (ROE) · 듀퐁분석"
+            star="★"
+            hl
+            ask="「ROE는?」 「듀퐁분석으로 ROE를 분해하면?」 「자기자본승수(재무레버리지)는?」"
+            eq={<><Fi>ROE</Fi> = <FFrac n="순이익" d="자기자본" /> = 매출액순이익률 × 총자산회전율 × 자기자본승수 = <FFrac n="순이익" d="매출액" /> × <FFrac n="매출액" d="총자산" /> × <FFrac n="총자산" d="자기자본" /></>}
+            where="수익성비율 분석"
+            mean="영업효율성 × 자산사용의 효율성 × 재무레버리지"
           />
         </ContentBox>
         )}
@@ -12481,6 +12659,7 @@ const FIN0_BOOK = {
   5: { title: "Chapter 5 차익거래가격결정모형 (APT)", only: ["CH.09"] },
   6: { title: "Chapter 6 효율적 자본시장과 자본조달", only: ["CH.10"] },
   7: { title: "Chapter 7 자본구조이론", only: ["CH.11", "CH.12"] },
+  8: { title: "Chapter 8 자본조달을 고려한 투자의사결정과 경영성과 분석", only: ["CH.13"] },
 };
 const Fin0Book2Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[2]} />;
 const Fin0Book3Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[3]} />;
@@ -12488,6 +12667,7 @@ const Fin0Book4Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[4]} />
 const Fin0Book5Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[5]} />;
 const Fin0Book6Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[6]} />;
 const Fin0Book7Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[7]} />;
+const Fin0Book8Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[8]} />;
 
 
 /* ===================================================
@@ -13594,6 +13774,7 @@ export const FIN_SUBSECTIONS = {
     { key: "book5", label: "Chapter 5 차익거래가격결정모형 (APT)", frame: "fin0-book5", frameBox: false },
     { key: "book6", label: "Chapter 6 효율적 자본시장과 자본조달", frame: "fin0-book6", frameBox: false },
     { key: "book7", label: "Chapter 7 자본구조이론", frame: "fin0-book7", frameBox: false },
+    { key: "book8", label: "Chapter 8 자본조달을 고려한 투자의사결정과 경영성과 분석", frame: "fin0-book8", frameBox: false },
   ],
   "재무관리-1": [{ key: "의의", label: "재무관리의 의의", frame: "fin1-meaning", frameBox: false }],
   "재무관리-2": [
@@ -13688,6 +13869,7 @@ export const FIN_FRAMES = {
   "fin0-book5": Fin0Book5Content,
   "fin0-book6": Fin0Book6Content,
   "fin0-book7": Fin0Book7Content,
+  "fin0-book8": Fin0Book8Content,
   "fin1-meaning": Fin1MeaningContent,
   "fin2-basic": Fin2BasicContent,
   "fin2-multi": Fin2MultiContent,
