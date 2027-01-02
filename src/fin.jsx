@@ -54,6 +54,7 @@ export const FIN_CATEGORIES = {
     "MM의 자본구조이론",
     "자본조달을 고려한 투자의사결정과 경영성과 분석",
     "배당정책",
+    "합병",
   ],
 };
 
@@ -91,7 +92,7 @@ export const FIN_PARTS = [
       { no: 7, title: "자본구조이론", nums: [11, 12] },
       { no: 8, title: "자본조달을 고려한 투자의사결정과 경영성과 분석", nums: [13] },
       { no: 9, title: "배당정책", nums: [14] },
-      { no: 10, title: "합병", nums: [] },
+      { no: 10, title: "합병", nums: [15] },
     ],
   },
   {
@@ -12678,6 +12679,55 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
         </ContentBox>
         )}
+        {show("CH.15") && (
+        <ContentBox accent={ACCENT} label="CH.15 합병 (교재 Chapter 10)">
+          {P("형광펜 상자 공식 + 문제에 자주 나오는 계산식(「추가」 표시)")}
+          <F0
+            name="시너지 · 인수프리미엄 · 합병NPV"
+            pick="추가 · 문제 용어"
+            ask="「합병의 시너지는?」 「인수프리미엄은?」 「합병기업(인수기업) 입장의 NPV는?」 「합병 공시 시점에 인수기업 주가는 몇 % 오르나?」"
+            eq={<>시너지 = <Fi>V<sub>AB</sub></Fi> − (<Fi>V<sub>A</sub></Fi> + <Fi>V<sub>B</sub></Fi>) &nbsp;/&nbsp; 인수프리미엄 = 인수대가 − <Fi>S<sub>B</sub></Fi> &nbsp;/&nbsp; 합병<Fi>NPV</Fi> = 시너지 − 인수프리미엄</>}
+            where="합병가치평가의 기초 (제3절 · 제4절)"
+            mean="시너지를 B 주주(인수프리미엄)와 A 주주(합병NPV)가 나눠 가짐. 인수대가 범위 : S_B ≤ 인수대가 ≤ S_B + 시너지. 효율적 시장이면 합병NPV가 공시 시점 A 주가에 반영"
+            sym={[["V_AB", "합병 후 기업가치"], ["S_B", "피합병기업 합병 전 순자산가치 (V_B − B_B)"], ["인수대가", "A 주주가 B 주주에게 주는 대가 (현금 또는 주식)"]]}
+          />
+          <F0
+            name="주식교환비율 · 주식교환 시 인수대가"
+            pick="추가 · 문제 용어"
+            ask="「주식교환비율(ER)은?」 「B주식 1주에 A주식 몇 주를 주어야 하나?」 「주식교환방식의 인수대가는?」"
+            eq={<><Fi>ER</Fi> = <FFrac n="주당 인수대가" d={<Fi>P<sub>A</sub></Fi>} /> &nbsp;/&nbsp; 인수대가 = <Fi>S<sub>AB</sub></Fi> × <FFrac n={<><Fi>n<sub>B</sub></Fi> × <Fi>ER</Fi></>} d={<><Fi>n<sub>A</sub></Fi> + <Fi>n<sub>B</sub></Fi> × <Fi>ER</Fi></>} /></>}
+            where="현금인수합병과 주식교환합병 (제5절)"
+            mean="B 주주가 받는 건 합병 후 회사의 지분 → 인수대가 = 합병 후 자기자본가치 × B 주주 지분율"
+            sym={[["ER", "Exchange Rate, 주식교환비율 (B주식 1주당 A주식 수)"], ["n_A, n_B", "합병 전 A · B 발행주식수"], ["S_AB", "합병 후 자기자본가치"]]}
+          />
+          <F0
+            name="주당순이익 기준 주식교환비율"
+            hl
+            ask="「EPS 기준으로 A(합병기업) 주주가 제시할 수 있는 최대 교환비율은?」 「B 주주가 받아들일 최소 교환비율은?」"
+            eq={<><Fi>EPS<sub>AB</sub></Fi> = <FFrac n={<Fi>NI<sub>AB</sub></Fi>} d={<Fi>n<sub>AB</sub></Fi>} /> = <FFrac n={<><Fi>NI<sub>A</sub></Fi> + <Fi>NI<sub>B</sub></Fi> + <Fi>ΔNI</Fi></>} d={<><Fi>n<sub>A</sub></Fi> + <Fi>n<sub>B</sub></Fi> × <Fi>ER</Fi></>} /> &nbsp;&nbsp; A : <Fi>EPS<sub>A</sub></Fi> ≤ <Fi>EPS<sub>AB</sub></Fi> (최대 <Fi>ER</Fi>) &nbsp; B : <Fi>EPS<sub>B</sub></Fi> ≤ <Fi>EPS<sub>AB</sub></Fi> × <Fi>ER</Fi> (최소 <Fi>ER</Fi>)</>}
+            where="제6절 주식교환비율의 범위결정 — 「거의 여기서 문제 출제」"
+            mean="각 주주는 합병 후 EPS가 합병 전보다 줄지 않아야 동의. B 주주는 A주식을 ER주 받으므로 ×ER"
+            sym={[["ΔNI", "합병으로 늘어나는 순이익 (시너지)"], ["n_AB", "합병 후 주식수 = n_A + n_B × ER"]]}
+          />
+          <F0
+            name="주가 기준 주식교환비율"
+            hl
+            ask="「주가 기준으로 최대(최소) 주식교환비율은?」 「합병 후 PER이 ○일 때 B 주주가 수용할 최소 교환비율은?」 「합병 후 PER은?」"
+            eq={<><Fi>P<sub>AB</sub></Fi> = <Fi>EPS<sub>AB</sub></Fi> × <Fi>PER<sub>AB</sub></Fi> &nbsp;&nbsp; A : <Fi>P<sub>A</sub></Fi> ≤ <Fi>P<sub>AB</sub></Fi> (최대 <Fi>ER</Fi>) &nbsp; B : <Fi>P<sub>B</sub></Fi> ≤ <Fi>P<sub>AB</sub></Fi> × <Fi>ER</Fi> (최소 <Fi>ER</Fi>)</>}
+            where="제6절 2. 주가기준"
+            mean="합병 후 주가가 합병 전보다 떨어지지 않는 범위에서 동의. 시너지 없고 효율적 시장이면 합병 후 주가 = 합병 전 주가"
+            sym={[["PER_AB", "합병 후 주가수익비율 (문제에서 줌)"], ["P_A, P_B", "합병 전 주가"]]}
+          />
+          <F0
+            name="합병 후 영업위험 베타 (결합)"
+            pick="추가 · 문제 용어"
+            ask="「합병 후 자기자본비용은?」 「합병 후 부채비율을 ○로 할 때 주식베타는?」"
+            eq={<><Fi>β<sub>S(AB)</sub><sup>U</sup></Fi> = <Fi>β<sub>S(A)</sub><sup>U</sup></Fi><FFrac n={<Fi>V<sub>U(A)</sub></Fi>} d={<><Fi>V<sub>U(A)</sub></Fi> + <Fi>V<sub>U(B)</sub></Fi></>} /> + <Fi>β<sub>S(B)</sub><sup>U</sup></Fi><FFrac n={<Fi>V<sub>U(B)</sub></Fi>} d={<><Fi>V<sub>U(A)</sub></Fi> + <Fi>V<sub>U(B)</sub></Fi></>} /> ➡ 하마다로 <Fi>β<sub>S(AB)</sub><sup>L</sup></Fi> ➡ CAPM <Fi>k<sub>e(AB)</sub><sup>L</sup></Fi></>}
+            where="제4절 2. 기업간의 결합"
+            mean="영업위험 베타를 무부채 가치 비중으로 가중평균 → 합병 후 목표부채비율로 재무위험을 얹음 (위험부채면 β_B 포함)"
+          />
+        </ContentBox>
+        )}
       </div>
     </div>
   );
@@ -12693,6 +12743,7 @@ const FIN0_BOOK = {
   7: { title: "Chapter 7 자본구조이론", only: ["CH.11", "CH.12"] },
   8: { title: "Chapter 8 자본조달을 고려한 투자의사결정과 경영성과 분석", only: ["CH.13"] },
   9: { title: "Chapter 9 배당정책", only: ["CH.14"] },
+  10: { title: "Chapter 10 합병", only: ["CH.15"] },
 };
 const Fin0Book2Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[2]} />;
 const Fin0Book3Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[3]} />;
@@ -12702,6 +12753,7 @@ const Fin0Book6Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[6]} />
 const Fin0Book7Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[7]} />;
 const Fin0Book8Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[8]} />;
 const Fin0Book9Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[9]} />;
+const Fin0Book10Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[10]} />;
 
 
 /* ===================================================
@@ -14389,6 +14441,508 @@ function Fin14SpecialContent({ crumbItems }) {
 }
 
 /* ===================================================
+   재무관리 CH.15 합병 (강의노트 15-1 ~ 15-12, 교재 Chapter 10)
+   - 형광펜(노랑) fy, 노란 형광펜 상자(식 테두리) BX15, 손글씨 FMe, 빨간 손글씨 · 별은 CRITICAL_COLOR / F_STAR
+   - 인쇄 색 식(파랑 · 빨강)은 F_BL · F_RD, 그림 01 ~ 04 는 책 배치 그대로 (F14Fig 사용)
+=================================================== */
+const F15_EYE = "재무관리 · CH.15 합병";
+const RED15 = (t) => <span style={{ color: CRITICAL_COLOR, fontFamily: "'Nanum Pen Script', cursive", fontSize: 15 }}>{t}</span>;
+const BX15 = { border: `2.5px solid ${YEL14}`, borderRadius: 6, padding: "6px 10px", display: "inline-block" };
+const SIM15 = (
+  <span style={{ display: "inline-block", border: `1px solid ${F_BL}`, color: F_BL, borderRadius: 3, fontSize: 11, padding: "0 5px", marginLeft: 6, lineHeight: 1.5 }}>심화</span>
+);
+const v15 = (b, sub, sup) => s13(b, sub, sup);
+const bL15 = (w) => v15("β", `S(${w})`, "L");
+const bU15 = (w) => v15("β", `S(${w})`, "U");
+const bB15 = (w) => v15("β", `B(${w})`);
+const B15 = (w) => v15("B", `(${w})`);
+const SL15 = (w) => v15("S", `L(${w})`);
+const VL15 = (w) => v15("V", `L(${w})`);
+const keL15 = (w) => v15("k", `e(${w})`, "L");
+const k0L15 = (w) => v15("k", `0(${w})`, "L");
+const Rf15 = v15("R", "f");
+const Rm15 = v15("R", "m");
+const sml15 = (w) => <>{keL15(w)} = {Rf15} + {"{"}<Fi>E</Fi>({Rm15}) − {Rf15}{"}"}{bL15(w)}</>;
+const wacc15 = (w) => <>{k0L15(w)} = {keL15(w)}<FFrac n={SL15(w)} d={VL15(w)} /> + {v15("k", `d(${w})`)}(1 − <Fi>t</Fi>)<FFrac n={B15(w)} d={VL15(w)} /></>;
+const hamL15 = (w, u = "B") => <>{bL15(w)} = {bU15(u)} + ({bU15(u)} − {bB15(u)})(1 − <Fi>t</Fi>)<FFrac n={B15(w)} d={SL15(w)} /></>;
+const nA = v15("n", "A"), nB = v15("n", "B"), ER = <Fi>ER</Fi>, NIA = v15("NI", "A"), NIB = v15("NI", "B"), dNI = <Fi>ΔNI</Fi>, SAB = v15("S", "AB"), SB = v15("S", "B");
+const epsAB15 = <FFrac n={<>{NIA} + {NIB} + {dNI}</>} d={<>{nA} + {nB} × {ER}</>} />;
+const share15 = <FFrac n={<>{nB} × {ER}</>} d={<>{nA} + {nB} × {ER}</>} />;
+const par15 = (t) => <>({t})</>;
+
+/* 호 (책 그림의 반원 곡선) : 가운데 위로 볼록 */
+const arc15 = (x1, x2, y, peak, col, w = 1.6, key) => (
+  <path key={key} d={`M${x1},${y} Q${(x1 + x2) / 2},${2 * peak - y} ${x2},${y}`} fill="none" stroke={col} strokeWidth={w} />
+);
+const base15 = (x1, x2, y, ticks = [], key) => (
+  <g key={key}>
+    <line x1={x1} y1={y} x2={x2} y2={y} stroke="#C7C2B4" strokeWidth={1.3} />
+    {[x1, ...ticks, x2].map((x) => (
+      <line key={x} x1={x} y1={y - 7} x2={x} y2={y + 7} stroke="#C7C2B4" strokeWidth={1.3} />
+    ))}
+  </g>
+);
+
+/* 그림 01 합병가치평가 구조 */
+function F15Fig01() {
+  const PU = "#A58BD6";
+  return (
+    <F14Fig
+      x0={215} y0={415} W={680} H={165}
+      svg={
+        <>
+          {base15(232, 878, 519, [313, 393, 556, 717, 797])}
+          {arc15(232, 878, 519, 440, "#C7C2B4")}
+          {arc15(232, 393, 519, 488, F_BL)}
+          {arc15(393, 717, 519, 482, "#C7C2B4")}
+          {arc15(393, 556, 519, 500, F_GR)}
+          {arc15(556, 717, 519, 500, F_OR)}
+          {arc15(717, 878, 519, 488, F_RD)}
+          {arr14(640, 521, 557, 521, PU, 2, "p1")}
+          {arr14(700, 521, 796, 521, PU, 2, "p2")}
+        </>
+      }
+      labels={[
+        [555, 426, null, <Fi>V<sub>AB</sub></Fi>],
+        [313, 472, F_BL, <Fi>V<sub>A</sub></Fi>],
+        [555, 466, null, <i>synergy</i>],
+        [798, 472, F_RD, <Fi>V<sub>B</sub></Fi>],
+        [272, 538, F_BL, <Fi>B<sub>A</sub></Fi>], [352, 538, F_BL, <Fi>S<sub>A</sub></Fi>],
+        [474, 563, F_GR, <Fi>NPV</Fi>],
+        [670, 535, null, <span style={{ background: "#161B21", padding: "0 3px" }}>인수대가</span>],
+        [636, 563, F_OR, "인수프리미엄"],
+        [758, 538, F_RD, <Fi>S<sub>B</sub></Fi>], [838, 538, F_RD, <Fi>B<sub>B</sub></Fi>],
+      ]}
+    />
+  );
+}
+
+/* 그림 02 기업의 인수 */
+function F15Fig02() {
+  const panel = (dx, right) => (
+    <g key={dx}>
+      {base15(200 + dx, 498 + dx, 973, [300 + dx, 400 + dx])}
+      {arc15(300 + dx, 498 + dx, 973, 933, F_GR)}
+      {arc15(300 + dx, 400 + dx, 973, 952, F_OR)}
+      {arc15(400 + dx, 498 + dx, 973, 952, F_RD)}
+      {base15(200 + dx, 498 + dx, 1133, [300 + dx, 400 + dx])}
+      {!right && arc15(300 + dx, 498 + dx, 1133, 1093, F_GR)}
+      {arc15(300 + dx, 400 + dx, 1133, 1112, F_OR)}
+      {arc15(400 + dx, 498 + dx, 1133, 1112, F_RD)}
+      {!right && arr14(400, 975, 400, 1066, F_GR, 1.4, "g")}
+      {!right && arr14(449, 975, 449, 1102, F_RD, 1.4, "r")}
+      {right && arr14(722, 975, 722, 1102, F_OR, 1.4, "o")}
+    </g>
+  );
+  const k = (w) => <Fi>k<sub>0({w})</sub><sup>L</sup></Fi>;
+  return (
+    <F14Fig
+      x0={185} y0={895} W={710} H={345}
+      svg={<>{panel(0, false)}{panel(372, true)}</>}
+      labels={[
+        [400, 916, F_GR, <><Fi>CF<sub>B</sub></Fi>(합병후)</>], [348, 961, F_OR, <>추가<Fi>CF<sub>B</sub></Fi></>], [449, 961, F_RD, <Fi>CF<sub>B</sub></Fi>],
+        [376, 1001, F_GR, k("B*")], [474, 1001, F_RD, k("B")],
+        [392, 1078, F_GR, <><Fi>V<sub>L(B*)</sub></Fi>(합병후)</>], [449, 1121, F_RD, <Fi>V<sub>L(B)</sub></Fi>],
+        [398, 1172, F_OR, <>시너지 = <Fi>V<sub>L(B*)</sub></Fi> − <Fi>V<sub>L(B)</sub></Fi></>],
+        [350, 1223, null, "(a) 합병 전후의 가치 차이"],
+        [772, 916, F_GR, "?"], [720, 961, F_OR, <>추가<Fi>CF<sub>B</sub></Fi></>], [822, 961, F_RD, "?"],
+        [748, 1001, F_OR, k("B*")],
+        [722, 1120, F_OR, "시너지"], [822, 1121, F_RD, <Fi>V<sub>L(B)</sub></Fi>],
+        [766, 1172, F_OR, <>시너지 = <FFrac n="추가CF" d={k("B*")} /></>],
+        [722, 1223, null, <>(b) 추가<Fi>CF</Fi>를 직접 할인</>],
+      ]}
+    />
+  );
+}
+
+/* 그림 03 기업간의 결합 */
+function F15Fig03() {
+  const panel = (dx, right) => (
+    <g key={dx}>
+      {base15(186 + dx, 484 + dx, 597, [286 + dx, 386 + dx])}
+      {arc15(186 + dx, 484 + dx, 597, 552, F_GR)}
+      {arc15(186 + dx, 286 + dx, 597, 573, F_BL)}
+      {arc15(286 + dx, 386 + dx, 597, 573, F_OR)}
+      {arc15(386 + dx, 484 + dx, 597, 573, F_RD)}
+      {base15(186 + dx, 484 + dx, 760, [286 + dx, 386 + dx])}
+      {!right && arc15(186 + dx, 484 + dx, 760, 715, F_GR)}
+      {arc15(186 + dx, 286 + dx, 760, 736, F_BL)}
+      {arc15(286 + dx, 386 + dx, 760, 736, F_OR)}
+      {arc15(386 + dx, 484 + dx, 760, 736, F_RD)}
+      {!right && arr14(236, 599, 236, 724, F_BL, 1.4, "b")}
+      {!right && arr14(338, 599, 338, 688, F_GR, 1.4, "g")}
+      {!right && arr14(434, 599, 434, 724, F_RD, 1.4, "r")}
+      {right && arr14(708, 599, 708, 724, F_OR, 1.4, "o")}
+    </g>
+  );
+  const k = (w) => <Fi>k<sub>0({w})</sub><sup>L</sup></Fi>;
+  return (
+    <F14Fig
+      x0={170} y0={525} W={710} H={340}
+      svg={<>{panel(0, false)}{panel(372, true)}</>}
+      labels={[
+        [338, 540, F_GR, <Fi>CF<sub>AB</sub></Fi>], [236, 585, F_BL, <Fi>CF<sub>A</sub></Fi>], [336, 585, F_OR, "추가 CF"], [434, 585, F_RD, <Fi>CF<sub>B</sub></Fi>],
+        [260, 627, F_BL, k("A")], [366, 627, F_GR, k("AB")], [458, 627, F_RD, k("B")],
+        [338, 702, F_GR, <Fi>V<sub>L(AB)</sub></Fi>],
+        [236, 746, F_BL, <Fi>V<sub>L(A)</sub></Fi>], [336, 746, F_OR, "시너지"], [434, 746, F_RD, <Fi>V<sub>L(B)</sub></Fi>],
+        [338, 794, F_OR, <>시너지 = <Fi>V<sub>L(AB)</sub></Fi> − (<Fi>V<sub>L(A)</sub></Fi> + <Fi>V<sub>L(B)</sub></Fi>)</>],
+        [336, 847, null, "(a) 합병 전후의 가치 차이"],
+        [708, 539, F_GR, "?"], [608, 584, F_BL, "?"], [708, 584, F_OR, "추가 CF"], [806, 584, F_RD, "?"],
+        [735, 627, F_OR, k("AB")],
+        [608, 746, F_BL, <Fi>V<sub>L(A)</sub></Fi>], [708, 746, F_OR, "시너지"], [806, 746, F_RD, <Fi>V<sub>L(B)</sub></Fi>],
+        [708, 793, F_OR, <>시너지 = <FFrac n="추가CF" d={k("AB")} /></>],
+        [708, 847, null, <>(b) 추가<Fi>CF</Fi>를 직접 할인</>],
+      ]}
+    />
+  );
+}
+
+/* 그림 04 주식교환합병과 인수대가 */
+function F15Fig04() {
+  return (
+    <F14Fig
+      x0={140} y0={180} W={760} H={190}
+      svg={
+        <>
+          {box14(208, 222, 106, 64, "#C7C2B4", "a")}
+          {box14(562, 222, 106, 64, "#C7C2B4", "b")}
+          {arr14(508, 214, 266, 214, "#C7C2B4", 1.4, "l")}
+          {arr14(264, 230, 506, 230, "#C7C2B4", 1.4, "r")}
+        </>
+      }
+      labels={[
+        [208, 222, null, <><Fi>A</Fi>기업</>], [562, 222, null, <><Fi>B</Fi>기업</>],
+        [385, 196, null, <><Fi>B</Fi> 1주(1,000)</>], [385, 251, null, "현금 1,500"],
+        [208, 286, null, <><Fi>A</Fi>주가 3,000</>], [208, 319, null, <><Fi>n<sub>A</sub></Fi> 150만주</>], [208, 353, F_RD, "지분율 75%"],
+        [385, 286, null, <><Fi>A</Fi>주식 0.5주</>], [385, 319, null, <>주식교환비율 <Fi>ER</Fi></>], [385, 353, F_OR, <>➡ <Fi>B</Fi>주식 1주 기준</>],
+        [562, 286, null, <><Fi>n<sub>B</sub></Fi> 100만주</>],
+        [628, 220, F_GR, <>인수대가 = <Fi>S<sub>AB</sub></Fi> × (<FFrac n="50" d="150 + 50" />)</>, "l"],
+        [628, 286, null, <>{c14(F_OR, "×0.5")} = 50만주지급</>, "l"],
+        [628, 319, F_RD, <>➡ 합병후 <Fi>AB</Fi>기업의 지분율 25%</>, "l"],
+      ]}
+    />
+  );
+}
+
+/* ---------- 제1절 합병의 구분 ---------- */
+function Fin15TypeContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F15_EYE} title="제1절 합병의 구분" />
+        <div style={{ ...F_P, marginBottom: 10 }}>
+          {F_STAR}{F_STAR}
+          <span style={{ ...F_NOTE, marginLeft: 2 }}>(챕터 제목 옆 손글씨 빨간 별 두 개)</span>
+          <div style={{ marginTop: 4 }}>
+            <FMe>합병기업 : 먹는 회사 / 피합병기업 = 먹히는 회사 / 결합기업 : 합병후 기업</FMe>
+          </div>
+        </div>
+        <ContentBox accent={ACCENT} label="1. 거래형태에 따른 구분 (1) 기업합병">
+          <div style={F_P}>① 합병(merger): 두 독립된 기업이 법률적, 실질적으로 하나의 기업실체로 통합되는 것이다.</div>
+          <div style={F_P}>② 흡수합병(mergers): 한 회사는 존속하고 다른 회사의 주식이 소멸하는 형태의 합병</div>
+          <div style={F_P}>③ 신설합병(consolidations): 두 기업이 모두 소멸하고 새로운 기업이 생기는 형태의 합병</div>
+          <div style={F_P}>④ 3각합병(triangular merger): 모회사가 완전히 지배하는 자회사를 이용하여 자회사가 인수대상기업을 합병하면서 합병의 대가로 모회사의 주식을 지급하는 형태의 합병</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="1. 거래형태에 따른 구분 (2) 기업인수">
+          <div style={F_P}>① 기업인수(acquisition): 한 기업이 다른 기업의 지배권을 획득하기 위하여 주식이나 자산을 취득하는 것이다.</div>
+          <div style={F_P}>② 자산인수: 인수대상기업의 공장이나 영업용 자산 등의 전부 또는 일부를 취득하는 것</div>
+          <div style={F_P}>③ 주식인수: 인수대상기업 주식의 전부 또는 일부를 취득하여 지배권을 획득하는 것</div>
+          <div style={{ ...F_P, paddingLeft: 18 }}>❶ 시장매집(market sweep): 인수대상기업의 대주주가 눈치채지 못하도록 주식을 시장에서 취득하여 지분을 늘려가는 방법으로 공개매수에 비해 소요되는 기간이 길다.</div>
+          <div style={{ ...F_P, paddingLeft: 18 }}>❷ 공개매수(<Fi>TBO</Fi>; takeover bid 또는 tender offer): 인수대상기업의 주주에게 일정한 조건에 주식의 매도를 권유하는 방식으로 공개적으로 대량의 주식을 단기간에 취득할 수 있는 장점이 있다.</div>
+          <div style={{ ...F_P, paddingLeft: 36 }}>➡ 공개매수 제의 가격보다 합병 후 주식의 가치가 더 높을 것이라고 예측하는 경우 매수제의에 응하지 않는 무임승차의 문제(free rider problem)가 발생할 수 있다.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="1. 거래형태에 따른 구분 (3) 기업매각">
+          <div style={F_P}>① 분리설립(spin-off): 기존 기업의 사업부를 분리하여 독립된 새로운 기업을 설립하는 것이다. 설립된 기업의 주식을 기존 기업의 주주들에게 지분비율대로 배정하므로 인적분할의 성격을 갖는다.</div>
+          <div style={{ ...F_P, paddingLeft: 18 }}>➡ 기존기업의 주주는 기존기업의 주식과 신설기업의 주식을 모두 갖는다.</div>
+          <div style={F_P}>② 분할설립(split-off): 기존 기업의 사업부를 분리하여 독립된 새로운 기업을 설립하는 것이다. 설립된 기업의 주식 전부를 기존기업이 보유하게 되어 물적분할의 성격을 갖는다.</div>
+          <div style={{ ...F_P, paddingLeft: 18 }}>➡ 기존기업의 주주는 기존기업의 주식만 갖는다.</div>
+          <div style={F_P}>③ 분리공개(carve-out): 분리하여 설립된 기업에 대해 일반투자자에게 주식을 발행하는 방식으로서 기업이 사업부를 매각하여 일반투자자에게 자금을 조달하는 효과가 있다.</div>
+          <div style={F_P}>④ 분리매각(sell-off): 분리된 사업부를 다른 기업에 매각하는 것을 말한다.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="2. 결합형태에 따른 구분">
+          <div style={F_P}>① 수직적 합병(vertical <Fi>M&amp;A</Fi>): 기업의 생산이나 판매과정 전후에 있는 기업간의 합병</div>
+          <div style={F_P}>② 수평적 합병(horizontal <Fi>M&amp;A</Fi>): 규모의 경제적 효과나 시장지배력을 높이기 위한 동종기업간의 합병</div>
+          <div style={F_P}>③ 다각적 합병(conglomerate <Fi>M&amp;A</Fi>): 사업의 다각화나 자금조달 여력의 확보 등을 목적으로 생산 또는 판매에 있어 서로 무관한 기업간의 합병</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="3. 거래의사에 따른 구분">
+          <div style={F_P}>① 우호적 <Fi>M&amp;A</Fi>: 인수기업과 인수대상기업의 경영진의 합의하에 이루어지는 합병</div>
+          <div style={F_P}>② 적대적 <Fi>M&amp;A</Fi>: 인수대상기업의 저항 하에 이루어지는 합병(hostile takeover)</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="3. (1) 적대적 M&A의 방법">
+          <div style={F_P}>① 곰의 포옹(bear hug): 사전 경고 없이 매수자가 목표기업의 경영진에 매력적인 매수제의를 함과 동시에 위협적으로 신속한 의사결정을 요구하는 전략</div>
+          <div style={F_P}>② 새벽의 기습(dawn raid): 증권시장 개장 직후 인수대상기업의 주식을 상당량 매입한 후 기업인수의사를 대상기업의 경영진에게 알리는 전략</div>
+          <div style={F_P}>③ {fy(<>차입매수(<Fi>LBO</Fi>; leveraged buyout)</>)}: 인수대상기업의 자산을 담보로 부채를 발행하여 이 자금으로 기업을 매수하는 전략</div>
+          <div style={F_P}>④ 경영진인수(<Fi>MBO</Fi>; management buyout): 매수의 주체인 투자자그룹에 인수대상기업의 경영진이 참여하여 기업을 인수하는 전략</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label={<>3. (2) {fy("적대적 M&A의 사전적 방어전략")}</>}>
+          <div style={F_P}>① 독약조항(poison pill): 상당한 저가에 신주를 발행하는 것을 허용하여 적대적 합병 후 매수자에게 손실을 가하는 것</div>
+          <div style={F_P}>② 독약 풋(poison put): 적대적 <Fi>M&amp;A</Fi>의 시도로 특정 조건이 충족되는 경우 채권자는 기업에게 미리 약정한 가격에 채권을 상환할 것을 청구할 수 있는 권리</div>
+          <div style={F_P}>③ 우호적 주주관계유지(<Fi>IR</Fi>; investor relationship): 주주나 투자자를 대상으로 기업에 대한 경영상태 및 성장가능성 등에 관한 기업의 전반적인 정보를 알리는 것</div>
+          <div style={F_P}>④ 이사진의 임기분리: 이사진의 임기를 분산하는 것으로 이를 통해 기업매수자가 이사회를 장악하기 위해서 상당한 시간이 필요하게 만들어 적대적 <Fi>M&amp;A</Fi>의 시도를 지연시키는 효과가 있음</div>
+          <div style={F_P}>⑤ 초다수결조항: <Fi>M&amp;A</Fi>에 일반적인 필요한 조건보다 더 높은 다수결의 찬성이 필요하도록 정관을 수정하는 것</div>
+          <div style={F_P}>⑥ 황금낙하산(gold parachute): 기업의 임원들이 경영권의 변동으로 인해 퇴사하는 경우 거액의 퇴직위로금을 지급받도록 하는 것</div>
+          <div style={F_P}>⑦ 황금주 발행: 단 1주만으로도 주주총회 결의사항에 대해 거부권을 행사할 수 있는 권리를 가진 주식</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label={<>3. (3) {fy("적대적 M&A의 사후적 방어전략")}</>}>
+          <div style={F_P}>① 그린메일(green mail): 경영권이 취약한 기업의 지분을 매입한 후 대주주를 협박하여 장외에서 비싸게 되파는 것 ➡ 경영권방어를 위해 기업의 자금이 사용되므로 대주주는 경영권을 방어할 수 있으나 기타주주는 손실을 입는다.</div>
+          <div style={F_P}>② 자사주매입: 자사주매입을 통한 주가상승으로 매수자의 비용부담을 증가시키는 것</div>
+          <div style={F_P}>③ 왕관의 보석(crown jewel): 기업분할이나 분리설립 등을 통하여 기업의 핵심자산을 매각하는 것</div>
+          <div style={F_P}>④ 역공개매수(Pac-man defense): 인수대상기업이 인수를 시도하는 기업에 대한 매수를 제안하는 것</div>
+          <div style={F_P}>⑤ 백기사(white knight): 적대적 매수자를 대신하여 기업을 인수하거나 인수경쟁을 발생시키는 우호적 제3자</div>
+          <div style={F_P}>⑥ 백지주(white squire): 경영권 인수에는 관심이 없으며 현재의 경영진에 대해 우호적인 투자자로서 경영진을 대신해서 발행되는 신주를 매입하거나 기존 시장에 유통되고 있는 지분을 매입해줄 투자자</div>
+          <div style={F_P}>⑦ 차입자본재구축(leveraged recapitalization): 외부주주에게는 차입으로 조달된 자금으로 거액의 현금배당을, 내부주주나 경영진에게는 현금배당 대신 신주를 발행하여 지분율을 증가시키는 방법</div>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin15-type" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제2절 합병의 동기 ---------- */
+function Fin15MotiveContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F15_EYE} title="제2절 합병의 동기" />
+        <ContentBox accent={ACCENT} label="1. 운영시너지">
+          <div style={F_P}>경영개선, 비용감소, 제품이나 유동구조의 개선, 시장지배력 개선 등으로 인해 현금흐름의 증가를 통한 가치증대를 말한다.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="2. 재무시너지">
+          <div style={F_P}>① {fy("재무시너지(financial synergy): 합병시 재무적 구조나 구성의 변화로 인한 가치증가분")}</div>
+          <div style={F_P}>② <Fi>MM</Fi>(1958)이론에 따르면 완전자본시장에서는 기업의 결합으로 현금흐름의 변동성이 감소되었다고 하더라도 가치증가분은 없기에 재무시너지는 발생하지 않는다. 이는 기업의 수준에서 뿐만 아니라 개인 수준에서의 분산투자를 통해 동일한 현금흐름의 변동성 감소효과를 얻을 수 있기 때문이다.</div>
+          <div style={F_P}>③ 파산가능성이 높은 두 기업이 합병을 통해 위험을 감소시켜 파산비용의 감소효과로 가치를 증가시킬 수 있다. 또는 부채조달 능력(debt capacity)이 증가하거나 이자비용의 절세효과를 얻을 가능성이 높아지는 효과로 인해서 기업가치가 상승할 수 있다.</div>
+          <div style={F_P}>④ {fy("공동보험효과")}(co-insurance effect): 합병을 통해 현금흐름의 위험이 감소하여 채권자의 채무불이행에 따른 손실가능성 감소로 인해 채권(부채)의 가치가 상승하고 자기자본가치가 하락하는 것</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="3. 자본조달순위이론">
+          <div style={F_P}>외부자금조달에 따른 신호효과로 인한 비용이 큰 경우 수익성이 큰 투자안을 포기하는 대신 내부자금이 풍부하지만 투자기회가 부족한 기업을 합병함으로써 이러한 문제를 해결할 수 있다.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="4. 경영자자만">
+          <div style={F_P}>경영자 자만(hubris hypothesis): 합병기업의 경영진이 피합병기업을 운영하게 되었을 때의 가치증분을 과대평가함에 따라 발생한다.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="5. 고용위험">
+          <div style={F_P}>경영자 자신의 고용위험을 감소시키기 위하여 다각적 합병을 시도하게 되는 것을 말한다.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="6. 저평가설">
+          <div style={F_P}>① 새로운 사업에 진출하려는 기업은 신규로 회사를 설립하는 것보다 기존의 회사 중 저평가된 기업을 인수하는 것이 더 저렴할 수 있다.</div>
+          <div style={F_P}>② <Fi>Tobin</Fi>의 <Fi>q</Fi>비율을 통해서 판단할 수 있는 것으로 <Fi>q</Fi>비율이 1보다 작은 기업은 저평가되어 기업인수(takeover)의 대상이 될 가능성이 높다.</div>
+          <div style={F_EQ}>• <Fi>q</Fi>비율 = <FFrac n="자산 시장가치" d="자산 대체원가" /> &nbsp; <span style={{ fontStyle: "normal", fontSize: 12.5 }}>← 기존기업을 매입할 때 (분자) &nbsp;/&nbsp; ← 신규로 회사 설립시 (분모)</span></div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="7. 대리이론">
+          <div style={F_P}>① 경영자가 비효율적인 운영으로 대리비용을 발생시키는 기업의 가치는 정상적인 기업에 비해 낮으므로 시장에서는 이러한 기업을 인수하여 경영의 비효율을 개선하여 기업가치를 증가시키려는 시도가 있을 수 있다. 이러한 적대적 기업인수의 시도는 경영자에게 위협이 되어 대리비용을 감소시키는 요인이 될 수 있다.</div>
+          <div style={F_P}>② 경영자의 보수는 기업의 규모와 관계가 있으므로, 경영자는 자신의 보수를 높이기 위하여 주주에게 불리한 합병을 시도하여 기업의 규모를 확대하려는 경향이 있다.</div>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin15-motive" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제3절 합병가치평가의 기초 ---------- */
+function Fin15BasicContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const VA = v15("V", "A"), VB = v15("V", "B"), VAB = v15("V", "AB");
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F15_EYE} title="제3절 합병가치평가의 기초" />
+        <div style={{ ...F_P, marginBottom: 10 }}>{RED15("3절~5절에서 문제 잘 안나옴.")}<span style={{ ...F_NOTE, marginLeft: 8 }}>(절 제목 옆 빨간 손글씨)</span></div>
+        <ContentBox accent={ACCENT} label="1. 시너지 · 인수대가 · 인수프리미엄 · 합병NPV">
+          <div style={F_P}>① 시너지: 합병으로 인해 추가적으로 발생하는 기업가치 증가분 또는 합병으로 인한 추가적 현금흐름(<Fi>ΔCF<sub>t</sub></Fi>)의 현재가치</div>
+          <div style={F_EQ}>• 시너지 = {VAB} − ({VA} + {VB})</div>
+          <div style={F_EQ}>• 시너지 = <FSum top="n" bot="t=1" /><FFrac n={<Fi>ΔCF<sub>t</sub></Fi>} d={<>(1 + <Fi>k</Fi>)<sup>t</sup></>} /> &nbsp;&nbsp;&nbsp; 단, <Fi>ΔCF<sub>t</sub></Fi> = <Fi>CF<sub>AB</sub></Fi> − (<Fi>CF<sub>A</sub></Fi> + <Fi>CF<sub>B</sub></Fi>)</div>
+          <div style={F_P}>② 인수대가: 합병기업의 주주가 피합병기업의 주주에게 지급하는 합병의 대가</div>
+          <div style={F_P}>③ 인수프리미엄: 인수대가 중 피합병기업의 순자산가치를 초과하여 지급한 부분으로 합병으로 발생하는 시너지 중 피합병기업의 주주에게 귀속되는 이득</div>
+          <div style={F_EQ}>• 인수프리미엄 = 인수대가 − {SB}</div>
+          <div style={F_P}>④ 합병<Fi>NPV</Fi>: 합병으로 인한 시너지 중 피합병기업의 주주에게 인수프리미엄을 지급하고 난 나머지 부분으로 합병기업의 주주가 얻는 이득</div>
+          <div style={F_EQ}>• 합병<Fi>NPV</Fi> = 시너지 − 인수프리미엄</div>
+          <div style={F_P}>⑤ 합병을 통한 시너지는 인수프리미엄이라는 형태로 피합병기업(<Fi>B</Fi>)의 주주에게 그리고 나머지는 합병<Fi>NPV</Fi>라는 형태로 합병기업(<Fi>A</Fi>)의 주주에게 그 이득이 분배된다.</div>
+          <div style={F_P}>⑥ 피합병기업의 주주가 합병에 동의하기 위해서는 최소한 자신의 이득부분이 되는 인수프리미엄이 0보다 크게 되는 인수대가를 요구할 것이며, 합병기업의 주주는 합병<Fi>NPV</Fi>가 0보다 크게 되는 인수대가를 최대한도로 하여 인수대가를 지급할 수 있을 것이다.</div>
+          <div style={F_EQ}>
+            • 피합병기업주주(<Fi>B</Fi>): 인수프리미엄 ≥ 0 ➡ 인수대가 ≥ {SB}
+            <br />• 합병기업주주(<Fi>A</Fi>): 합병<Fi>NPV</Fi> ≥ 0 ➡ 인수대가 ≤ {SB} + 시너지
+            <br />• 인수대가의 범위: {SB} ≤ 인수대가 ≤ {SB} + 시너지
+          </div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="2. 합병가치평가 구조">
+          <FFig title="• 그림 01  합병가치평가 구조" minWidth={560}>
+            <F15Fig01 />
+          </FFig>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin15-basic" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제4절 합병의 가치평가 ---------- */
+function Fin15ValContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const B = (t) => c14(F_BL, t), R = (t) => c14(F_RD, t);
+  const ratioB = <FFrac n={B15("B*")} d={SL15("B*")} />;
+  const CFB = v15("CF", "B*");
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F15_EYE} title="제4절 합병의 가치평가" />
+        <ContentBox accent={ACCENT} label="1. 기업의 인수(Acquisition)">
+          <div style={F_P}>① 하마다 모형을 이용하여 피합병기업의 주식베타({bL15("B")})에서 영업위험만을 반영한 베타({bU15("B")})를 산출한다. 만약 피합병기업이 무부채기업이라면 이 과정은 생략할 수 있다.</div>
+          <div style={F_EQ}>• {B(<>{hamL15("B")} ➡ {bU15("B")} = <FFrac n={bL15("B")} d={<>{"{"}1 + (1 − <Fi>t</Fi>)<FFrac n={B15("B")} d={SL15("B")} />{"}"}</>} /></>)}</div>
+          <div style={F_P}>② 인수 후 피합병기업에 대해 유지할 부채비율({ratioB})을 이용하여 재무위험을 반영한 주식베타({bL15("B*")})를 산출한다.</div>
+          <div style={F_EQ}>• {B(<>{hamL15("B*")} ➡ {bL15("B*")} = {bU15("B")} × {"{"}1 + (1 − <Fi>t</Fi>){ratioB}{"}"}</>)}</div>
+          <div style={F_P}>③ <Fi>SML</Fi>을 이용하여 인수 후의 피합병기업의 자기자본비용({keL15("B*")})을 구한다.</div>
+          <div style={F_EQ}>• {B(sml15("B*"))}</div>
+          <div style={F_P}>④ 인수 후 피합병기업의 목표부채비율({ratioB})를 반영한 가중평균자본비용({k0L15("B*")})을 구한다.</div>
+          <div style={F_EQ}>• {B(wacc15("B*"))}</div>
+          <div style={F_P}>⑤ 가중평균자본비용을 이용하여 인수 후 피합병기업의 가치를 구한다.</div>
+          <div style={F_EQ}>• {B(<>{VL15("B*")} = <FFrac n={CFB} d={k0L15("B*")} /> = <FFrac n={<>{v15("CF", "B")} + <Fi>ΔCF</Fi></>} d={k0L15("B*")} /></>)} &nbsp;&nbsp;&nbsp; 단, <Fi>ΔCF</Fi> = {CFB} − {v15("CF", "B")}</div>
+          <div style={{ ...F_P, paddingLeft: 18 }}>➡ <Fi>ΔCF</Fi>는 합병으로 인한 추가현금흐름으로 피합병기업의 경영 효율성 개선 등을 통해 피합병기업의 수익의 증가 또는 비용의 감소로 합병 전 현금흐름에 비해 추가로 더 유입되는 현금흐름을 말한다.</div>
+          <div style={F_P}>⑥ 인수 후 기업가치를 이용하여 시너지를 구한다. 또는 합병으로 인한 추가현금흐름을 이용하여 직접 계산할 수도 있다.</div>
+          <div style={F_EQ}>• {B(<>시너지 = {VL15("B*")} − {VL15("B")}</>)}<br />• {B(<>시너지 = <FFrac n={<Fi>ΔCF</Fi>} d={k0L15("B*")} /></>)}</div>
+          <div style={{ ...F_P, paddingLeft: 18 }}>➡ 추가현금흐름만으로 시너지를 구하는 방법은 인수대상기업의 부채비율의 변화에 따른 가치변화를 고려하지 못할 수 있다. 합병 전후 부채비율의 변화가 없는 경우에는 차이가 없으나 부채비율의 변화가 있는 경우에는 차이가 발생한다.</div>
+          <div style={F_P}>⑦ 인수대가와 피합병기업의 합병 전 순자산가치를 이용하여 인수프리미엄을 계산한다.</div>
+          <div style={F_EQ}>• 합병전 피합병기업의 순자산가치({SB}) = {v15("V", "B")} − {v15("B", "B")}<br />• {R(<>인수프리미엄 = 인수대가 − {SB}</>)}</div>
+          <div style={F_P}>⑧ 시너지와 인수프리미엄을 이용하여 합병의 <Fi>NPV</Fi>를 구한다.</div>
+          <div style={F_EQ}>• {R(<>합병<Fi>NPV</Fi> = 시너지 − 인수프리미엄</>)}</div>
+          <FFig title="• 그림 02  기업의 인수" minWidth={600}>
+            <F15Fig02 />
+          </FFig>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="2. 기업간의 결합(True Consolidation)">
+          <div style={F_P}>① 합병 후 영업위험만 반영된 베타({bU15("AB")})를 다음과 같이 구한다.</div>
+          <div style={F_EQ}>
+            • {B(<>{bL15("A+B")} = {bL15("A")} × <FFrac n={SL15("A")} d={<>{SL15("A")} + {SL15("B")}</>} /> + {bL15("B")} × <FFrac n={SL15("B")} d={<>{SL15("A")} + {SL15("B")}</>} /></>)}
+            <br />• {B(<>{bL15("A+B")} = {bU15("AB")} + ({bU15("AB")} − {bB15("AB")})(1 − <Fi>t</Fi>)(<FFrac n={<>{B15("A")} + {B15("B")}</>} d={<>{SL15("A")} + {SL15("B")}</>} />)</>)}
+            <br />➡ {B(<>{bU15("AB")} = <FFrac n={bL15("A+B")} d={<>{"{"}1 + (1 − <Fi>t</Fi>)(<FFrac n={<>{B15("A")} + {B15("B")}</>} d={<>{SL15("A")} + {SL15("B")}</>} />){"}"}</>} /></>)}
+          </div>
+          <div style={{ ...F_P, paddingLeft: 18 }}>➡ 합병 후 영업위험({bU15("AB")})만 반영된 베타는 합병기업({bU15("A")})과 피합병기업({bU15("B")})의 영업위험만 반영된 베타를 산출한 후 이를 가중평균하여 구할 수 있다. 다만, 무부채기업의 가치를 구해야하는 번거로움이 있다.</div>
+          <div style={F_EQ}>
+            • {B(<>{bU15("A")} = <FFrac n={bL15("A")} d={<>{"{"}1 + (1 − <Fi>t</Fi>)<FFrac n={B15("A")} d={SL15("A")} />{"}"}</>} />, &nbsp;{bU15("B")} = <FFrac n={bL15("B")} d={<>{"{"}1 + (1 − <Fi>t</Fi>)<FFrac n={B15("B")} d={SL15("B")} />{"}"}</>} /></>)}
+            <br />• {B(<>{bU15("AB")} = {bU15("A")} × <FFrac n={v15("V", "U(A)")} d={<>{v15("V", "U(A)")} + {v15("V", "U(B)")}</>} /> + {bU15("B")} × <FFrac n={v15("V", "U(B)")} d={<>{v15("V", "U(A)")} + {v15("V", "U(B)")}</>} /></>)}
+          </div>
+          <div style={F_P}>② 합병 후 기업의 목표부채비율(<FFrac n={B15("AB")} d={SL15("AB")} />)을 이용하여 합병 후 재무위험을 반영한 주식베타({bL15("AB")})를 구한다.</div>
+          <div style={F_EQ}>• {B(<>{hamL15("AB", "AB")} ➡ {bL15("AB")} = {bU15("AB")} × {"{"}1 + (1 − <Fi>t</Fi>)<FFrac n={B15("AB")} d={SL15("AB")} />{"}"}</>)}</div>
+          <div style={F_P}>③ 합병 후 자기자본비용({keL15("AB")})을 구한다.</div>
+          <div style={F_EQ}>• {B(sml15("AB"))}</div>
+          <div style={F_P}>④ 합병 후 가중평균자본비용({k0L15("AB")})을 구한다.</div>
+          <div style={F_EQ}>• {B(wacc15("AB"))}</div>
+          <div style={F_P}>⑤ 합병 후 시너지 등의 현금흐름을 고려하여 결합기업의 가치(the value of the combined enterprise)를 구한다.</div>
+          <div style={F_EQ}>• {R(<>{VL15("AB")} = <FFrac n={v15("CF", "AB")} d={k0L15("AB")} /> = <FFrac n={<>{v15("CF", "A")} + {v15("CF", "B")} + <Fi>ΔCF</Fi></>} d={k0L15("AB")} /></>)} &nbsp;&nbsp;&nbsp; 단, <Fi>ΔCF</Fi> = {v15("CF", "AB")} − ({v15("CF", "A")} + {v15("CF", "B")})</div>
+          <div style={F_P}>⑥ 합병 후 결합기업의 가치를 이용하여 시너지를 구한다. 또는 합병으로 인한 추가현금흐름(<Fi>ΔCF</Fi>)을 이용하여 직접 계산할 수도 있다.</div>
+          <div style={F_EQ}>• {B(<>시너지 = {VL15("AB")} − ({VL15("A")} + {VL15("B")})</>)}<br />• {B(<>시너지 = <FFrac n={<Fi>ΔCF</Fi>} d={k0L15("AB")} /></>)}</div>
+          <div style={{ ...F_P, paddingLeft: 18 }}>➡ 추가현금흐름만으로 시너지를 구하는 방법은 인수대상기업의 부채비율의 변화에 따른 가치변화를 고려하지 못할 수 있다.</div>
+          <div style={F_P}>⑦ 인수대가와 피합병기업의 합병 전 순자산가치를 이용하여 인수프리미엄을 계산한다.</div>
+          <div style={F_EQ}>• 합병전 피합병기업의 순자산가치({SB}) = {v15("V", "B")} − {v15("B", "B")}<br />• {R(<>인수프리미엄 = 인수대가 − {SB}</>)}</div>
+          <div style={F_P}>⑧ 시너지와 인수프리미엄을 이용하여 합병의 <Fi>NPV</Fi>를 구한다.</div>
+          <div style={F_EQ}>• {R(<>합병<Fi>NPV</Fi> = 시너지 − 인수프리미엄</>)}</div>
+          <FFig title="• 그림 03  기업간의 결합" minWidth={600}>
+            <F15Fig03 />
+          </FFig>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin15-val" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제5절 현금인수합병과 주식교환합병 ---------- */
+function Fin15StockContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F15_EYE} title="제5절 현금인수합병과 주식교환합병" />
+        <ContentBox accent={ACCENT} label="1. 주식교환비율">
+          <div style={F_P}>① 합병기업은 피합병기업의 주식을 매입하는 대가로 현금 대신 합병기업의 주식을 인수대가로 지급할 수 있다. 이는 두 기업의 주식이 서로 교환되는 것으로 볼 수 있으며, 이 때 두 주식의 교환비율을 어떻게 정하는지에 따라 기업의 인수대가가 달라진다.</div>
+          <div style={F_P}>② 주식교환비율(<Fi>ER</Fi>; exchange rate): 피합병기업의 주식 1주에 대해서 지급되는 합병기업의 주식수</div>
+          <div style={F_EQ}>• 주식교환비율 = <FFrac n="주당 인수대가" d={v15("P", "A")} /> = <FFrac n={<>{v15("P", "B", "합병전")} + 주당 인수프리미엄</>} d={v15("P", "A")} /></div>
+          <div style={F_P}>③ 피합병기업의 합병 전 주식수({nB})에 주식교환비율({ER})을 곱하여 피합병기업의 주주가 합병의 대가로 받게 되는 합병기업의 주식수를 구할 수 있다.</div>
+          <div style={F_EQ}>• 피합병기업의 주주가 받은 합병기업의 주식수 = {nB} × {ER}</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="2. 인수대가의 측정">
+          <div style={F_P}>① 피합병기업의 주주의 합병 후 합병기업에 대한 지분율과 합병 후 합병기업의 주가는 다음과 같다.</div>
+          <div style={F_EQ}>• 합병 후 피합병기업 주주의 지분율 = {share15}<br />• 합병 후 피합병기업의 주가 = <FFrac n="합병기업의 자기자본가치" d="합병후 합병기업의 주식수" /> = <FFrac n={SAB} d={<>{nA} + {nB} × {ER}</>} /></div>
+          <div style={F_P}>② 주식교환의 경우 지급하는 합병기업의 주식가치가 인수대가가 되므로 합병 후 주가에 피합병기업의 주주가 받은 합병기업의 주식수를 곱하여 계산된다.</div>
+          <div style={F_EQ}>• 인수대가 = (<FFrac n={SAB} d={<>{nA} + {nB} × {ER}</>} />) × ({nB} × {ER}) = {SAB} × ({share15})</div>
+          <div style={F_P}>③ 시장이 효율적인 경우 합병 후 주가는 합병공시시점에서 합병에 따른 <Fi>NPV</Fi>가 반영된다. 따라서 효율적 시장에서 주식으로 인수대가를 지급할 때 이미 합병에 따른 <Fi>NPV</Fi>가 반영된 상태에서 인수대가가 계산되므로 주식교환에 따른 주가의 변화는 존재하지 않으며 현금으로 인수대가를 지급한 것과 동일한 효과가 발생한다.</div>
+          <div style={F_P}>④ 합병에 따른 <Fi>NPV</Fi>가 반영되지 않거나 늦게 반영되는 비효율적 시장에서는 주식 지급전의 합병기업의 주가와 지급후의 주가가 다를 수 있으므로 인수대가를 현금으로 지급한 경우와 차이가 발생할 수 있다.</div>
+          <FFig title="• 그림 04  주식교환합병과 인수대가" minWidth={600}>
+            <F15Fig04 />
+          </FFig>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin15-stock" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제6절 주식교환비율의 범위결정 ---------- */
+function Fin15ErContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const EA = v15("EPS", "A"), EB = v15("EPS", "B"), EAB = v15("EPS", "AB"), PA = v15("P", "A"), PB = v15("P", "B"), PAB = v15("P", "AB"), PER = v15("PER", "AB");
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F15_EYE} title="제6절 주식교환비율의 범위결정" />
+        <div style={{ ...F_P, marginBottom: 10 }}>
+          {F_STAR}
+          <FMe>(합병에 찬성할 수 있는)</FMe>
+          <span style={{ marginLeft: 10 }}>{RED15("거의 여기서 문제 출제")}</span>
+          <div style={F_NOTE}>(절 제목 위 빨간 별 · 제목 옆 손글씨)</div>
+        </div>
+        <ContentBox accent={ACCENT} label={<>1. {fy("주당순이익 기준")}</>}>
+          <div style={F_P}>{fy(<>합병 후 기업의 주당순이익({EAB})은 다음과 같이 합병 후 순이익({v15("NI", "AB")})을 합병 후 주식수({v15("n", "AB")})로 나누어 구할 수 있다</>)}.</div>
+          <div style={F_EQ}>• <span style={BX15}>{EAB} = <FFrac n={v15("NI", "AB")} d={v15("n", "AB")} /> = {epsAB15}</span></div>
+          <div style={{ ...F_P, paddingLeft: 18 }}>➡ 단, {dNI}는 합병으로 인해 추가적으로 발생하는 순이익의 증가분임</div>
+          <div style={{ ...F_NOTE }}>(식 둘레 노란 형광펜 상자)</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="1. (1) 합병동의를 위한 주식교환비율">
+          <div style={F_P}>① 합병 당사자인 두 기업의 주주가 각자의 입장에서 주당순이익이 합병 전보다 감소하지 않는 수준에서 합병에 동의하게 된다.</div>
+          <div style={F_P}>② 합병기업(<Fi>A</Fi>)의 주주</div>
+          <div style={F_EQ}>• {EA} ≤ {EAB} ➡ {EA} ≤ {epsAB15} ➡ {ER} ≤ 최대 주식교환비율</div>
+          <div style={F_P}>③ 피합병기업(<Fi>B</Fi>)의 주주</div>
+          <div style={F_EQ}>• {EB} ≤ {EAB} × {ER} ➡ {EB} ≤ ({epsAB15}) × {ER} ➡ {ER} ≥ 최소 주식교환비율</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label={<>1. (2) 주당순이익 희석효과{SIM15}</>}>
+          <div style={F_P}>① 피합병기업의 <Fi>PER</Fi>가 합병기업의 <Fi>PER</Fi>보다 크다면 합병으로 인하여 합병기업(<Fi>A</Fi>)의 주당순이익이 합병 전보다 낮아지는 주당순이익 희석효과(dilution effect)가 발생할 수 있으나 이러한 경우에도 합병은 정당화될 수 있다.</div>
+          <div style={F_P}>② 장기적으로 피합병기업의 성장률이 높은 경우 합병 후 <Fi>EPS</Fi>는 높은 성장률로 인하여 합병 전보다 더 높은 수준의 <Fi>EPS</Fi>가 예상되기 때문에 짧은 기간내에 <Fi>EPS</Fi>가 성장할 것으로 기대되는 경우 합병기업의 주주는 희석효과에도 불구하고 합병에 동의할 가능성이 더 크다.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label={<>2. {fy("주가기준")}</>}>
+          <div style={F_P}>{fy(<>합병 후 기업의 주가({PAB})는 다음과 같이 합병 후 주당순이익({EAB})과 합병 후 주가수익비율({PER})를 이용하여 구할 수 있다</>)}.</div>
+          <div style={F_EQ}>• <span style={BX15}>{PAB} = {EAB} × {PER} = ({epsAB15}) × {PER}</span></div>
+          <div style={{ ...F_NOTE }}>(식 둘레 노란 형광펜 상자)</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="2. (1) 합병후 PER를 이용한 방법">
+          <div style={F_P}>① 합병 당사자인 두 기업의 주주는 각자의 입장에서 주가가 합병전보다 감소하지 않는 수준에서 합병에 동의할 것이다.</div>
+          <div style={F_P}>② 합병기업(<Fi>A</Fi>)의 주주</div>
+          <div style={F_EQ}>• {PA} ≤ {PAB} ➡ {PA} ≤ ({epsAB15}) × {PER} ➡ {ER} ≤ 최대 주식교환비율</div>
+          <div style={F_P}>③ 피합병기업(<Fi>B</Fi>)의 주주</div>
+          <div style={F_EQ}>• {PB} ≤ {PAB} × {ER} ➡ {PB} ≤ ({epsAB15}) × {PER} × {ER} ➡ {ER} ≥ 최소 주식교환비율</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label={<>2. (2) 시너지를 이용하는 방법{YU14}</>}>
+          <div style={F_P}>① 주식을 교환하는 경우에는 피합병기업(<Fi>B</Fi>)의 주주의 합병 후 기업에 대한 지분가치가 인수대가가 될 것이다. 따라서 각 주주의 입장에서 손해를 보지 않을 인수대가의 범위를 통해 각 주주가 요구하는 주식교환비율의 범위를 구할 수 있다.</div>
+          <div style={F_EQ}>• 주식교환시 인수대가 = {SAB} × ({share15})</div>
+          <div style={F_P}>② 합병기업(<Fi>A</Fi>)의 주주</div>
+          <div style={F_EQ}>• 합병<Fi>NPV</Fi> ≥ 0 ➡ {SAB} × ({share15}) ≤ {SB} + 시너지 ➡ {ER} ≤ 최대 주식교환비율</div>
+          <div style={F_P}>③ 피합병기업(<Fi>B</Fi>)의 주주</div>
+          <div style={F_EQ}>• 인수프리미엄 ≥ 0 ➡ {SAB} × ({share15}) ≥ {SB} ➡ {ER} ≥ 최소 주식교환비율</div>
+          <div style={F_P}>④ 합병의 당사자인 두 기업의 주주가 모두 합병에 동의할 주식교환비율</div>
+          <div style={F_EQ}>• <FFrac n={SB} d={SAB} /> ≤ ({share15}) ≤ <FFrac n={<>{SB} + 시너지</>} d={SAB} /></div>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin15-er" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ===================================================
    재무관리 소분류 구조
 =================================================== */
 export const FIN_SUBSECTIONS = {
@@ -14401,6 +14955,7 @@ export const FIN_SUBSECTIONS = {
     { key: "book7", label: "Chapter 7 자본구조이론", frame: "fin0-book7", frameBox: false },
     { key: "book8", label: "Chapter 8 자본조달을 고려한 투자의사결정과 경영성과 분석", frame: "fin0-book8", frameBox: false },
     { key: "book9", label: "Chapter 9 배당정책", frame: "fin0-book9", frameBox: false },
+    { key: "book10", label: "Chapter 10 합병", frame: "fin0-book10", frameBox: false },
   ],
   "재무관리-1": [{ key: "의의", label: "재무관리의 의의", frame: "fin1-meaning", frameBox: false }],
   "재무관리-2": [
@@ -14494,6 +15049,14 @@ export const FIN_SUBSECTIONS = {
     { key: "부의이전", label: "제8절 증자와 자사주매입에 의한 주주간 부의 이전", frame: "fin14-transfer", frameBox: false },
     { key: "특수배당", label: "제9절 특수배당", frame: "fin14-special", frameBox: false },
   ],
+  "재무관리-15": [
+    { key: "구분", label: "제1절 합병의 구분 (적대적 M&A · 방어전략)", frame: "fin15-type", frameBox: false },
+    { key: "동기", label: "제2절 합병의 동기", frame: "fin15-motive", frameBox: false },
+    { key: "기초", label: "제3절 합병가치평가의 기초", frame: "fin15-basic", frameBox: false },
+    { key: "가치평가", label: "제4절 합병의 가치평가 (인수 · 결합)", frame: "fin15-val", frameBox: false },
+    { key: "주식교환", label: "제5절 현금인수합병과 주식교환합병", frame: "fin15-stock", frameBox: false },
+    { key: "교환비율", label: "제6절 주식교환비율의 범위결정", frame: "fin15-er", frameBox: false, star: true },
+  ],
 };
 
 export const FIN_SUBS_INTRO = {};
@@ -14508,6 +15071,7 @@ export const FIN_FRAMES = {
   "fin0-book7": Fin0Book7Content,
   "fin0-book8": Fin0Book8Content,
   "fin0-book9": Fin0Book9Content,
+  "fin0-book10": Fin0Book10Content,
   "fin1-meaning": Fin1MeaningContent,
   "fin2-basic": Fin2BasicContent,
   "fin2-multi": Fin2MultiContent,
@@ -14576,6 +15140,12 @@ export const FIN_FRAMES = {
   "fin14-buyback": Fin14BuybackContent,
   "fin14-transfer": Fin14TransferContent,
   "fin14-special": Fin14SpecialContent,
+  "fin15-type": Fin15TypeContent,
+  "fin15-motive": Fin15MotiveContent,
+  "fin15-basic": Fin15BasicContent,
+  "fin15-val": Fin15ValContent,
+  "fin15-stock": Fin15StockContent,
+  "fin15-er": Fin15ErContent,
 };
 
 export const FIN_START_AT = null;

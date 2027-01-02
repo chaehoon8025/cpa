@@ -7,7 +7,8 @@
   "E": "Ch.6 효율적 자본시장 · 자본조달",
   "F": "Ch.7 자본구조이론",
   "G": "Ch.8 자본조달 고려 투자결정 · 경영성과",
-  "H": "Ch.9 배당정책"
+  "H": "Ch.9 배당정책",
+  "I": "Ch.10 합병"
  },
  "Q": [
   [
@@ -1101,6 +1102,66 @@
    ],
    0,
    "nd<sub>1</sub> − mP<sub>1</sub> = EBIT<sub>1</sub> − I<sub>1</sub> → 기업가치식에서 배당이 사라져 배당무관련.<div class=\"eng\" style=\"margin-top:8px;padding:6px 9px;border-left:3px solid #6FA8C7;background:rgba(111,168,199,0.10);font-size:12.5px;line-height:1.6\">📖 영어 뜻<br><b>EBIT</b> : Earnings Before Interest and Taxes (이자·법인세 차감전 이익)<br><b>MM</b> : Modigliani and Miller (모딜리아니·밀러)</div>"
+  ],
+  [
+   "I",
+   "합병NPV는?",
+   [
+    "시너지 − 인수프리미엄",
+    "시너지 + 인수프리미엄",
+    "V<sub>AB</sub> − V<sub>A</sub>",
+    "인수대가 − S<sub>B</sub>"
+   ],
+   0,
+   "시너지 = V<sub>AB</sub> − (V<sub>A</sub> + V<sub>B</sub>), 인수프리미엄 = 인수대가 − S<sub>B</sub>.<div class=\"eng\" style=\"margin-top:8px;padding:6px 9px;border-left:3px solid #6FA8C7;background:rgba(111,168,199,0.10);font-size:12.5px;line-height:1.6\">📖 영어 뜻<br><b>NPV</b> : Net Present Value (순현재가치)</div>"
+  ],
+  [
+   "I",
+   "주식교환 시 인수대가는?",
+   [
+    "S<sub>AB</sub> × n<sub>B</sub>ER / (n<sub>A</sub> + n<sub>B</sub>ER)",
+    "P<sub>A</sub> × n<sub>B</sub> × ER<sup>2</sup>",
+    "S<sub>A</sub> × ER",
+    "S<sub>AB</sub> × n<sub>A</sub> / (n<sub>A</sub> + n<sub>B</sub>)"
+   ],
+   0,
+   "합병 후 자기자본가치 × B 주주 지분율.<div class=\"eng\" style=\"margin-top:8px;padding:6px 9px;border-left:3px solid #6FA8C7;background:rgba(111,168,199,0.10);font-size:12.5px;line-height:1.6\">📖 영어 뜻<br><b>ER</b> : Exchange Rate (주식교환비율)</div>"
+  ],
+  [
+   "I",
+   "합병 후 EPS<sub>AB</sub>는?",
+   [
+    "(NI<sub>A</sub> + NI<sub>B</sub> + ΔNI) / (n<sub>A</sub> + n<sub>B</sub> × ER)",
+    "(NI<sub>A</sub> + NI<sub>B</sub>) / (n<sub>A</sub> + n<sub>B</sub>)",
+    "NI<sub>A</sub> / (n<sub>A</sub> × ER)",
+    "(NI<sub>A</sub> + ΔNI) / n<sub>B</sub>"
+   ],
+   0,
+   "A : EPS<sub>A</sub> ≤ EPS<sub>AB</sub> (최대 ER), B : EPS<sub>B</sub> ≤ EPS<sub>AB</sub> × ER (최소 ER).<div class=\"eng\" style=\"margin-top:8px;padding:6px 9px;border-left:3px solid #6FA8C7;background:rgba(111,168,199,0.10);font-size:12.5px;line-height:1.6\">📖 영어 뜻<br><b>EPS</b> : Earnings Per Share (주당순이익)<br><b>NI</b> : Net Income (순이익)</div>"
+  ],
+  [
+   "I",
+   "주가기준 합병 후 주가 P<sub>AB</sub>는?",
+   [
+    "EPS<sub>AB</sub> × PER<sub>AB</sub>",
+    "EPS<sub>AB</sub> ÷ PER<sub>AB</sub>",
+    "P<sub>A</sub> + P<sub>B</sub>",
+    "S<sub>AB</sub> × ER"
+   ],
+   0,
+   "A : P<sub>A</sub> ≤ P<sub>AB</sub>, B : P<sub>B</sub> ≤ P<sub>AB</sub> × ER.<div class=\"eng\" style=\"margin-top:8px;padding:6px 9px;border-left:3px solid #6FA8C7;background:rgba(111,168,199,0.10);font-size:12.5px;line-height:1.6\">📖 영어 뜻<br><b>PER</b> : Price-Earnings Ratio (주가수익비율)</div>"
+  ],
+  [
+   "I",
+   "결합 시 합병 후 영업위험 베타 β<sup>U</sup><sub>AB</sub>는?",
+   [
+    "β<sup>U</sup><sub>A</sub>, β<sup>U</sup><sub>B</sub>를 무부채 가치로 가중평균",
+    "β<sup>L</sup><sub>A</sub>, β<sup>L</sup><sub>B</sub>의 단순평균",
+    "β<sup>U</sup><sub>A</sub> × β<sup>U</sup><sub>B</sub>",
+    "β<sup>L</sup><sub>A</sub> + β<sup>L</sup><sub>B</sub>"
+   ],
+   0,
+   "가중평균 후 합병 후 부채비율로 하마다 → CAPM.<div class=\"eng\" style=\"margin-top:8px;padding:6px 9px;border-left:3px solid #6FA8C7;background:rgba(111,168,199,0.10);font-size:12.5px;line-height:1.6\">📖 영어 뜻<br><b>β<sup>U</sup></b> : unlevered beta (영업위험 베타)</div>"
   ]
  ]
 }
