@@ -53,6 +53,7 @@ export const FIN_CATEGORIES = {
     "자본구조이론의 기초",
     "MM의 자본구조이론",
     "자본조달을 고려한 투자의사결정과 경영성과 분석",
+    "배당정책",
   ],
 };
 
@@ -89,7 +90,7 @@ export const FIN_PARTS = [
       { no: 6, title: "효율적 자본시장과 자본조달", nums: [10] },
       { no: 7, title: "자본구조이론", nums: [11, 12] },
       { no: 8, title: "자본조달을 고려한 투자의사결정과 경영성과 분석", nums: [13] },
-      { no: 9, title: "배당정책", nums: [] },
+      { no: 9, title: "배당정책", nums: [14] },
       { no: 10, title: "합병", nums: [] },
     ],
   },
@@ -12646,6 +12647,37 @@ function Fin0FormulasContent({ crumbItems, only, title = "공식 모음" }) {
           />
         </ContentBox>
         )}
+        {show("CH.14") && (
+        <ContentBox accent={ACCENT} label="CH.14 배당정책 (교재 Chapter 9)">
+          {P("형광펜 · 손글씨로 강조된 식 + 문제에 자주 나오는 계산식(「추가」 표시)")}
+          <F0
+            name="MM 배당무관련 — 자금원천 = 자금사용"
+            pick="추가 · 손글씨"
+            ask="「배당을 늘리면 유상증자는 얼마나 필요한가?」 「MM 이론에서 배당정책이 기업가치에 미치는 영향은?」 → 순이익 + 증자 = 투자 + 배당, 기업가치는 배당액과 무관"
+            eq={<><Fi>EBIT<sub>1</sub></Fi> + <Fi>mP<sub>1</sub></Fi> = <Fi>I<sub>1</sub></Fi> + <Fi>nd<sub>1</sub></Fi> &nbsp;➡&nbsp; <Fi>nP<sub>0</sub></Fi> = <FFrac n={<>(<Fi>EBIT<sub>1</sub></Fi> − <Fi>I<sub>1</sub></Fi>) + <Fi>V<sub>1</sub></Fi></>} d={<>1 + <Fi>k<sub>e</sub></Fi></>} /></>}
+            where="MM(1961) 배당무관련이론 — 투자정책이 정해진 완전자본시장"
+            mean="배당 nd₁이 식에서 사라짐 → 0시점 기업가치는 배당액과 무관 (배당을 늘리면 그만큼 증자 mP₁가 늘어날 뿐)"
+            sym={[["EBIT₁", "1기말 순이익(영업이익)"], ["mP₁", "1기말 유상증자액 (m주 × 주가)"], ["I₁", "1기말 투자액"], ["nd₁", "1기말 배당총액 (n주 × 주당배당)"], ["V₁", "1기말 기업가치"]]}
+          />
+          <F0
+            name="Lintner 안정배당모형"
+            hl
+            ask="「Lintner 모형에 의한 당기 배당액은?」 「조정계수(ρ)는?」 「순이익이 급증(급감)하면 단기 배당성향은?」"
+            eq={<><Fi>D<sub>t</sub></Fi> − <Fi>D<sub>t−1</sub></Fi> = <Fi>ρ</Fi>(<Fi>π</Fi> × <Fi>earning<sub>t</sub></Fi> − <Fi>D<sub>t−1</sub></Fi>) &nbsp;➡&nbsp; <Fi>D<sub>t</sub></Fi> = <Fi>D<sub>t−1</sub></Fi> + <Fi>ρ</Fi>(<Fi>π</Fi> × <Fi>E<sub>t</sub></Fi> − <Fi>D<sub>t−1</sub></Fi>)</>}
+            where="안정배당정책 — 목표배당성향을 두고 배당을 조금씩 조정"
+            mean="목표배당(π × 당기이익)과 전기배당의 차이 중 ρ만큼만 올해 반영. 이익 급증 → 배당성향 단기↓, 급감 → 단기↑ (전기 순이익은 안 씀)"
+            sym={[["Dₜ, Dₜ₋₁", "당기 · 전기 배당액"], ["π", "목표배당성향"], ["ρ", "안정화 조정계수 (speed of adjustment, 형광펜)"], ["Eₜ", "당기순이익 (earning)"]]}
+          />
+          <F0
+            name="잔여배당정책 배당액"
+            pick="추가 · 문제 용어"
+            ask="「잔여배당정책에 따른 배당액(배당성향)은?」 「투자하고 남은 돈을 배당하면 배당성향은?」"
+            eq={<>배당액 = 순이익 − 투자액 × 자기자본비율 &nbsp;&nbsp;/&nbsp;&nbsp; 배당성향 = <FFrac n="배당액" d="순이익" /></>}
+            where="잔여배당정책 — 신규투자 후의 잉여현금만 배당 (목표 자본구조 유지)"
+            mean="투자안은 IRR &gt; WACC인 것만 채택. 투자액 중 부채비율만큼은 빌리므로 순이익에서는 자기자본 몫만 뺀다"
+          />
+        </ContentBox>
+        )}
       </div>
     </div>
   );
@@ -12660,6 +12692,7 @@ const FIN0_BOOK = {
   6: { title: "Chapter 6 효율적 자본시장과 자본조달", only: ["CH.10"] },
   7: { title: "Chapter 7 자본구조이론", only: ["CH.11", "CH.12"] },
   8: { title: "Chapter 8 자본조달을 고려한 투자의사결정과 경영성과 분석", only: ["CH.13"] },
+  9: { title: "Chapter 9 배당정책", only: ["CH.14"] },
 };
 const Fin0Book2Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[2]} />;
 const Fin0Book3Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[3]} />;
@@ -12668,6 +12701,7 @@ const Fin0Book5Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[5]} />
 const Fin0Book6Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[6]} />;
 const Fin0Book7Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[7]} />;
 const Fin0Book8Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[8]} />;
+const Fin0Book9Content = (p) => <Fin0FormulasContent {...p} {...FIN0_BOOK[9]} />;
 
 
 /* ===================================================
@@ -13764,6 +13798,597 @@ function Fin13WcContent({ crumbItems }) {
 }
 
 /* ===================================================
+   재무관리 CH.14 배당정책 (강의노트 14-1 ~ 14-12, 교재 Chapter 9)
+   - 형광펜(노랑)은 교재 그대로 fy, 손글씨는 FMe, 빨간 ✗(제목 위)는 취소선 + ✗
+   - 그림 01 ~ 05 는 책 배치 그대로 (스캔 px 좌표를 그대로 SVG 좌표로 사용)
+=================================================== */
+const F14_EYE = "재무관리 · CH.14 배당정책";
+const c14 = (col, t) => <span style={{ color: col }}>{t}</span>;
+const YEL14 = "#E8D05A";
+const X14 = <span style={{ color: CRITICAL_COLOR, fontWeight: 700, marginRight: 6 }}>✗</span>;
+const STK14 = { textDecoration: `line-through ${CRITICAL_COLOR}` };
+const YU14 = (
+  <span style={{ display: "inline-block", border: `1px solid ${F_OR}`, color: F_OR, borderRadius: 3, fontSize: 11, padding: "0 5px", marginLeft: 6, lineHeight: 1.5 }}>유예</span>
+);
+const T14 = { ...F_TDC, lineHeight: 1.9 };
+const TH14 = { ...F_TH, background: "rgba(232,208,90,0.12)" };
+const TL14 = { ...F_TDC, textAlign: "left" };
+
+/* 그림 도우미 : 책 좌표(px) 그대로 — svg 는 선 · 곡선 · 상자, labels 는 [x, y, 색, 내용, 정렬] */
+function F14Fig({ x0, y0, W, H, s = 0.8, svg, labels = [] }) {
+  const pos = (x, y, al) => ({
+    position: "absolute",
+    left: (x - x0) * s,
+    top: (y - y0) * s,
+    transform: al === "l" ? "translate(0,-50%)" : al === "r" ? "translate(-100%,-50%)" : "translate(-50%,-50%)",
+    whiteSpace: "nowrap",
+  });
+  return (
+    <div style={{ position: "relative", width: W * s, height: H * s, margin: "0 auto", fontSize: 13, color: "#EDE7D9" }}>
+      <svg width={W * s} height={H * s} viewBox={`${x0} ${y0} ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0 }}>
+        {svg}
+      </svg>
+      {labels.map(([x, y, col, t, al], i) => (
+        <div key={i} style={{ ...pos(x, y, al), color: col || "#EDE7D9" }}>
+          {t}
+        </div>
+      ))}
+    </div>
+  );
+}
+/* 가는 화살표 (끝에 삼각형) */
+const arr14 = (x1, y1, x2, y2, col = "#C7C2B4", w = 1.6, key) => {
+  const L = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / L, uy = (y2 - y1) / L, a = 11, h = 5;
+  const bx = x2 - ux * a, by = y2 - uy * a;
+  return (
+    <g key={key}>
+      <line x1={x1} y1={y1} x2={bx} y2={by} stroke={col} strokeWidth={w} />
+      <polygon points={`${x2},${y2} ${bx - uy * h},${by + ux * h} ${bx + uy * h},${by - ux * h}`} fill={col} />
+    </g>
+  );
+};
+/* 굵은 블록 화살표 (그림 05) : cx, cy = 가운데, len = 길이, up = 위쪽 */
+const barr14 = (cx, cy, len, up, col, key) => {
+  const hw = 12, sw = 5.5, hl = 15;
+  const t = cy - len / 2, b = cy + len / 2;
+  const pts = up
+    ? [[cx, t], [cx + hw, t + hl], [cx + sw, t + hl], [cx + sw, b], [cx - sw, b], [cx - sw, t + hl], [cx - hw, t + hl]]
+    : [[cx, b], [cx + hw, b - hl], [cx + sw, b - hl], [cx + sw, t], [cx - sw, t], [cx - sw, b - hl], [cx - hw, b - hl]];
+  return <polygon key={key} points={pts.map((p) => p.join(",")).join(" ")} fill={col} />;
+};
+const box14 = (cx, cy, w, h, col = "#8A93A0", key) => (
+  <rect key={key} x={cx - w / 2} y={cy - h / 2} width={w} height={h} rx={10} fill="#161B21" stroke={col} strokeWidth={1.6} />
+);
+
+/* 그림 01 배당과 유보 */
+function F14Fig01() {
+  const G = F_GR, B = F_BL;
+  return (
+    <F14Fig
+      x0={140} y0={595} W={800} H={360}
+      svg={
+        <>
+          <line x1={235} y1={632} x2={612} y2={632} stroke="#C7C2B4" strokeWidth={1.4} />
+          {[235, 345, 455, 562].map((x) => (
+            <line key={x} x1={x} y1={x === 235 ? 622 : 625} x2={x} y2={x === 235 ? 642 : 640} stroke="#C7C2B4" strokeWidth={1.4} />
+          ))}
+          {arr14(270, 716, 318, 680, "#8A93A0", 1.2, "a1")}
+          {arr14(346, 701, 346, 738, "#8A93A0", 1.4, "a2")}
+          {box14(218, 807, 96, 34, "#8A93A0", "b1")}
+          {arr14(250, 866, 322, 837, "#8A93A0", 1.3, "a3")}
+          {arr14(250, 870, 322, 900, "#8A93A0", 1.3, "a4")}
+          {arr14(368, 834, 436, 834, "#8A93A0", 1.3, "a5")}
+          {arr14(368, 902, 436, 902, "#8A93A0", 1.3, "a6")}
+          <rect x={443} y={818} width={84} height={100} rx={10} fill="rgba(224,160,80,0.06)" stroke={F_OR} strokeWidth={1.4} />
+          <polyline points="585,895 577,895 577,938 585,938" fill="none" stroke="#C7C2B4" strokeWidth={1.2} />
+        </>
+      }
+      labels={[
+        [235, 613, null, "0"], [345, 613, null, "1"], [455, 613, null, "2"], [562, 613, null, "3"],
+        [345, 654, null, "100"], [455, 654, null, "100"], [562, 654, null, "100"],
+        [190, 634, null, <><Fi>k<sub>e</sub></Fi> = 10%</>],
+        [218, 718, null, "주가: 1,000"],
+        [346, 684, G, "1,100"],
+        [390, 684, null, <>{fy("배당부 주가")} : 배당안하고 {c14(G, "유보")}하면 ➡ {c14(G, "자본이득 100")}, 배당소득 0</>, "l"],
+        [356, 718, null, "100배당", "l"],
+        [346, 751, B, "1,000"],
+        [390, 751, null, <>{fy("배당락 주가")} : {c14(B, "배당")}하고 유보안하면 ➡ 자본이득 0, {c14(B, "배당소득 100")}</>, "l"],
+        [218, 808, null, "배당정책"],
+        [218, 869, null, "순이익"],
+        [346, 835, null, "배당"], [346, 869, null, <i>vs</i>], [346, 903, null, "유보"],
+        [485, 835, null, "배당소득"], [485, 869, null, <i>vs</i>], [485, 903, null, "자본이득"],
+        [565, 835, null, "기업은 배당을 하는 것이 유리한가?", "l"],
+        [565, 869, null, "➡ 주주는 배당소득을 선호하는가?", "l"],
+        [592, 903, null, "Yes: 고배당 유리", "l"],
+        [592, 937, null, "No: 저배당 유리", "l"],
+      ]}
+    />
+  );
+}
+
+/* 그림 02 배당과 유보 (순이익 · 목표배당 · 안정배당) */
+function F14Fig02() {
+  return (
+    <F14Fig
+      x0={200} y0={180} W={640} H={320}
+      svg={
+        <>
+          <polyline points="238,195 238,417 746,417" fill="none" stroke="#C7C2B4" strokeWidth={1.4} />
+          <line x1={370} y1={228} x2={370} y2={417} stroke="#8A93A0" strokeWidth={1} strokeDasharray="2 3" />
+          <line x1={588} y1={358} x2={588} y2={417} stroke="#8A93A0" strokeWidth={1} strokeDasharray="2 3" />
+          <path d="M238,323 C290,265 330,228 370,228 C430,228 520,358 588,358 C640,358 680,300 706,240" fill="none" stroke={F_BL} strokeWidth={2.4} />
+          <path d="M238,383 C290,348 330,325 370,325 C430,325 530,392 588,391 C640,390 690,350 716,328" fill="none" stroke={F_GR} strokeWidth={2.2} />
+          <path d="M238,383 C280,362 330,354 370,354 C450,354 530,376 588,376 C640,376 690,360 722,350" fill="none" stroke={F_OR} strokeWidth={2.2} />
+          <circle cx={370} cy={354} r={5} fill="#161B21" stroke={F_OR} strokeWidth={1.8} />
+          <circle cx={588} cy={376} r={5} fill="#161B21" stroke={F_OR} strokeWidth={1.8} />
+          {arr14(368, 446, 368, 470, F_RD, 1.4, "d1")}
+          {arr14(588, 446, 588, 470, F_RD, 1.4, "d2")}
+        </>
+      }
+      labels={[
+        [712, 238, F_BL, "순이익", "l"],
+        [724, 325, F_GR, "목표배당", "l"],
+        [732, 351, F_OR, "안정배당", "l"],
+        [368, 432, null, "순이익 급증"], [368, 481, null, "단기배당성향 감소"],
+        [588, 432, null, "순이익 급감"], [588, 481, null, "단기배당성향 증가"],
+      ]}
+    />
+  );
+}
+
+/* 그림 03 배당 고객 균형상태 */
+function F14Fig03() {
+  return (
+    <F14Fig
+      x0={225} y0={435} W={670} H={175}
+      svg={
+        <>
+          {box14(290, 520, 106, 62, "#C7C2B4", "s")}
+          {box14(560, 466, 106, 62, "#C7C2B4", "h")}
+          {box14(560, 573, 106, 62, "#C7C2B4", "l")}
+          {box14(830, 520, 106, 62, "#C7C2B4", "f")}
+          {arr14(507, 471, 346, 516, "#C7C2B4", 1.4, "a1")}
+          {arr14(507, 569, 346, 524, "#C7C2B4", 1.4, "a2")}
+          {arr14(777, 516, 615, 471, "#C7C2B4", 1.4, "a3")}
+          {arr14(777, 524, 615, 569, "#C7C2B4", 1.4, "a4")}
+        </>
+      }
+      labels={[
+        [290, 520, null, <div style={{ textAlign: "center", lineHeight: 1.5 }}>주주<br />(수요)</div>],
+        [560, 466, null, "고배당주"], [560, 573, null, "저배당주"],
+        [830, 520, null, <div style={{ textAlign: "center", lineHeight: 1.5 }}>기업<br />(공급)</div>],
+        [290, 466, F_BL, "저소득자"], [421, 466, F_BL, "고배당주 선호"], [700, 466, F_BL, "고배당 정책"],
+        [290, 576, F_GR, "고소득자"], [421, 576, F_GR, "저배당주 선호"], [700, 576, F_GR, "저배당 정책"],
+        [560, 520, F_RD, "균형: 수요공급 완전대응"],
+      ]}
+    />
+  );
+}
+
+/* 그림 04 대리비용과 배당정책 */
+function F14Fig04() {
+  return (
+    <F14Fig
+      x0={190} y0={780} W={720} H={300}
+      svg={
+        <>
+          <polyline points="202,795 202,1007 465,1007" fill="none" stroke="#C7C2B4" strokeWidth={1.4} />
+          <line x1={372} y1={898} x2={372} y2={1007} stroke="#8A93A0" strokeWidth={1} strokeDasharray="2 3" />
+          <path d="M232,822 C280,860 330,898 372,898 C405,898 430,860 447,822" fill="none" stroke={F_RD} strokeWidth={2.2} />
+          <path d="M230,846 C280,885 330,925 372,930 C405,935 430,940 447,940" fill="none" stroke={F_BL} strokeWidth={2.2} />
+          <path d="M232,978 C290,972 340,950 372,930 C405,908 430,875 447,848" fill="none" stroke={F_GR} strokeWidth={2.2} />
+          <polyline points="582,795 582,1007 880,1007" fill="none" stroke="#C7C2B4" strokeWidth={1.4} />
+          <line x1={685} y1={912} x2={685} y2={1007} stroke="#8A93A0" strokeWidth={1} strokeDasharray="2 3" />
+          <path d="M612,840 C640,880 660,912 685,912 C740,912 790,870 827,832" fill="none" stroke={F_RD} strokeWidth={2.2} />
+          <path d="M610,927 C640,945 660,958 685,963 C740,975 790,988 830,992" fill="none" stroke={F_BL} strokeWidth={2.2} />
+          <path d="M612,978 C640,976 665,970 685,963 C740,940 790,890 830,846" fill="none" stroke={F_GR} strokeWidth={2.2} />
+        </>
+      }
+      labels={[
+        [455, 822, F_RD, "총비용", "l"], [455, 848, F_GR, "거래비용", "l"], [455, 939, F_BL, "대리비용", "l"],
+        [326, 1022, null, "최적배당수준 高"], [465, 1022, null, "배당수준"], [350, 1058, null, "(a) 대규모기업 (내부지분율 小)"],
+        [835, 822, F_RD, "총비용", "l"], [835, 848, F_GR, "거래비용", "l"], [835, 990, F_BL, "대리비용", "l"],
+        [685, 1022, null, "최적배당수준 低"], [845, 1022, null, "배당수준"], [730, 1058, null, "(b) 소규모기업 (내부지분율 大)"],
+      ]}
+    />
+  );
+}
+
+/* 그림 05 유상증자와 자사주매입이 주가에 미치는 영향 */
+function F14Fig05() {
+  const cells = [375, 563, 748];
+  const NUM = [50, 36, 26], DEN = [24, 36, 50];
+  const row = (y, up, key) =>
+    cells.map((x, i) => (
+      <g key={key + i}>
+        {barr14(x, y - 30, NUM[i], up, F_BL)}
+        <line x1={x - 33} y1={y} x2={x + 33} y2={y} stroke="#C7C2B4" strokeWidth={1.2} />
+        {barr14(x, y + 30, DEN[i], up, F_GR)}
+        {i === 1 ? <rect x={x + 63} y={y - 3} width={18} height={6} fill={F_OR} /> : barr14(x + 73, y, 36, i === 0 ? up : !up, F_OR)}
+      </g>
+    ));
+  return (
+    <F14Fig
+      x0={180} y0={555} W={700} H={395}
+      svg={
+        <>
+          <line x1={432} y1={585} x2={560} y2={585} stroke="#C7C2B4" strokeWidth={1.1} />
+          {[628, 664, 800, 937].map((y) => (
+            <line key={y} x1={188} y1={y} x2={866} y2={y} stroke="#8A93A0" strokeWidth={1.1} />
+          ))}
+          {row(733, true, "u")}
+          {row(870, false, "d")}
+        </>
+      }
+      labels={[
+        [496, 573, F_BL, "자기자본시장가"], [496, 598, F_GR, "주식수"], [575, 585, null, "="], [602, 585, F_OR, "주가"],
+        [400, 646, null, "고가"], [588, 646, null, "시가"], [773, 646, null, "저가"],
+        [248, 733, null, "유상증자"], [248, 870, null, "자사주매입"],
+        ...cells.flatMap((x, i) => [[x + 47, 733, null, "="], [x + 47, 870, null, "="]]),
+      ]}
+    />
+  );
+}
+
+/* ---------- 제1절 전통적인 견해 ---------- */
+function Fin14TradContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F14_EYE} title="제1절 전통적인 견해" />
+        <div style={{ ...F_P, marginBottom: 10 }}>
+          <FMe>말문제 나옴.</FMe>
+          <span style={{ ...F_NOTE, marginLeft: 8 }}>(챕터 제목 옆 손글씨)</span>
+        </div>
+        <ContentBox accent={ACCENT} label="1. 전통적인 견해">
+          <div style={F_P}>① {fy("손안에 새(bird in hand argument)모형")}: 이익을 유보하여 얻을 수 있는 자본이득이 배당에 비하여 불확실하므로, 이러한 불확실에 대하여 주주의 요구수익률이 상승하여 배당성향이 낮은 기업의 주가는 하락한다고 주장하였다.</div>
+          <div style={F_P}>② <Fi>MM</Fi>의 비판: 영업위험이나 자본구조가 바뀌지 않는 한 자기자본비용의 변화는 없으며, 배당정책의 변화에도 기업의 영업현금흐름에 아무런 변화가 없으므로 배당정책과 주가는 무관하다.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="2. 배당과 유보">
+          <FFig title="• 그림 01  배당과 유보" minWidth={660}>
+            <F14Fig01 />
+          </FFig>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin14-trad" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제2절 MM의 배당이론 ---------- */
+function Fin14MmContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const P0 = s13("P", "0"), P1 = s13("P", "1"), d1 = s13("d", "1"), ke = s13("k", "e"), V1 = s13("V", "1"), S0 = s13("S", "0"), V0 = s13("V", "0"), E1 = s13("EBIT", "1"), I1 = s13("I", "1");
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F14_EYE} title="제2절 MM의 배당이론" />
+        <ContentBox accent={ACCENT} label="1. MM의 배당이론">
+          <div style={F_P}>배당이나 신규투자에 대한 재원은 유보이익이나 외부자금조달을 통하여 아무런 비용 없이 마련할 수 있고, {fy("투자자들은 배당소득과 자본이득을 동일하게 생각하기 때문에 완전자본시장하에서 배당정책의 변경은 기업의 가치와 관련이 없음을 주장하였다")}.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="2. MM의 배당이론의 가정">
+          <div style={F_P}>① 완전자본시장: 충분히 많은 투자자가 거래하므로 어느 한 투자자가 주가에 영향을 미치지 못하며, 모든 투자자는 비용 없이 주가와 관계 있는 정보에 접근 가능하며, 거래수수료나 거래세가 없고, 배당소득과 자본이득에 대해서 차별 없이 과세된다.</div>
+          <div style={F_P}>② 합리적 투자자: 투자자는 부의 증가를 선호하며, 부의 증가가 현금지급의 형태(배당소득)로 발생하거나 보유 주식의 시가상승(시세차익)에 의한 것임에 대해 무차별하다.</div>
+          <div style={F_P}>③ 완전한 확실성: 투자자는 모든 기업의 미래 투자계획과 이익에 관한 완전한 예상을 한다.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="3. 배당과 기업가치의 무관련성">
+          <div style={F_P}>① 현재 주가({P0})는 1년 후 주당배당액({d1})과 1년 후 배당락 주가({P1})의 현재가치이다.</div>
+          <div style={F_EQ}>• {P0} = <FFrac n={<>{d1} + {P1}</>} d={<>1 + {ke}</>} /></div>
+          <div style={F_P}>② 양변에 현재 주식수를 곱하면 무부채기업의 가치를 구할 수 있다.</div>
+          <div style={F_EQ}>• <Fi>n</Fi>{P0} = <FFrac n={<><Fi>n</Fi>{d1} + <Fi>n</Fi>{P1}</>} d={<>1 + {ke}</>} /> = {S0} = {V0}</div>
+          <div style={F_P}>③ 1기말에 <Fi>m</Fi>주만큼의 신주를 발행해 자금을 조달한다면 1기말 기업가치는 다음과 같다.</div>
+          <div style={F_EQ}>• {V1} = <Fi>n</Fi>{P1} + <Fi>m</Fi>{P1} ➡ <Fi>n</Fi>{P1} = {V1} − <Fi>m</Fi>{P1}</div>
+          <div style={F_P}>④ ②와 ③을 정리하면 다음과 같다.</div>
+          <div style={F_EQ}>• <Fi>n</Fi>{P0} = <FFrac n={<><Fi>n</Fi>{d1} + ({V1} − <Fi>m</Fi>{P1})</>} d={<>1 + {ke}</>} /> = {S0} = {V0}</div>
+          <div style={F_P}>⑤ 1기말 기업의 자금유입과 자금유출은 다음과 같다.</div>
+          <div style={F_EQ}>• {E1}(순이익) + <Fi>m</Fi>{P1}(유상증자) = {I1}(투자) + <Fi>n</Fi>{d1}(배당액) ➡ <Fi>n</Fi>{d1} − <Fi>m</Fi>{P1} = {E1} − {I1}</div>
+          <div style={F_P}>⑥ ④와 ⑤를 정리하면 다음과 같다.</div>
+          <div style={F_EQ}>• <Fi>n</Fi>{P0} = <FFrac n={<>({E1} − {I1}) + {V1}</>} d={<>1 + {ke}</>} /> = {S0} = {V0}</div>
+          <div style={F_P}>⑦ {fy("0시점의 기업가치는 배당액과 무관한 변수로 기업이 배당정책을 바꾸더라도 현재 기업가치나 자기자본가치에 미치는 영향이 없다")}.</div>
+          <div style={F_P}>⑧ <Fi>MM</Fi>은 기업의 투자금액이 정해진 상황에서 배당의 증가는 더 많은 외부자금조달을 유발한다고 주장하였으며, 이성적이고 완전한 경제환경하에서 “금융환상(financial illusions)”은 없기 때문에 가치는 기업의 수익력이나 투자정책과 같은 진정한 요소에 의하여 결정되는 것이지 부의 배분이 어떠한 형태로 이루어지는 것인지와는 관계가 없다고 주장하였다.</div>
+          <div style={F_P}>⑨ {fy("자사주매입이 기업가치와 관련이 없다는 논의로 확장할 수 있으며, 결국 기업이 투자정책을 바꾸지 않는 한 배당정책이나 자사주매입액의 변화가 주주의 부에 미치는 영향이 없음을 확인할 수 있다")}.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label={<>4. 자가배당과 기업가치의 무관련성 <span style={{ marginLeft: 10 }}><FMe>EBIT₁(영업이익) + mP₁(유상증자) = I₁(투자) + nd₁(배당액)</FMe></span></>}>
+          <div style={F_P}>① {fy("기업이 배당액을 증가시키면 순이익과 투자액이 결정된 상태에서 배당을 위해 부족한 자금은 유상증자를 통해 조달")}된다. 이때 기존주주가 유상증자에 참여하지 않는다면 다른 투자자에게 증자된다. {fy("결국 증자를 통한 배당으로 인해 기존주주는 배당으로 인해 보유 현금이 증가하게 되나, 증자에 따른 지분율 감소가 발생한다")}.</div>
+          <div style={F_P}>② {fy("기업의 증자를 통한 배당의 증가는 기존주주가 보유주식의 일부를 처분하는 것과 동일한 효과가 있다")}. 따라서 <Fi>MM</Fi>은 주주의 일부 주식을 매각하는 것이 주가에 미치는 영향이 없듯이, 증자를 통한 배당의 증가로도 현재 주가에 미치는 영향이 없음을 주장하였다.</div>
+          <div style={F_P}>③ 주주는 원하는 배당보다 더 많은 배당을 지급받는 경우 차액을 이용하여 주식을 재취득하는 데 사용하고, 더 적은 배당을 지급받는 경우에는 차액만큼 주식의 일부를 처분하는 {fy("자가배당(home-made dividend)을 이용하여 기업의 배당정책과는 관계없이 원하는 수준의 배당을 받은 것과 동일한 효과를 얻을 수 있다")}.</div>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin14-mm" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제3절 배당과 이익 ---------- */
+function Fin14EarnContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const Dt = s13("D", "t"), Dt1 = s13("D", "t−1"), ear = <><Fi>π</Fi> × <Fi>earning<sub>t</sub></Fi></>;
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F14_EYE} title="제3절 배당과 이익(earnings)" />
+        <ContentBox accent={ACCENT} label="1. 잔여배당정책">
+          <div style={F_P}>① 배당은 미래 투자기회에 사용될 내부유보자금을 줄이며, 새로운 투자기회에 직면할 경우 증자를 할 가능성을 높이고, 기업의 레버리지를 증가시킨다. 이러한 효과는 기업의 배당수준을 크게 변동시킬 가능성이 있다.</div>
+          <div style={F_P}>② 수익성이 있는 미래 투자기회는 그 시점에 따라 상당한 변동이 있을 수 있으며, 배당을 하지 않았다면 피할 수 있었던 외부자금조달에 큰 비용이 따를 수 있다.</div>
+          <div style={F_P}>③ {fy("따라서 기업은 신규투자 후의 잉여현금만을 가지고 배당을 하는 잔여배당정책(residual dividend payout policy)을 사용해야 할 것이다")}.</div>
+          <div style={F_P}>④ 잔여배당정책을 사용하는 기업의 경우 투자기회의 유무에 따라 배당액의 변화가 매우 심하게 나타나 현실의 기업이 안정적인 배당을 하는 현상을 설명하지 못하는 단점이 있다.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="2. 안정배당정책">
+          <div style={{ ...F_P, ...BR13 }}>① <Fi>Lintner</Fi>(1956)은 기업은 장기적인 목표배당성향(<Fi>π</Fi>)을 가지고 있으며, 이러한 수준에 도달하기 위해서 배당액을 조정하기는 하지만 단기에 크게 배당액을 변화시키지 않으며 조금씩 배당액을 조정하여 장기적으로 목표수준에 도달하도록 배당정책을 운영한다는 안정배당정책 이론을 주장하였다.<span style={{ ...F_NOTE, marginLeft: 6 }}>(① 왼쪽 세로 형광펜)</span></div>
+          <div style={F_P}>② 주주는 자금 사용계획의 수립을 위해서 안정적인 현금배당소득을 요구하며, 경영자는 배당 감소로 인한 불필요한 정보전달효과를 회피하기 위해 배당을 ‘평활화(smoothing)’하고자 한다.</div>
+          <div style={F_EQ}>③ {Dt} − {Dt1} = <Fi>ΔD<sub>t</sub></Fi> = <Fi>ρ</Fi>({ear} − {Dt1})</div>
+          <div style={{ ...F_P, paddingLeft: 18 }}>➡ {fy(<><Fi>ρ</Fi>는 안정화 조정계수(speed of adjustment coefficient)로</>)} <Fi>ρ</Fi>가 1이면 항상 그 당시 이익의 <Fi>π</Fi>만큼의 비율을 배당한다는 것이며, <Fi>ρ</Fi>가 1보다 작으면 기업은 일정 부분만을 당기 배당에서 조정한다는 것이다.</div>
+          <div style={F_P}>④ 안정 배당정책을 사용하는 기업은 순이익이 급증할 때 배당성향이 단기적으로 감소하며, 순이익이 급감할 때 배당성향이 단기적으로 증가하게 된다.</div>
+          <div style={F_P}>⑤ 회귀모형은 배당의 변화율을 알려주며, <Fi>ρ</Fi>와 <Fi>π</Fi>에 대한 추정이 가능하다. 당기 목표배당액인({ear})이 전기 배당액인 {Dt1}와 같다면 배당의 변화는 없으나, 당기 목표배당액이 전기 배당액보다 크다면 배당은 증가하게 된다.</div>
+          <div style={F_EQ}>• <FFrac n={<>{Dt} − {Dt1}</>} d={Dt1} /> = −<Fi>ρ</Fi> + <Fi>ρ</Fi>[<FFrac n={ear} d={Dt1} />]</div>
+          <FFig title="• 그림 02  배당과 유보" minWidth={540}>
+            <F14Fig02 />
+          </FFig>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin14-earn" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제4절 배당과 세금, 거래비용 ---------- */
+function Fin14TaxContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const Pb = <Fi>P<sub>배당전</sub></Fi>, Pa = <Fi>P<sub>배당후</sub></Fi>, Pc = <Fi>P<sub>취득</sub></Fi>, tpc = <Fi>t<sub>Pc</sub></Fi>, tpd = <Fi>t<sub>Pd</sub></Fi>;
+  const wav = (t, lab) => (
+    <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", verticalAlign: "top" }}>
+      <span style={{ textDecoration: "underline wavy #8A93A0", textUnderlineOffset: 4 }}>{t}</span>
+      <span style={{ fontSize: 11, color: "#A9A498", fontStyle: "normal", lineHeight: 1.3, marginTop: 2, textAlign: "center" }}>{lab}</span>
+    </span>
+  );
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F14_EYE} title="제4절 배당과 세금, 거래비용" />
+        <ContentBox accent={ACCENT} label="1. 배당과 세금, 거래비용">
+          <div style={F_P}>① {fy("일반적으로 배당소득세율은 자본이득세율에 비해 높다")}. 따라서 모든 투자에게 동일한 세율이 적용되는 단순한 세상을 가정한다면 주주가 당장 소비할 수 있는 현금유입이 필요할 때 {fy("배당을 받는 것보다는 자사주 매입에 응하는 것이 더 낮은 자본이득세율에 노출되기 때문에 최적배당정책은 배당을 하지 않는 것이 된다")}.</div>
+          <div style={F_P}>② 기업이 배당을 감소시키는 경우 투자자는 현금소득을 필요로 할 때 주식의 매각이 필요하다. 주식 매각 시 발생하는 거래비용(매매수수료)은 주주의 부를 감소시키므로 주주는 기업에 배당을 요구하게 된다. ➡ {fy("거래비용(매매수수료)는 배당에 유리한 요인으로 작용한다")}.</div>
+          <div style={F_P}>③ 기업이 배당을 증가시키는 경우 내부유보자금이 감소하게 되어 신규 투자 시 투자자금을 외부에서 조달해야 하며, 이때 현금유출효과가 있는 신주발행비가 발생하게 되어 주주의 부를 감소시키는 효과가 있다. ➡ {fy("신주발행비는 배당에 불리한 요인으로 작용한다")}.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="2. 배당의 고객효과(dividend clienteles)">
+          <div style={F_P}>① 낮은 세율의 투자자는 현금소득을 원하여 배당을 선호할 수 있다. 반면 세율이 높은 투자자들은 현재의 소득수준이 높은 상태이므로 배당으로 인한 추가적인 현금소득을 원치 않을 수 있다.</div>
+          <div style={F_P}>② {fy("배당의 고객효과: 각자가 선호하는 배당정책을 유지하는 기업의 주식에 이끌리는 투자자 집단으로 구분되는 현상")}</div>
+          <div style={F_P}>③ {fy("배당 고객 균형상태")}(dividend clientele equilibrium): 고객효과에 의하면 어떤 특정기업이 현재 다른 투자기업에 만족하지 못하는 투자자들에게 어필할 수 있는 배당정책을 취한다면 주가를 높일 수 있겠지만, 현재의 기업들이 각각의 모든 투자자 집단을 만족시키고 있는 상황이라면 어떤 기업도 배당정책의 변경을 통해서 주가를 변화시키지 못하는 상황을 말한다.</div>
+          <div style={F_P}>④ 배당고객균형상태에서는 수요와 공급의 완전한 대응관계가 달성되어 배당정책의 변경이 주가의 변화를 가져오지 못하며 단지 주주 구성원의 변화만이 발생한다.</div>
+          <FFig title="• 그림 03  배당 고객 균형상태" minWidth={560}>
+            <F14Fig03 />
+          </FFig>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label={<>{X14}<span style={STK14}>3. 세금과 배당락주가</span>{YU14}</>}>
+          <div style={F_NOTE}>(제목 · ① 위에 손글씨 빨간 ✗ — 교재 그대로 표시)</div>
+          <div style={{ ...F_P, ...STK14 }}>① <Fi>Elton</Fi>과 <Fi>Gruber</Fi>(1970)는 배당 전후의 주가의 차이와 주당배당액(<Fi>D</Fi>)의 관계를 정형화된 식으로 도출하였다. 주주는 세후 부를 극대화할 것이므로 주식을 배당 전에 매각하든 배당을 받고나서 매각을 하든 아무런 차이가 나지 않아야 한다는 조건을 이용하였다.</div>
+          <div style={{ ...F_EQ, lineHeight: 2.4 }}>
+            ② {Pb} − {wav(<>({Pb} − {Pc}){tpc}</>, <>배당 전 처분시<br />자본이득세</>)} = {Pa} − {wav(<>({Pa} − {Pc}){tpc}</>, <>배당 후 처분시<br />자본이득세</>)} + <Fi>D</Fi> − {wav(<><Fi>D</Fi>{tpd}</>, "배당소득세")}
+            <br />➡ <FFrac n={<>{Pb} − {Pa}</>} d={<Fi>D</Fi>} /> = [<FFrac n={<>1 − {tpd}</>} d={<>1 − {tpc}</>} />]
+          </div>
+          <div style={F_P}>③ 배당소득세율({tpd})이 자본이득세율({tpc})보다 크다면 주당배당액 대비 주가변화비율이 1보다 작아져서 주가변화는 주당배당액보다 작게 되며, 이는 배당소득세 부담이 더 큰 경우이다. 반대로 비율이 1보다 크다면 자본이득세 부담이 더 큰 경우이다. ➡ 주당배당액 대비 주가변화비율은 배당수익률과 정의 관계에 있음이 확인된다.</div>
+          <div style={F_P}>④ 배당수익률이 높은 주식의 경우 주당배당액 대비 주가변화비율이 높다는 것으로 자본이득세 부담이 큰 투자자는 고배당주식을 선호하는 것을 의미한다. 이는 투자자의 세율에 따라 선호하는 주식이 다르다는 배당고객효과를 지지하는 결과를 의미한다.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label={<>{X14}<span style={STK14}>4. 배당과 자기자본비용</span>{YU14}</>}>
+          <div style={F_NOTE}>(제목 · ① · 식 위에 손글씨 빨간 ✗ — 교재 그대로 표시)</div>
+          <div style={{ ...F_P, ...STK14 }}>① <Fi>Brennan</Fi>(1970), <Fi>Litzenberger</Fi>와 <Fi>Ramaswamy</Fi>(1979,1980,1982)는 <Fi>CAPM</Fi>의 식을 배당의 세금 관련 효과를 반영하여 다음과 같이 수정하였다.</div>
+          <div style={{ ...F_EQ, ...STK14 }}>• <Fi>E</Fi>({s13("R", "i")}) = {s13("R", "f")} + {"{"}<Fi>E</Fi>({s13("R", "m")}) − {s13("R", "f")}{"}"}{s13("β", "i")} + {"{"}{s13("dy", "1")} − {s13("R", "f")}{"}"}<Fi>δ</Fi></div>
+          <div style={{ ...F_P, paddingLeft: 18 }}>➡ {s13("dy", "1")}: 배당수익률, <Fi>δ</Fi>: 무위험수익률을 초과하는 배당수익률 단위당 균형 세금 프리미엄(tax premium)</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="5. 배당과 세금회피전략">
+          <div style={F_P}>① <Fi>Miller</Fi>와 <Fi>Scholes</Fi>(1978)는 배당소득만큼 이자비용이 발생하도록 차입하여 그 차입액으로 면세채권에 투자하면 차입에서 발생하는 이자비용 절세효과로 배당소득을 회피할 수 있는 전략을 주장하였다.</div>
+          <div style={F_P}>② 세금을 피하기 위한 전략을 사용하더라도 실질적인 부의 감소분이 발생할 수 있는데 이러한 부의 감소분을 암묵적 세금(implicit tax)이라 한다.</div>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin14-tax" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제5절 배당과 대리문제 ---------- */
+function Fin14AgencyContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F14_EYE} title="제5절 배당과 대리문제" />
+        <ContentBox accent={ACCENT} label="1. 배당과 자기자본 대리비용">
+          <div style={F_P}>① 경영권 고착유인(entrenchment incentive): 해임이나 교체를 어렵게 만들어 자신의 위치를 견고하게 하려는 현 경영진의 유인. 경영권 견고화 유인.</div>
+          <div style={F_P}>② {fy("경영자가 크고 복잡한 기업을 만들기 위하여 배당을 지급하지 않고 잉여현금을 이용하여 수익성이 없는 투자안이나 합병을 추진하려는 유인이 있다")}. 그러나 배당을 지급하지 않는 것에 대해서 불만을 가진 주주가 경영진의 경영방식에 대해 이의를 제기할 수 있으므로 이러한 외부의 간섭을 방지하기 위하여 기업은 세금과 같은 불리한 효과에도 불구하고 배당을 지급하게 될 것이다.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="2. 배당과 부채 대리비용">
+          <div style={F_P}>① {fy("배당을 증가시켜 기업의 자산을 줄이는 것은 결국 채권자의 자산에 대한 청구권이 줄어드는 셈이다")}.</div>
+          <div style={F_P}>② 부채를 많이 발행한 기업의 경우 과소투자유인이 존재하며, 이 경우 수익성 있는 투자안에 투자를 하는 대신 배당을 할 수 있다.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="3. 자기자본 대리비용과 부채 대리비용 간의 관계">
+          <div style={F_P}>① <Fi>Jensen</Fi>, <Fi>Solberg</Fi>, <Fi>Zorn</Fi>(1992)은 경영진과 채권자가 저배당정책과 저레버리지 정책을 선호하는 반면, 이사진 및 주주는 고배당정책과 고레버리지 정책을 선호하게 된다고 주장한다.</div>
+          <div style={F_P}>② {fy("주주는 잉여현금을 자신 쪽으로 향하도록 고배당을 원하는 대신, 경영자는 잉여현금으로 기업의 규모를 키우기 위해서 저배당을 선호하며, 채권자는 배당을 줄이고 과도한 투자를 제한함으로써 잉여현금을 채권자 자신에게 향하도록 하고자 하는 유인이 있을 수 있다")}.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="4. 배당과 대리비용, 그리고 거래비용">
+          <div style={F_P}>① {fy(<><Fi>Rozeff</Fi>(1982)는 대리비용과 거래비용의 합을 최소화시키는 배당비율을 선택하는 모형을 개발하였으며</>)}, 이 모형에 따르면 내부주주의 비율이 높을수록 대리비용은 감소하며, 배당비율이 높을수록 거래비용은 증가한다. 따라서 내부주주의 비율이 높은 기업일수록 최적배당비율은 낮은 수준이 될 것이다.</div>
+          <div style={F_P}>② 소규모 기업은 내부주주 비율이 높고, 일반적으로 배당수준이 낮으며, 대규모 기업의 경우 내부주주의 비율이 낮으며 비교적으로 높은 수준의 배당을 하는 일반적으로 관측되는 사실과도 일치한다.</div>
+          <FFig title="• 그림 04  대리비용과 배당정책" minWidth={600}>
+            <F14Fig04 />
+          </FFig>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin14-agency" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제6절 배당의 신호효과 ---------- */
+function Fin14SignalContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F14_EYE} title="제6절 배당의 신호효과" />
+        <ContentBox accent={ACCENT} label="1. 외부자금조달비용과 신호효과">
+          <div style={F_P}>① {fy(<><Fi>Bhattacharya</Fi>(1979)는 배당이 미래 기업의 현금흐름에 대한 경영정보를 전달하는 효과가 있음을 주장하였다</>)}.</div>
+          <div style={F_P}>② 경영진은 기업의 미래 기대현금흐름에 관하여 정확히 알 수 있으나, 시장은 좋은 기업과 나쁜 기업을 구별하지 못하는 정보비대칭 상황일 때 외부자금조달은 내부자금조달보다 조달비용이 비싸며, 기업은 항상 약속한 배당을 지급하며, 경영진의 부는 기업의 주가와 연동된다고 가정한다.</div>
+          <div style={F_P}>③ 오직 좋은 기업만이 배당지급을 약속하며, 배당액의 크기는 정확히 나쁜 기업이 흉내내지 못할 수준일 것이라고 주장한다.</div>
+          <div style={F_P}>④ 배당지급에 따른 효익은 동일하지만 그 비용은 나쁜 기업에게 더 높아, 나쁜 기업이 배당을 약속한 경우 미래에 약속한 수준의 배당에 미치지 못하는 현금흐름으로 인해 조달비용이 비싼 외부자금을 사용할 가능성이 높다. 이러한 이유로 나쁜 기업은 배당을 약속하길 꺼려하게 된다.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="2. 투자기회의 포기와 신호효과">
+          <div style={F_P}>① <Fi>Miller</Fi>와 <Fi>Rock</Fi>(1985)은 배당, 자사주매입, 부채상환 등과 같은 현금지불능력이 기업의 이익량과 기업의 가치에 관한 강력한 신호전달의 역할을 한다고 주장한다.</div>
+          <div style={F_P}>② 어떠한 형태의 현금지불도 기업이 향후 높은 수준의 현금유입을 발생시킬 것이라는 신호전달효과가 있으며, 나쁜 기업이 좋은 기업의 현금지불정책을 따라하는 경우 기업의 내부자금 부족으로 인하여 추후 좋은 투자기회가 생긴 경우에도 이를 포기할 가능성이 높다.</div>
+          <div style={F_P}>③ 이 모형은 현실의 기업이 배당증가를 발표할 때 일반적으로 주가가 상승하나 배당감소 또는 신주의 발행을 공표할 때 주가가 하락하는 현상을 잘 설명한다.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="3. 배당소득세와 신호효과">
+          <div style={F_P}>① <Fi>John</Fi>과 <Fi>William</Fi>(1985)은 신호전달에 대한 비용으로 자본이득보다 높은 배당의 세금효과를 언급하였다.</div>
+          <div style={F_P}>② 시장의 주가가 진정한 주가보다 낮게 평가된 기업의 주주는 현금성 자산이 필요할 때 자신이 보유한 주식을 처분할 수 있으나 시장에서의 주가가 낮으므로 주식을 처분하는 것보다는 배당소득세를 지급하고서라도 배당을 받는 것이 더 나을 수 있다. 이렇게 배당을 지급하는 것이 기업의 주가가 시장에서 저평가되어 있다는 신호를 전달한다.</div>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin14-signal" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제7절 배당과 자사주매입 ---------- */
+function Fin14BuybackContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const rows = [["발행주식수", "불변", "감소"], ["주가", "감소", "불변(시가매입)"], [<>주당순이익(<Fi>EPS</Fi>)</>, "불변", "증가"], [<>주가이익비율(<Fi>PER</Fi>)</>, "감소", "감소"], ["자기자본가치", "감소", "감소"]];
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F14_EYE} title="제7절 배당과 자사주매입" />
+        <ContentBox accent={ACCENT} label="1. 배당과 자사주매입">
+          <div style={F_P}>① {fy("배당과 자사주매입은 모두 기업의 현금성 자산이 주주에게 이전되는 공통점이 있다")}.</div>
+          <div style={F_P}>② 배당은 모든 주주에게 동일하게 적용되며, 주당 배당액만큼의 주가하락을 발생시킬 수 있으나, 자사주 매입은 주식을 매도하려는 주주들로부터 주식을 매입하여 기업의 발행주식수를 감소시킨다는 차이점이 있다.</div>
+          <div style={F_P}>③ 주주는 배당으로 인해 배당소득세를 부담하게 되나, 자사주매입을 통해서는 자본이득을 실현하게 되므로 자본이득세를 부담하게 된다.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="2. 자사주매입의 동기">
+          <div style={F_P}>① 신호가설(signaling hypothesis): 정보비대칭 상황에서 기업 경영진은 내부적으로 자사의 주식이 시장에서 저평가된 경우 이를 외부에 알리기 위해 자사주매입을 할 수 있다.</div>
+          <div style={F_P}>② 잉여현금가설(free cash flow hypothesis): 자사주 매입을 통해 기업의 경영진이 내부자금을 유용할 수 없도록 하여 자기자본 대리비용을 감소시켜 주가를 높일 수 있다.</div>
+          <div style={F_P}>③ 부채의 대리비용 가설(expropriation hypothesis): 부채를 사용하는 기업에서 자사주매입을 통해 채권자의 부를 주주에게 이전하여 주가가 높아진다는 가설이다. 배당에 비하여 자사주매입의 신호효과가 강하므로 경영자는 기업의 가치가 조금 저평가된 경우에는 배당을, 많이 저평가된 경우에는 자사주매입을 신호전달의 수단으로 이용한다.</div>
+          <div style={F_P}>④ 유연성가설(flexibility hypothesis): 기업의 현금흐름이 지속적이고 잘 변하지 않는 경우 배당을 지급하고, 기업의 현금흐름이 지속적이지 않고 변동이 큰 경우 자사주매입을 한다는 가설이다.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label={<>3. {fy("자사주매입과 현금배당의 비교")}</>}>
+          <table style={{ ...F_TBL, maxWidth: 560 }}>
+            <thead>
+              <tr>
+                <th style={{ ...F_TH, textAlign: "left" }}><span style={{ color: YEL14, fontSize: 18 }}>★</span></th>
+                <th style={F_TH}>{fy("현금배당")}</th>
+                <th style={F_TH}>{fy("자사주매입")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style={TL14}>{rows.map((r, i) => <div key={i}>{r[0]}</div>)}</td>
+                <td style={T14}>{rows.map((r, i) => <div key={i}>{r[1]}</div>)}</td>
+                <td style={T14}>{rows.map((r, i) => <div key={i}>{r[2]}</div>)}</td>
+              </tr>
+            </tbody>
+          </table>
+          <div style={{ ...F_NOTE, marginTop: 6 }}>(표 머리 손글씨 노란 별 · 머리 줄 형광펜)</div>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin14-buyback" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제8절 증자와 자사주매입에 의한 주주간 부의 이전 ---------- */
+function Fin14TransferContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F14_EYE} title="제8절 증자와 자사주매입에 의한 주주간 부의 이전" />
+        <ContentBox accent={ACCENT} label="1. 주주간 부의 이전">
+          <div style={F_P}>① 주주간의 부의 이전 현상이 발생하려면 지분비율과 달리 불균등하게 함과 동시에 시장주가보다 저가 또는 고가로 발행(또는 매입)하는 2가지 조건이 동시에 성립해야 한다.</div>
+          <div style={F_P}>② 증자와 자사주매입이 주주부에 미치는 영향</div>
+          <table style={{ ...F_TBL, maxWidth: 620, marginTop: 4 }}>
+            <thead>
+              <tr>
+                <th style={TH14}>구분</th>
+                <th style={TH14}>지분비율대로(균등)</th>
+                <th style={TH14}>지분비율과 관계없이(불균등)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style={T14}>저가<br />시가<br />고가</td>
+                <td style={T14}>주주부의 이전 X<br />주주부의 이전 X<br />주주부의 이전 X</td>
+                <td style={T14}>주주부의 이전 O<br />주주부의 이전 X<br />주주부의 이전 O</td>
+              </tr>
+            </tbody>
+          </table>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="2. 유상증자와 자사주매입이 주가에 미치는 영향">
+          <FFig title="• 그림 05  유상증자와 자사주매입이 주가에 미치는 영향" minWidth={580}>
+            <F14Fig05 />
+          </FFig>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin14-transfer" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 제9절 특수배당 ---------- */
+function Fin14SpecialContent({ crumbItems }) {
+  const ACCENT = F_ACC;
+  const L = ["결의기관", "재원", "발행주식수", "총자본금액", "주당순이익", "자본금", "잉여금", "주주의 부"];
+  const C = [
+    ["주주총회", "이익잉여금", "증가", "불변", "감소", "증가", "감소", "불변"],
+    ["이사회", "자본잉여금, 이익준비금", "증가", "불변", "감소", "증가", "감소", "불변"],
+    ["주주총회 특별결의", "없음", "증가", "불변", "감소", "불변", "불변", "불변"],
+  ];
+  return (
+    <div style={pageWrap}>
+      <div style={inner}>
+        <Breadcrumb items={crumbItems} />
+        <FrameHeader eyebrow={F14_EYE} title="제9절 특수배당" />
+        <ContentBox accent={ACCENT} label="1. 주식배당">
+          <div style={F_P}>① 주식배당이란 기업의 이익을 현금으로 배당하지 않고 미발행주식을 발행하여 기존 주주에게 교부해주는 것을 말한다.</div>
+          <div style={F_P}>② 주식배당을 하게 되면 이익잉여금이 감소하면서 자본금 및 발행주식수가 증가하지만 자본총액의 변화는 없다.</div>
+          <div style={F_P}>③ 주식배당은 이익을 영구자본화하여 기업 내부 자금의 사외유출을 방지할 수 있다.</div>
+          <div style={F_P}>④ 자기자본가치의 변화 없이 주식수가 증가하여 주가가 하락하는 주가 희석효과가 발생하여 주식거래의 유동성을 높이는 효과가 있다.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="2. 무상증자">
+          <div style={F_P}>① 무상증자란 회사의 자본잉여금이나 법정준비금(이익준비금) 등을 재원으로 하여 주식을 발행하는 것을 말한다.</div>
+          <div style={F_P}>② 주주들의 지분율 변동 없이 주주 부의 이전이 없으며, 자본잉여금이나 이익준비금이 감소하며 법정자본금이 증가하는 자본의 구성항목만 변동되었을 뿐 자본총계의 변화가 전혀 없다.</div>
+        </ContentBox>
+        <ContentBox accent={ACCENT} label="3. 주식분할">
+          <div style={F_P}>① 주식분할은 하나의 주식의 액면금액을 감소시켜 여러 개의 주식으로 분할하는 것을 말한다.</div>
+          <div style={F_P}>② 주식분할의 경우에는 자본금, 잉여금에 변동 없이 액면금액이 감소하면서 발생주식수만 증가한다.</div>
+          <table style={{ ...F_TBL, marginTop: 6 }}>
+            <thead>
+              <tr>
+                <th style={TH14}>구분</th>
+                <th style={TH14}>주식배당</th>
+                <th style={TH14}>무상증자</th>
+                <th style={TH14}>주식분할</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style={T14}>{L.map((x, i) => <div key={i}>{x}</div>)}</td>
+                {C.map((col, j) => (
+                  <td key={j} style={T14}>{col.map((x, i) => <div key={i}>{x}</div>)}</td>
+                ))}
+              </tr>
+            </tbody>
+          </table>
+        </ContentBox>
+        <NotesSection storageKey="notes-fin14-special" accent={ACCENT} />
+      </div>
+    </div>
+  );
+}
+
+/* ===================================================
    재무관리 소분류 구조
 =================================================== */
 export const FIN_SUBSECTIONS = {
@@ -13775,6 +14400,7 @@ export const FIN_SUBSECTIONS = {
     { key: "book6", label: "Chapter 6 효율적 자본시장과 자본조달", frame: "fin0-book6", frameBox: false },
     { key: "book7", label: "Chapter 7 자본구조이론", frame: "fin0-book7", frameBox: false },
     { key: "book8", label: "Chapter 8 자본조달을 고려한 투자의사결정과 경영성과 분석", frame: "fin0-book8", frameBox: false },
+    { key: "book9", label: "Chapter 9 배당정책", frame: "fin0-book9", frameBox: false },
   ],
   "재무관리-1": [{ key: "의의", label: "재무관리의 의의", frame: "fin1-meaning", frameBox: false }],
   "재무관리-2": [
@@ -13857,6 +14483,17 @@ export const FIN_SUBSECTIONS = {
     { key: "성장", label: "제9절 외부자금조달과 성장", frame: "fin13-growth", frameBox: false },
     { key: "운전자본", label: "제10절 운전자본관리", frame: "fin13-wc", frameBox: false },
   ],
+  "재무관리-14": [
+    { key: "전통", label: "제1절 전통적인 견해", frame: "fin14-trad", frameBox: false },
+    { key: "MM", label: "제2절 MM의 배당이론", frame: "fin14-mm", frameBox: false },
+    { key: "이익", label: "제3절 배당과 이익(잔여 · 안정배당정책)", frame: "fin14-earn", frameBox: false },
+    { key: "세금", label: "제4절 배당과 세금, 거래비용", frame: "fin14-tax", frameBox: false },
+    { key: "대리", label: "제5절 배당과 대리문제", frame: "fin14-agency", frameBox: false },
+    { key: "신호", label: "제6절 배당의 신호효과", frame: "fin14-signal", frameBox: false },
+    { key: "자사주", label: "제7절 배당과 자사주매입", frame: "fin14-buyback", frameBox: false },
+    { key: "부의이전", label: "제8절 증자와 자사주매입에 의한 주주간 부의 이전", frame: "fin14-transfer", frameBox: false },
+    { key: "특수배당", label: "제9절 특수배당", frame: "fin14-special", frameBox: false },
+  ],
 };
 
 export const FIN_SUBS_INTRO = {};
@@ -13870,6 +14507,7 @@ export const FIN_FRAMES = {
   "fin0-book6": Fin0Book6Content,
   "fin0-book7": Fin0Book7Content,
   "fin0-book8": Fin0Book8Content,
+  "fin0-book9": Fin0Book9Content,
   "fin1-meaning": Fin1MeaningContent,
   "fin2-basic": Fin2BasicContent,
   "fin2-multi": Fin2MultiContent,
@@ -13929,6 +14567,15 @@ export const FIN_FRAMES = {
   "fin13-ratio": Fin13RatioContent,
   "fin13-growth": Fin13GrowthContent,
   "fin13-wc": Fin13WcContent,
+  "fin14-trad": Fin14TradContent,
+  "fin14-mm": Fin14MmContent,
+  "fin14-earn": Fin14EarnContent,
+  "fin14-tax": Fin14TaxContent,
+  "fin14-agency": Fin14AgencyContent,
+  "fin14-signal": Fin14SignalContent,
+  "fin14-buyback": Fin14BuybackContent,
+  "fin14-transfer": Fin14TransferContent,
+  "fin14-special": Fin14SpecialContent,
 };
 
 export const FIN_START_AT = null;
